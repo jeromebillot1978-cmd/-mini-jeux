@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0820">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nova Party — 25 mini-jeux 3D</title>
+<meta name="description" content="Nova Party : 25 mini-jeux 3D, campagne, records et récompenses. Jouable sur mobile et ordinateur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="flash"></div>
+<div id="vignette-hit"></div>
+
+<!-- ÉCRAN DE DÉMARRAGE -->
+<section id="splash" class="screen show">
+  <div class="splash-glow"></div>
+  <div class="logo" aria-label="Nova Party">
+    <div class="logo-orb"><span></span><span></span><span></span></div>
+    <h1><span class="l1">NOVA</span><span class="l2">PARTY</span></h1>
+    <p class="tagline">25 mini-jeux · 1 seule envie : rejouer</p>
+  </div>
+  <button id="btn-start" class="btn btn-xl btn-primary pulse">Commencer</button>
+  <div class="loader" id="loader"><i></i></div>
+  <p class="hint-small">Casque conseillé · Fonctionne au doigt, à la souris et au clavier</p>
+</section>
+
+<!-- MENU PRINCIPAL -->
+<section id="menu" class="screen">
+  <header class="topbar">
+    <div class="brand"><b>NOVA</b> PARTY</div>
+    <div class="wallet"><span class="chip coin">🪙 <b id="coins">0</b></span><span class="chip star">⭐ <b id="stars-total">0</b></span></div>
+  </header>
+  <div class="menu-main">
+    <button class="btn btn-xl btn-primary stagger" data-act="campaign"><i>🏆</i><span>Campagne<small>Enchaîne les épreuves</small></span></button>
+    <button class="btn btn-lg btn-glass stagger" data-act="quick"><i>⚡</i><span>Partie rapide<small>Un jeu au hasard</small></span></button>
+    <button class="btn btn-lg btn-glass stagger" data-act="hub"><i>🎮</i><span>Les 25 jeux<small>Choisis ton défi</small></span></button>
+    <div class="row stagger">
+      <button class="btn btn-md btn-glass" data-act="garage"><i>🤖</i><span>Garage</span></button>
+      <button class="btn btn-md btn-glass" data-act="settings"><i>⚙️</i><span>Réglages</span></button>
+    </div>
+  </div>
+  <div class="best-campaign" id="best-campaign"></div>
+</section>
+
+<!-- HUB -->
+<section id="hub" class="screen">
+  <header class="topbar">
+    <button class="btn btn-icon btn-glass" data-act="back">‹</button>
+    <div class="title">Les 25 jeux</div>
+    <div class="wallet"><span class="chip star">⭐ <b class="stars-total">0</b>/75</span></div>
+  </header>
+  <nav class="filters" id="filters"></nav>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- GARAGE -->
+<section id="garage" class="screen">
+  <header class="topbar">
+    <button class="btn btn-icon btn-glass" data-act="back">‹</button>
+    <div class="title">Garage</div>
+    <div class="wallet"><span class="chip coin">🪙 <b class="coins">0</b></span></div>
+  </header>
+  <div class="garage-body">
+    <div class="skins" id="skins"></div>
+    <div class="trophies"><h3>Trophées</h3><div id="trophies"></div></div>
+  </div>
+</section>
+
+<!-- RÉGLAGES -->
+<section id="settings" class="screen">
+  <div class="panel glass pop">
+    <h2>Réglages</h2>
+    <label class="opt"><span>Musique</span><input type="checkbox" id="opt-music" checked><i></i></label>
+    <label class="opt"><span>Effets sonores</span><input type="checkbox" id="opt-sfx" checked><i></i></label>
+    <label class="opt"><span>Vibrations</span><input type="checkbox" id="opt-vibe" checked><i></i></label>
+    <div class="opt"><span>Qualité graphique</span>
+      <div class="seg" id="opt-quality"><button data-q="auto">Auto</button><button data-q="0">Éco</button><button data-q="1">Haute</button><button data-q="2">Ultra</button></div>
+    </div>
+    <p class="fps" id="fps-info"></p>
+    <button class="btn btn-md btn-danger" id="btn-reset">Effacer la progression</button>
+    <button class="btn btn-lg btn-primary" data-act="back">OK</button>
+  </div>
+</section>
+
+<!-- HUD -->
+<section id="hud" class="screen hud">
+  <div class="hud-top">
+    <button class="btn btn-icon btn-glass" id="btn-pause">❚❚</button>
+    <div class="hud-score glass"><small id="hud-game">—</small><b id="hud-points">0</b></div>
+    <div class="hud-right">
+      <div class="hud-lives" id="hud-lives"></div>
+      <div class="hud-timer glass"><b id="hud-time">0</b><i id="hud-time-bar"></i></div>
+    </div>
+  </div>
+  <div class="hud-sub">
+    <div class="hud-progress glass" id="hud-progress"></div>
+    <div class="hud-combo" id="hud-combo"><b>x1</b><small>COMBO <span>0</span></small></div>
+  </div>
+  <div class="center-msg" id="center-msg"></div>
+  <div id="floaters"></div>
+  <div class="campaign-pill glass" id="campaign-pill"></div>
+</section>
+
+<!-- COMMANDES TACTILES -->
+<div id="touch" class="touch">
+  <div class="joy" id="joy"><div class="joy-ring"></div><div class="joy-knob"></div></div>
+  <button class="act" id="act"><span class="act-ring"></span><span class="act-core" id="act-label">SAUT</span></button>
+</div>
+
+<!-- INTRO D'UN JEU -->
+<section id="intro" class="screen overlay">
+  <div class="panel glass pop intro-card">
+    <div class="intro-cat" id="intro-cat"></div>
+    <div class="intro-icon" id="intro-icon"></div>
+    <h2 id="intro-name"></h2>
+    <p id="intro-desc"></p>
+    <ul class="intro-ctrl" id="intro-ctrl"></ul>
+    <p class="intro-goal" id="intro-goal"></p>
+    <button class="btn btn-lg btn-primary pulse" id="btn-go">C'est parti !</button>
+  </div>
+</section>
+
+<!-- PAUSE -->
+<section id="pause" class="screen overlay">
+  <div class="panel glass pop">
+    <h2>Pause</h2>
+    <button class="btn btn-lg btn-primary" id="btn-resume">Reprendre</button>
+    <button class="btn btn-md btn-glass" id="btn-restart">Recommencer</button>
+    <button class="btn btn-md btn-glass" id="btn-quit">Quitter</button>
+  </div>
+</section>
+
+<!-- RÉSULTAT -->
+<section id="result" class="screen overlay">
+  <div class="panel glass pop result-card">
+    <h2 id="res-title">Bravo !</h2>
+    <div class="res-stars" id="res-stars"><i>★</i><i>★</i><i>★</i></div>
+    <div class="res-score"><b id="res-score">0</b><small id="res-best"></small></div>
+    <div class="res-rewards" id="res-rewards"></div>
+    <div class="res-btns" id="res-btns"></div>
+  </div>
+</section>
+
+<!-- RÉCOMPENSE ENTRE LES MANCHES -->
+<section id="perks" class="screen overlay">
+  <div class="panel glass pop wide">
+    <h2>Choisis ton bonus</h2>
+    <p class="muted" id="perks-sub"></p>
+    <div class="perk-list" id="perk-list"></div>
+  </div>
+</section>
+
+<!-- RÉCAPITULATIF DE CAMPAGNE -->
+<section id="summary" class="screen overlay">
+  <div class="panel glass pop wide">
+    <h2 id="sum-title">Campagne terminée</h2>
+    <div class="sum-total"><small>Score global</small><b id="sum-score">0</b><span id="sum-best"></span></div>
+    <ol class="sum-list" id="sum-list"></ol>
+    <div class="res-rewards" id="sum-rewards"></div>
+    <div class="res-btns">
+      <button class="btn btn-lg btn-primary pulse" id="sum-again">Encore une partie !</button>
+      <button class="btn btn-md btn-glass" id="sum-menu">Menu</button>
+    </div>
+  </div>
+</section>
+
+<div id="toasts"></div>
+<div id="rotate-hint">↻ Tourne ton téléphone ou continue en portrait</div>
+<noscript>Nova Party a besoin de JavaScript et de WebGL.</noscript>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
