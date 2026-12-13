@@ -4,7 +4,7 @@ import { easeOutBack } from '../engine/util.js';
 
 // ---------------------------------------------------------------- CLICK CHALLENGE
 export const click = {
-  id: 'click', name: 'Click Challenge', cat: 'reflexe', icon: '👆', desc: 'La cible lumineuse virevolte : touche-la encore et encore, vise le centre doré !',
+  id: 'click', name: 'Click Challenge', cat: 'reflexe', icon: '👆', desc: 'La cible holographique se déplace de plus en plus vite. Touche-la, vise le centre, enchaîne sans rater.',
   controls: 'tap', themes: ['neon', 'space', 'candy', 'meadow', 'ice'], time: 30, timeout: 'score', lives: 0, par: 2800, goal: 'Touche la cible un maximum de fois',
   setup(ctx) {
     const { rng, diff, fx } = ctx;
@@ -12,7 +12,7 @@ export const click = {
     ctx.cam.set(V3(0, 3.4, 10.5), V3(0, 3.1, 0), { cut: true, k: 3, fov: 52 }); ctx.light(0, 0);
     const tgt = makeTarget(1); ctx.add(tgt);
     const P = tgt.userData.parts;
-    const goldM = [0xffb800, 0xfff1c0, 0xffb800, 0xfff1c0].map((c) => mat(c, { metal: 0.8, rough: 0.18, clearcoat: 1, emissive: 0x553300, ei: 0.6 }));
+    const goldM = [0x2a2210, 0xffb800, 0x2a2210, 0xffd86a].map((c, i) => mat(c, { metal: 0.9, rough: 0.18, clearcoat: 1, emissive: i % 2 ? 0xff9000 : 0x000000, ei: i % 2 ? 1.4 : 0 }));
     const normM = P.face.children.slice(0, 4).map((m) => m.material);
     const shadow = mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }), { cast: false }); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; ctx.add(shadow);
     let base = V3(0, 3, 0), t0 = 0, spawnT = 0, hits = 0, gold = false, goldLife = 0, dying = 0, ph = V3(rng() * 6, rng() * 6, rng() * 6), amp = 0.4;
@@ -22,7 +22,7 @@ export const click = {
       base.set(rng.range(-3.6, 3.6), rng.range(1.8, 5), rng.range(-2.5, 1)); spawnT = 0.001; dying = 0;
       gold = rng.chance(0.12 + diff * 0.05); goldLife = 1.6;
       P.face.children.slice(0, 4).forEach((m, i) => (m.material = gold ? goldM[i] : normM[i]));
-      P.halo.material.color.set(gold ? 0xffd23f : 0xff6a9a); P.neon.material = mat(gold ? 0xffd23f : 0x22e1ff, { emissive: gold ? 0xffd23f : 0x22e1ff, ei: 3 });
+      P.halo.material.color.set(gold ? 0xffd23f : 0xff2a5a); P.neon.material = mat(gold ? 0xffd23f : 0x22e1ff, { emissive: gold ? 0xffd23f : 0x22e1ff, ei: 3 });
       amp = Math.min(2.2, 0.4 + hits * 0.06 + diff * 0.6); ph.set(rng() * 6, rng() * 6, rng() * 6);
       fx.flash(base, gold ? 0xffd23f : 0x22e1ff, 3, 0.3); ctx.sfx('zap');
     };

@@ -3,7 +3,7 @@ import { THREE, V3, TAU, arenaCam, pool, dist2, randInDisk, groundRing, neonCube
 
 // ---------------------------------------------------------------- DODGE CUBES
 export const dodge = {
-  id: 'dodge', name: 'Dodge Cubes', cat: 'action', icon: '🧊', desc: 'Des cubes néon traversent l\'arène. Esquive-les, frôle-les pour des bonus !',
+  id: 'dodge', name: 'Dodge Cubes', cat: 'action', icon: '🧊', desc: 'Des blocs néon balaient l\'arène à pleine vitesse. Esquive-les, frôle-les pour des bonus de style.',
   controls: 'move+action', action: 'SAUT', themes: ['neon', 'space', 'ice', 'candy'], time: 40, timeout: 'win', lives: 3, par: 900, goal: 'Survis 40 secondes',
   setup(ctx) {
     const { rng, diff, fx } = ctx, R = 11;
@@ -56,7 +56,7 @@ export const dodge = {
 
 // ---------------------------------------------------------------- TIR SUR CIBLES
 export const shooter = {
-  id: 'shooter', name: 'Tir sur cibles', cat: 'action', icon: '🎯', desc: 'Touche les cibles qui défilent sur les rails. Évite les bombes !',
+  id: 'shooter', name: 'Tir sur cibles', cat: 'action', icon: '🎯', desc: 'Stand de tir : abats les cibles en mouvement sur trois distances. Ne touche pas aux mines.',
   controls: 'tap', themes: ['meadow', 'desert', 'candy', 'neon'], time: 35, timeout: 'score', lives: 3, par: 2200, goal: 'Marque un maximum de points',
   setup(ctx) {
     const { rng, diff, fx } = ctx;
@@ -80,7 +80,7 @@ export const shooter = {
       const u = o.userData; u.rail = r; u.dir = dir; u.bomb = isBomb; u.gold = gold; u.hit = 0; u.pop = 0;
       u.sp = r.sp * (1 + diff * 0.6) * (gold ? 1.7 : 1) * rng.range(0.85, 1.2);
       o.position.set(-dir * (r.L + 1), r.y, r.z); o.scale.setScalar(gold ? 0.7 : 1);
-      if (u.t) u.t.userData.parts.face.children.forEach((m, i) => { if (i < 4) m.material = mat(gold ? (i % 2 ? 0xfff1c0 : 0xffb800) : (i % 2 ? 0xfff6f0 : 0xff3355), { rough: 0.25, clearcoat: 1, ccr: 0.05, metal: gold ? 0.6 : 0 }); });
+      if (u.t) u.t.userData.parts.face.children.forEach((m, i) => { if (i < 4) m.material = gold ? mat(i % 2 ? 0xffb800 : 0x2a2210, { rough: 0.2, metal: 0.9, clearcoat: 1, emissive: i % 2 ? 0xff9000 : 0x000000, ei: i % 2 ? 1.4 : 0 }) : i === 1 ? mat(0xff2a5a, { emissive: 0xff2a5a, ei: 1.6, rough: 0.3 }) : mat(i ? 0xe8ecf6 : 0x161924, { rough: 0.22, metal: 0.6, clearcoat: 1, ccr: 0.05 }); });
     };
     const shot = (to) => { const from = V3(0, 0.8, 7), d = to.clone().sub(from); for (let i = 0; i < 14; i++) fx.glow.spawn(from.x + d.x * i / 14, from.y + d.y * i / 14, from.z + d.z * i / 14, 0, 0, 0, 0.18 + i * 0.01, 0.25, 0.05, 1, 0.9, 0.5); ctx.sfx('shoot'); };
     const move = (pl, dt, t) => pl.each((o) => {
@@ -115,7 +115,7 @@ export const shooter = {
 
 // ---------------------------------------------------------------- DÉFENSE DE BASE
 export const defense = {
-  id: 'defense', name: 'Défense de base', cat: 'action', icon: '🛡️', desc: 'Les slimes foncent vers ton cristal. Déclenche des ondes de choc pour les arrêter !',
+  id: 'defense', name: 'Défense de base', cat: 'action', icon: '🛡️', desc: 'Des drones d\'assaut convergent vers ton noyau d\'énergie. Déclenche des ondes de choc pour les pulvériser.',
   controls: 'move+action', action: 'ONDE', themes: ['meadow', 'lava', 'ice', 'space'], time: 45, timeout: 'win', lives: 5, par: 1500, goal: 'Protège le cristal 45 secondes',
   setup(ctx) {
     const { rng, diff, fx } = ctx, R = 12;
@@ -173,7 +173,7 @@ export const defense = {
 
 // ---------------------------------------------------------------- ARÈNE DE SURVIE
 export const arena = {
-  id: 'arena', name: 'Arène de survie', cat: 'action', icon: '⚔️', desc: 'Les monstres te traquent ! Attrape un orbe de pouvoir pour les écraser.',
+  id: 'arena', name: 'Arène de survie', cat: 'action', icon: '⚔️', desc: 'Des drones chasseurs te traquent. Récupère un module de surcharge pour les détruire au contact.',
   controls: 'move+action', action: 'SAUT', themes: ['lava', 'neon', 'desert', 'space'], time: 40, timeout: 'win', lives: 3, par: 1000, goal: 'Survis 40 secondes',
   setup(ctx) {
     const { rng, diff, fx } = ctx, R = 12;
@@ -195,7 +195,7 @@ export const arena = {
         orbT -= dt;
         if (!orb.visible && orbT < 0) { const [x, z] = randInDisk(rng, R - 2); orb.position.set(x, 1, z); orb.visible = true; fx.emit('bonus', orb.position, 0xffd23f); }
         if (orb.visible) { orb.rotation.y += dt * 3; orb.position.y = 1 + Math.sin(ctx.time * 4) * 0.2;
-          if (dist2(orb.position, p.pos) < 1.2) { orb.visible = false; orbT = 9; power = 5; ctx.sfx('power'); fx.emit('bonus', p.pos, 0xffd23f, 1.5); ctx.msg('POUVOIR !', true); ctx.cam.shake(0.2);
+          if (dist2(orb.position, p.pos) < 1.2) { orb.visible = false; orbT = 9; power = 5; ctx.sfx('power'); fx.emit('bonus', p.pos, 0xffd23f, 1.5); ctx.msg('SURCHARGE', true); ctx.cam.shake(0.2);
             eMat.color.set(0x4a7dff); } }
         if (power > 0) { power -= dt; aura.visible = true; aura.position.set(p.pos.x, 0.05, p.pos.z); aura.rotation.z += dt * 4; aura.material.opacity = power < 1.5 ? (Math.sin(ctx.time * 20) > 0 ? 0.9 : 0.2) : 0.9;
           p.mesh.scale.setScalar(1.3); fx.emit('trail', p.pos.clone().setY(1), 0xffd23f); if (power <= 0) { eMat.color.set(0xff3d6e); aura.visible = false; p.mesh.scale.setScalar(1); } }

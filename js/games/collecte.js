@@ -11,8 +11,8 @@ function makeSaw() {
 
 // ---------------------------------------------------------------- PIÈCES
 export const coins = {
-  id: 'coins', name: 'Pluie de pièces', cat: 'collecte', icon: '🪙', desc: 'Ramasse les pièces en chaîne pour faire grimper le combo. Saute par-dessus les scies !',
-  controls: 'move+action', action: 'SAUT', themes: ['meadow', 'desert', 'candy', 'neon'], time: 40, timeout: 'score', lives: 3, par: 3200, goal: 'Ramasse un maximum de pièces',
+  id: 'coins', name: 'Rush de crédits', cat: 'collecte', icon: '🪙', desc: 'Enchaîne les crédits pour faire grimper le multiplicateur. Saute par-dessus les scies circulaires.',
+  controls: 'move+action', action: 'SAUT', themes: ['meadow', 'desert', 'candy', 'neon'], time: 40, timeout: 'score', lives: 3, par: 3200, goal: 'Ramasse un maximum de crédits',
   setup(ctx) {
     const { rng, diff, fx } = ctx, R = 13;
     ctx.add(makeArena(ctx.theme, R + 0.6));
@@ -38,7 +38,7 @@ export const coins = {
         if (cs.count() < 10) pattern();
         if (chain > 0) { chain -= dt; if (chain <= 0) ctx.breakCombo(); }
         magT -= dt; if (!mag.visible && magT < 0) { const [x, z] = randInDisk(rng, R - 2); mag.position.set(x, 1, z); mag.visible = true; }
-        if (mag.visible) { mag.rotation.y += dt * 3; if (dist2(mag.position, p.pos) < 1.2) { mag.visible = false; magT = 12; magnet = 5; ctx.sfx('power'); ctx.msg('AIMANT !', true); fx.emit('bonus', p.pos, 0x22e1ff); } }
+        if (mag.visible) { mag.rotation.y += dt * 3; if (dist2(mag.position, p.pos) < 1.2) { mag.visible = false; magT = 12; magnet = 5; ctx.sfx('power'); ctx.msg('AIMANT', true); fx.emit('bonus', p.pos, 0x22e1ff); } }
         if (magnet > 0) { magnet -= dt; if (Math.random() < 0.5) fx.emit('trail', p.pos.clone().setY(1.2), 0x22e1ff); }
         cs.each((c) => {
           const u = c.userData; if (u.pop < 1) { u.pop += dt * 4; c.scale.setScalar(Math.max(0.001, Math.min(1, u.pop)) * u.s); }
@@ -60,7 +60,7 @@ export const coins = {
 
 // ---------------------------------------------------------------- GEMMES
 export const gems = {
-  id: 'gems', name: 'Chasse aux gemmes', cat: 'collecte', icon: '💎', desc: 'Les gemmes tombent du ciel : rattrape-les avant qu\'elles se brisent. 3 de la même couleur = bonus !',
+  id: 'gems', name: 'Chasse aux gemmes', cat: 'collecte', icon: '💎', desc: 'Des gemmes tombent du ciel : intercepte-les avant l\'impact. Trois de la même couleur d\'affilée = bonus.',
   controls: 'move+action', action: 'SAUT', themes: ['ice', 'candy', 'space', 'meadow', 'neon'], time: 40, timeout: 'score', lives: 3, par: 2600, goal: 'Attrape un maximum de gemmes',
   setup(ctx) {
     const { rng, diff, fx } = ctx, R = 11;

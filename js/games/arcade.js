@@ -3,7 +3,7 @@ import { THREE, V3, TAU, arenaCam, pool, dist2, randInDisk, groundRing, makeAren
 
 // ---------------------------------------------------------------- ÉVITER LES PIÈGES
 export const traps = {
-  id: 'traps', name: 'Sol piégé', cat: 'arcade', icon: '🔺', desc: 'Les dalles qui clignotent vont sortir des pics ! Reste sur les dalles sûres.',
+  id: 'traps', name: 'Sol piégé', cat: 'arcade', icon: '🔺', desc: 'Les dalles qui clignotent vont libérer des pics. Lis les motifs et reste sur les dalles sûres.',
   controls: 'move+action', action: 'SAUT', themes: ['desert', 'lava', 'candy', 'neon'], time: 40, timeout: 'win', lives: 3, par: 1300, goal: 'Survis 40 secondes',
   setup(ctx) {
     const { rng, diff, fx } = ctx, N = 7, S = 2.2, H = (N * S) / 2;
@@ -113,7 +113,7 @@ export const meteors = {
 
 // ---------------------------------------------------------------- SUMO BONUS (ramasser des bonus)
 export const sumo = {
-  id: 'sumo', name: 'Sumo Bonus', cat: 'arcade', icon: '💥', desc: 'Pousse les robots hors du ring ! Ramasse les bonus pour devenir plus rapide, plus fort, invincible…',
+  id: 'sumo', name: 'Ring Clash', cat: 'arcade', icon: '💥', desc: 'Éjecte les androïdes adverses du ring. Les bonus donnent vitesse, force de frappe ou invulnérabilité.',
   controls: 'move+action', action: 'CHARGE', themes: ['candy', 'space', 'neon', 'ice'], time: 45, timeout: 'win', lives: 3, par: 1600, goal: 'Reste sur le ring 45 secondes',
   world: () => ({ low: true, clear: 26 }),
   setup(ctx) {

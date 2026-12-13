@@ -22,7 +22,7 @@ export class HUD {
     if (max === undefined) max = this.maxLives; this.maxLives = max;
     if (!max || max > 6) { this.el.lives.innerHTML = ''; return; }
     const prev = this.curLives ?? n; this.curLives = n;
-    this.el.lives.innerHTML = Array.from({ length: max }, (_, i) => `<i class="${i >= n ? 'off' : ''}${i === n && prev > n ? ' lost' : ''}">❤️</i>`).join('');
+    this.el.lives.innerHTML = Array.from({ length: max }, (_, i) => `<i class="${i >= n ? 'off' : ''}${i === n && prev > n ? ' lost' : ''}"></i>`).join('');
   }
   time(left, total) {
     const s = Math.max(0, Math.ceil(left)); if (this._ts !== s) { this._ts = s; this.el.time.textContent = s; }

@@ -77,17 +77,19 @@ export class Audio {
   // Musique : basse + accords + arpège en boucle, rythme selon l'humeur.
   schedule() {
     const c = this.ctx; if (!c || !this.music) { if (c) this.nextNote = c.currentTime + 0.1; return; }
-    const bpm = this.mood === 0 ? 96 : this.mood === 1 ? 118 : 132, sp = 60 / bpm / 2;
-    const prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; // Am F C G
+    const bpm = this.mood === 0 ? 100 : this.mood === 1 ? 128 : 140, sp = 60 / bpm / 2;
+    const prog = [[57, 60, 64], [57, 60, 64], [53, 57, 60], [52, 56, 59]]; // Am Am F E — synthwave sombre
     while (this.nextNote < c.currentTime + 0.25) {
       const s = this.step, bar = Math.floor(s / 8) % 4, ch = prog[bar], t = this.nextNote - c.currentTime;
       const m = (n) => 440 * 2 ** ((n - 69) / 12);
       if (s % 8 === 0) ch.forEach((n) => this.tone(m(n), sp * 7.5, { type: 'triangle', vol: 0.05, attack: 0.25, at: t, dest: this.musicGain, verb: 0.5 }));
-      if (s % 2 === 0) this.tone(m(ch[0] - 24), sp * 1.6, { type: 'sine', vol: 0.22, at: t, dest: this.musicGain, verb: 0 });
+      this.tone(m(ch[0] - 24), sp * 0.8, { type: 'sine', vol: 0.2, at: t, dest: this.musicGain, verb: 0 });
+      this.tone(m(ch[0] - 12), sp * 0.6, { type: 'sawtooth', vol: 0.025, at: t, dest: this.musicGain, verb: 0 });
       if (this.mood > 0 || s % 2 === 1) { const n = ch[[0, 1, 2, 1, 2, 0, 2, 1][s % 8]] + 12 + (s % 16 > 11 ? 12 : 0); this.tone(m(n), sp * 0.9, { type: 'square', vol: 0.025, at: t, dest: this.musicGain, verb: 0.4 }); }
       if (this.mood > 0) {
-        if (s % 4 === 0) this.tone(150, 0.18, { type: 'sine', vol: 0.3, slide: 0.35, at: t, dest: this.musicGain, verb: 0 });
-        if (s % 4 === 2) this.noise(0.08, { vol: 0.05, freq: 7000, type: 'highpass', at: t });
+        if (s % 2 === 0) this.tone(150, 0.18, { type: 'sine', vol: 0.32, slide: 0.3, at: t, dest: this.musicGain, verb: 0 });
+        if (s % 2 === 1) this.noise(0.06, { vol: 0.045, freq: 8000, type: 'highpass', at: t });
+        if (s % 8 === 4) this.noise(0.18, { vol: 0.09, freq: 1800, q: 0.7, at: t });
       }
       this.step++; this.nextNote += sp;
     }

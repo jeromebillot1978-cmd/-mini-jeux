@@ -5,27 +5,28 @@ import { makeNoise } from './util.js';
 import { mat, mesh, geo, glowSprite } from './models.js';
 
 export const THEMES = {
-  meadow: { id: 'meadow', name: 'Prairie', sky: [0x3f8cff, 0x9fd4ff, 0xffe2c4], fog: 0xbfe0ff, fogNear: 70, fogFar: 260,
-    ground: [0x3aa35a, 0x7cc95a, 0xcde27a], hemiSky: 0xcfe6ff, hemiGround: 0x5a7a3a, key: 0xfff0d6, keyI: 2.8, rim: 0xaee0ff, accents: [0xff7ad9, 0x38d9ff],
-    floor: [0xf6e2bc, 0xdcb47e], floorSide: 0xb07f4a, rock: 0x8d8478, decor: 'trees', amb: 'pollen', tile: 'tiles', sun: 0xfff3c0, exposure: 1.0 },
-  desert: { id: 'desert', name: 'Canyon', sky: [0x4a8de0, 0xffc994, 0xffe6b8], fog: 0xffd6a8, fogNear: 60, fogFar: 230,
-    ground: [0xd98a4a, 0xe8b070, 0xf5d59a], hemiSky: 0xffe2c0, hemiGround: 0x8a5a30, key: 0xffd9a8, keyI: 3.0, rim: 0xffb0a0, accents: [0xff8a3d, 0x3dd6ff],
-    floor: [0xf4d9a8, 0xe2b77a], floorSide: 0xb6703a, rock: 0xb06a3c, decor: 'cactus', amb: 'dust', tile: 'tiles', sun: 0xffe0a0, exposure: 1.0 },
-  ice: { id: 'ice', name: 'Glacier', sky: [0x3f88f0, 0xb6dcff, 0xe8f4ff], fog: 0xc4e2ff, fogNear: 60, fogFar: 240,
-    ground: [0x9cc8f0, 0xd6ebff, 0xffffff], hemiSky: 0xe6f2ff, hemiGround: 0x7fa6c8, key: 0xf4f8ff, keyI: 2.4, rim: 0x9fe8ff, accents: [0x5ad1ff, 0xb77cff],
-    floor: [0xdcefff, 0x8cc4ff], floorSide: 0x5f94d0, rock: 0x9fb6cc, decor: 'pines', amb: 'snow', tile: 'hex', sun: 0xffffff, exposure: 0.95, sat: 1.05 },
-  neon: { id: 'neon', name: 'Néo-City', sky: [0x0a0624, 0x3a1466, 0xff4fd8], fog: 0x2a0f50, fogNear: 50, fogFar: 200,
-    ground: [0x1a1238, 0x2b1c5a, 0x4a2f8a], hemiSky: 0x7a6cff, hemiGround: 0x1a0a30, hemiI: 1.1, key: 0xd9ccff, keyI: 2.6, rim: 0xff4fd8, rimI: 2.4, accents: [0xff2fd0, 0x22e1ff],
-    floor: [0x4b3aa0, 0x2f2575], floorSide: 0x241a5a, rock: 0x2a2250, decor: 'neonpillars', amb: 'fireflies', tile: 'tiles', sun: 0xff8ae0, exposure: 1.05, bloom: 0.5, fillI: 40, env: 0.4 },
-  lava: { id: 'lava', name: 'Volcan', sky: [0x1a0a10, 0x5a1a10, 0xff6a2a], fog: 0x4a1a10, fogNear: 50, fogFar: 190,
-    ground: [0x1a1414, 0x2a1e1c, 0x45302a], hemiSky: 0xff9a6a, hemiGround: 0x2a0a05, hemiI: 1.1, key: 0xffc49a, keyI: 2.9, rim: 0xff5a2a, rimI: 2.4, accents: [0xff5a1a, 0xffc23a],
-    floor: [0x9a7a68, 0x75584a], floorSide: 0x3a2a26, rock: 0x2a201e, decor: 'obsidian', amb: 'embers', tile: 'hex', sun: 0xff7a3a, exposure: 1.05, bloom: 0.55, fillI: 55, lava: true },
-  candy: { id: 'candy', name: 'Bonbonland', sky: [0xff5fc4, 0xffb0e0, 0xffe6b8], fog: 0xffbfe4, fogNear: 65, fogFar: 250,
-    ground: [0xff6fb8, 0xff9fd0, 0xffd36a], hemiSky: 0xffe0f4, hemiGround: 0xc86aa0, key: 0xfff4e6, keyI: 2.6, rim: 0xb4f0ff, accents: [0x8a5cff, 0x2fe0c0],
-    floor: [0xfff0f8, 0xff9fd0], floorSide: 0xe0559a, rock: 0xd87ab0, decor: 'lollipops', amb: 'sparkle', tile: 'tiles', sun: 0xfff0d0, exposure: 1.0, sat: 1.15 },
+  // Les identifiants historiques sont conservés ; chaque thème est une ambiance nocturne néon.
+  meadow: { id: 'meadow', name: 'Néo-Tokyo', sky: [0x05030f, 0x1d0b3c, 0xff2f8a], fog: 0x1a0b2e, fogNear: 45, fogFar: 230,
+    ground: [0x0c0a16, 0x151226, 0x241d3c], hemiSky: 0x7a6cff, hemiGround: 0x0a0614, hemiI: 1.05, key: 0xd0d8ff, keyI: 2.6, rim: 0xff2fd0, rimI: 2.6, accents: [0xff2fd0, 0x22e1ff],
+    floor: [0x1d1f30, 0x262a3e], floorSide: 0x111322, rock: 0x1c1a2a, decor: 'city', amb: 'rain', sun: 0xff4fb0, exposure: 1.1, bloom: 0.55, fillI: 45, stars: true },
+  desert: { id: 'desert', name: 'Zone Rouille', sky: [0x120705, 0x3e160a, 0xd0601e], fog: 0x2a0f06, fogNear: 40, fogFar: 200,
+    ground: [0x110a08, 0x1f120c, 0x372014], hemiSky: 0xff9a6a, hemiGround: 0x140804, hemiI: 1.05, key: 0xffc89a, keyI: 2.7, rim: 0xff6a2a, rimI: 2.4, accents: [0xff8a1a, 0x22e1ff],
+    floor: [0x271c17, 0x33251e], floorSide: 0x170f0c, rock: 0x2a1a12, decor: 'city', amb: 'dust', sun: 0xff8a3a, exposure: 1.1, bloom: 0.5, fillI: 45 },
+  ice: { id: 'ice', name: 'Cryo-Lab', sky: [0x020814, 0x08233f, 0x1fb6ff], fog: 0x061a30, fogNear: 45, fogFar: 220,
+    ground: [0x060e1a, 0x0c1a2c, 0x16304a], hemiSky: 0x8fd8ff, hemiGround: 0x040a14, hemiI: 1.05, key: 0xd8f0ff, keyI: 2.5, rim: 0x22e1ff, rimI: 2.6, accents: [0x22e1ff, 0x7c5cff],
+    floor: [0x172231, 0x1f2d3f], floorSide: 0x0c1420, rock: 0x15202e, decor: 'city', amb: 'snow', sun: 0x7fd8ff, exposure: 1.1, bloom: 0.5, fillI: 45, stars: true, flood: 0x0a6aa0 },
+  neon: { id: 'neon', name: 'Néon City', sky: [0x05020f, 0x2a0d55, 0xb02cff], fog: 0x1c0838, fogNear: 45, fogFar: 210,
+    ground: [0x0d0818, 0x17102c, 0x2a1d4a], hemiSky: 0x9a7cff, hemiGround: 0x0a0418, hemiI: 1.05, key: 0xe0d4ff, keyI: 2.6, rim: 0xff2fd0, rimI: 2.6, accents: [0xb02cff, 0x22e1ff],
+    floor: [0x221a3a, 0x2b2248], floorSide: 0x140e26, rock: 0x1d1636, decor: 'city', amb: 'rain', sun: 0xff8ae0, exposure: 1.1, bloom: 0.55, fillI: 45, stars: true },
+  lava: { id: 'lava', name: 'Fonderie', sky: [0x0e0406, 0x3a0e08, 0xc8420f], fog: 0x2a0c06, fogNear: 40, fogFar: 190,
+    ground: [0x120c0c, 0x1e1412, 0x2e1e1a], hemiSky: 0xff9a6a, hemiGround: 0x2a0a05, hemiI: 1.05, key: 0xffc49a, keyI: 2.7, rim: 0xff5a2a, rimI: 2.4, accents: [0xff5a1a, 0xffc23a],
+    floor: [0x2a1d19, 0x35251f], floorSide: 0x1a110e, rock: 0x221714, decor: 'obsidian', amb: 'embers', sun: 0xff7a3a, exposure: 1.1, bloom: 0.55, fillI: 50, lava: true },
+  candy: { id: 'candy', name: 'Zone Acide', sky: [0x020806, 0x0a2a18, 0x1f9a55], fog: 0x07200f, fogNear: 40, fogFar: 200,
+    ground: [0x07100b, 0x0d1d14, 0x183324], hemiSky: 0x9affc0, hemiGround: 0x020a05, hemiI: 1.05, key: 0xe0ffe8, keyI: 2.5, rim: 0xff2fd0, rimI: 2.4, accents: [0x39ff8a, 0xff2fd0],
+    floor: [0x16231d, 0x1d2e26], floorSide: 0x0b140f, rock: 0x132018, decor: 'city', amb: 'spores', sun: 0x6aff9a, exposure: 1.1, bloom: 0.55, fillI: 45, flood: 0x0c6a38 },
   space: { id: 'space', name: 'Station Orbitale', sky: [0x020210, 0x0a0a30, 0x2a1a5a], fog: 0x0a0a2a, fogNear: 80, fogFar: 320,
-    ground: [0x2a2a40, 0x3a3a58, 0x5a5a80], hemiSky: 0x8aa0ff, hemiGround: 0x101020, key: 0xe0e8ff, keyI: 2.4, rim: 0x6a8aff, rimI: 2.2, accents: [0x22e1ff, 0xff4fd8],
-    floor: [0x5a6488, 0x434c6e], floorSide: 0x262c48, rock: 0x3a3a50, decor: 'asteroids', amb: 'stars', tile: 'hex', sun: 0xaabbff, exposure: 1.05, bloom: 0.5, stars: true, fillI: 45 },
+    ground: [0x14141f, 0x1d1d2c, 0x2c2c42], hemiSky: 0x8aa0ff, hemiGround: 0x101020, hemiI: 1.05, key: 0xe0e8ff, keyI: 2.6, rim: 0x6a8aff, rimI: 2.4, accents: [0x22e1ff, 0xff4fd8],
+    floor: [0x22283c, 0x2b3249], floorSide: 0x141828, rock: 0x2a2a3c, decor: 'asteroids', amb: 'stars', sun: 0xaabbff, exposure: 1.1, bloom: 0.5, stars: true, fillI: 45 },
 };
 
 // Légère variation des couleurs à chaque partie : le décor n'est jamais tout à fait le même.
@@ -59,7 +60,7 @@ export function buildWorld(engine, theme, rng, opts = {}) {
   const sky = new THREE.Mesh(geo('sky', () => new THREE.SphereGeometry(600, 32, 16)), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false, ...SkyShader,
     uniforms: { uTop: { value: new THREE.Color(theme.sky[0]) }, uMid: { value: new THREE.Color(theme.sky[1]) }, uBot: { value: new THREE.Color(theme.sky[2]) },
-      uSun: { value: new THREE.Color(theme.sun) }, uSunDir: { value: sunDir }, uStars: { value: theme.stars || theme.id === 'neon' ? 1 : 0 } } }));
+      uSun: { value: new THREE.Color(theme.sun) }, uSunDir: { value: sunDir }, uStars: { value: theme.stars ? 1 : 0.35 } } }));
   sky.renderOrder = -10; sky.frustumCulled = false; group.add(sky);
   scene.fog = new THREE.Fog(theme.fog, theme.fogNear * (low ? 1.3 : 1), theme.fogFar);
   scene.background = new THREE.Color(theme.fog);
@@ -83,10 +84,10 @@ export function buildWorld(engine, theme, rng, opts = {}) {
     pg.setAttribute('color', new THREE.BufferAttribute(cols, 3)); pg.computeVertexNormals();
     const t = mesh(pg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, flatShading: true }), { cast: false });
     group.add(t);
-    if (theme.lava || theme.id === 'ice' || theme.id === 'meadow' || theme.id === 'candy') { // plan d'eau / lave lumineux
-      const wc = theme.lava ? 0xff4a10 : theme.id === 'ice' ? 0x7ac8ff : theme.id === 'candy' ? 0xff6ac8 : 0x3ab0ff;
-      const w = new THREE.Mesh(new THREE.CircleGeometry(420, 48), new THREE.MeshStandardMaterial({ color: wc, emissive: theme.lava ? 0xff3a00 : 0x000000, emissiveIntensity: theme.lava ? 1.6 : 0,
-        roughness: 0.08, metalness: 0.2, transparent: !theme.lava, opacity: 0.85 }));
+    if (theme.lava || theme.flood) { // lave ou liquide toxique lumineux
+      const wc = theme.lava ? 0x8a1c06 : theme.flood;
+      const w = new THREE.Mesh(new THREE.CircleGeometry(420, 48), new THREE.MeshStandardMaterial({ color: wc, emissive: wc, emissiveIntensity: theme.lava ? 0.4 : 0.16,
+        roughness: theme.lava ? 0.75 : 0.12, metalness: theme.lava ? 0 : 0.5, transparent: !theme.lava, opacity: 0.75 }));
       w.rotation.x = -Math.PI / 2; w.position.set(cx, baseY + (low ? 2 : 0.6), cz); group.add(w);
       anim.push((dt, t2) => { w.position.y = baseY + (low ? 2 : 0.6) + Math.sin(t2 * 0.6) * 0.12; });
     }
@@ -107,50 +108,50 @@ export function buildWorld(engine, theme, rng, opts = {}) {
   };
   const M = (x, y, z, s, ry = 0, sy = s, rx = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, 0)), new THREE.Vector3(s, sy, s));
   const dens = (engine.mobile ? 0.6 : 1) * density;
-  // rochers
-  const rocks = place(Math.round(70 * dens), clear + 3, decorRadius, (x, y, z) => M(x, y + 0.2, z, 0.6 + rng() * 2.4, rng() * 6, 0.4 + rng() * 1.4, (rng() - 0.5) * 0.4));
-  inst(geo('rock', () => { const g = new THREE.DodecahedronGeometry(1, 0); return g; }), mat(theme.rock, { rough: 0.95, flat: true }), rocks);
-  // végétation / éléments typiques du thème
+  // débris de béton
+  const rocks = place(Math.round(50 * dens), clear + 3, decorRadius, (x, y, z) => M(x, y + 0.2, z, 0.6 + rng() * 1.8, rng() * 6, 0.4 + rng() * 1.2, (rng() - 0.5) * 0.4));
+  inst(geo('rock', () => new THREE.BoxGeometry(1.4, 1, 1.2)), mat(theme.rock, { rough: 0.8, metal: 0.2 }), rocks);
   const d = theme.decor, nT = Math.round(110 * dens);
-  if (d === 'trees' || d === 'pines' || d === 'lollipops') {
-    const pos = place(nT, clear + 5, decorRadius, (x, y, z) => [x, y, z, 0.7 + rng() * 0.9, rng() * 6]);
-    const trunk = inst(geo('trunk', () => new THREE.CylinderGeometry(0.18, 0.28, 2, 7).translate(0, 1, 0)), mat(d === 'lollipops' ? 0xffffff : 0x7a5236, { rough: 0.9 }), pos.map(([x, y, z, s, r]) => M(x, y, z, s, r)));
-    const fg = d === 'pines' ? geo('pine', () => new THREE.ConeGeometry(1.3, 3.2, 8).translate(0, 3.2, 0)) : d === 'lollipops' ? geo('lolli', () => new THREE.SphereGeometry(1, 18, 12).scale(1, 1, 0.35).translate(0, 2.8, 0)) : geo('leaf', () => new THREE.IcosahedronGeometry(1.4, 1).translate(0, 3, 0));
-    const fm = new THREE.MeshStandardMaterial({ roughness: d === 'lollipops' ? 0.25 : 0.8, flatShading: d !== 'lollipops', metalness: 0 });
-    const im = inst(fg, fm, pos.map(([x, y, z, s, r]) => M(x, y, z, s, r)));
-    const pal = d === 'pines' ? [0x2e6b5a, 0x3b8a6e, 0xe8f4ff] : d === 'lollipops' ? [0xff4f9a, 0x8a5cff, 0x2fe0c0, 0xffc23a] : [0x3aa35a, 0x5cc04f, 0x2e8a4a, 0x9ad04a, 0xff9ac8];
-    pos.forEach((_, i) => im.setColorAt(i, new THREE.Color(pal[Math.floor(rng() * pal.length)]).offsetHSL(0, 0, (rng() - 0.5) * 0.08)));
-    im.instanceColor.needsUpdate = true; void trunk;
-    // touffes d'herbe / fleurs
-    if (d !== 'pines') {
-      const tufts = place(Math.round(260 * dens), clear + 1, 60, (x, y, z) => M(x, y, z, 0.25 + rng() * 0.35, rng() * 6));
-      const tm = inst(geo('tuft', () => new THREE.ConeGeometry(0.4, 1, 5).translate(0, 0.5, 0)), new THREE.MeshStandardMaterial({ roughness: 0.9, flatShading: true }), tufts, false);
-      const tp = d === 'lollipops' ? [0xffffff, 0xff9ad0, 0xb8f0ff] : [0x4fb84a, 0x6fd05a, 0xffe36a, 0xff7ab0, 0xffffff];
-      tufts.forEach((_, i) => tm.setColorAt(i, new THREE.Color(tp[Math.floor(rng() * tp.length)]))); tm.instanceColor.needsUpdate = true;
+  if (d === 'city') {
+    // gratte-ciel instanciés + bandes de fenêtres néon + enseignes verticales
+    const tw = place(Math.round(85 * dens), clear + 14, decorRadius + 60, (x, y, z, r) => { const w = 3 + rng() * 6, h = 8 + rng() * (r > 70 ? 55 : 30); return [x, y - 1, z, w, h, rng() * 6]; });
+    inst(geo('tower', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), mat(0x0d0f1a, { rough: 0.35, metal: 0.7 }), tw.map(([x, y, z, w, h, r]) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r, 0)), new THREE.Vector3(w, h, w * (0.7 + rng() * 0.6)))));
+    const bands = [], bc = [], signs = [], sc = [], pal = [theme.accents[0], theme.accents[1], 0xffffff, 0xffd23f];
+    for (const [x, y, z, w, h, r] of tw) {
+      const n = 1 + Math.floor(rng() * 4);
+      for (let k = 0; k < n; k++) { bands.push(new THREE.Matrix4().compose(new THREE.Vector3(x, y + h * (0.2 + rng() * 0.75), z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r, 0)), new THREE.Vector3(w * 1.02, 0.18 + rng() * 0.3, w * 1.02 * 0.95))); bc.push(pal[Math.floor(rng() * 3)]); }
+      if (rng() < 0.45) { const a = r + (rng() < 0.5 ? 0 : Math.PI / 2); const ox = Math.cos(a) * w * 0.52, oz = Math.sin(a) * w * 0.52;
+        signs.push(new THREE.Matrix4().compose(new THREE.Vector3(x + ox, y + h * (0.3 + rng() * 0.4), z + oz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -a, 0)), new THREE.Vector3(0.35, 3 + rng() * 6, 1.2))); sc.push(pal[Math.floor(rng() * 4)]); }
     }
-  } else if (d === 'cactus') {
-    const pos = place(Math.round(nT * 0.6), clear + 5, decorRadius, (x, y, z) => M(x, y, z, 0.6 + rng() * 0.8, rng() * 6));
-    inst(geo('cactus', () => { const a = new THREE.CapsuleGeometry(0.4, 2.4, 4, 10).translate(0, 1.6, 0); return a; }), mat(0x3f9a4a, { rough: 0.7 }), pos);
-    inst(geo('cactus-arm', () => new THREE.CapsuleGeometry(0.25, 0.9, 4, 8).rotateZ(0.5).translate(0.7, 2, 0)), mat(0x3f9a4a, { rough: 0.7 }), pos);
-    const mesas = place(10, 50, 150, (x, y, z) => M(x, y - 2, z, 6 + rng() * 10, rng() * 6, 1.5 + rng() * 2));
-    inst(geo('mesa', () => new THREE.CylinderGeometry(1, 1.3, 6, 9).translate(0, 3, 0)), mat(0xc0683a, { rough: 0.95, flat: true }), mesas);
-  } else if (d === 'neonpillars' || d === 'obsidian' || d === 'asteroids') {
+    const bm = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: true }), b1 = inst(geo('wband', () => new THREE.BoxGeometry(1, 1, 1)), bm, bands, false);
+    bc.forEach((c, k) => b1.setColorAt(k, new THREE.Color(c).multiplyScalar(1.6))); if (b1.instanceColor) b1.instanceColor.needsUpdate = true;
+    if (signs.length) { const s1 = inst(geo('sign', () => new THREE.BoxGeometry(1, 1, 1)), new THREE.MeshBasicMaterial({ color: 0xffffff }), signs, false); sc.forEach((c, k) => s1.setColorAt(k, new THREE.Color(c).multiplyScalar(2))); s1.instanceColor.needsUpdate = true; }
+    // lampadaires néon autour de l'aire de jeu
+    const posts = place(Math.round(26 * dens), clear + 2, clear + 14, (x, y, z) => [x, y, z]);
+    inst(geo('lpost', () => new THREE.CylinderGeometry(0.08, 0.12, 5, 6).translate(0, 2.5, 0)), mat(0x20222e, { metal: 0.8, rough: 0.3 }), posts.map(([x, y, z]) => M(x, y, z, 1)));
+    const lc = inst(geo('lamp', () => new THREE.BoxGeometry(0.3, 1.4, 0.3).translate(0, 5.2, 0)), new THREE.MeshBasicMaterial({ color: 0xffffff }), posts.map(([x, y, z]) => M(x, y, z, 1)), false);
+    posts.forEach((_, k) => lc.setColorAt(k, new THREE.Color(theme.accents[k % 2]).multiplyScalar(2))); lc.instanceColor.needsUpdate = true;
+    // trafic aérien : véhicules lumineux en orbite autour de la ville
+    const NC = engine.mobile ? 24 : 44, cars = new THREE.InstancedMesh(geo('car', () => new THREE.BoxGeometry(0.7, 0.3, 1.6)), new THREE.MeshBasicMaterial({ color: 0xffffff }), NC);
+    const lanes = Array.from({ length: NC }, (_, k) => ({ r: clear + 30 + rng() * 70, h: 14 + rng() * 30, w: (0.05 + rng() * 0.08) * (k % 2 ? 1 : -1), a: rng() * Math.PI * 2 }));
+    lanes.forEach((l, k) => cars.setColorAt(k, new THREE.Color(k % 3 ? 0xffe8c0 : theme.accents[k % 2]).multiplyScalar(2.2)));
+    cars.frustumCulled = false; group.add(cars);
+    const mm = new THREE.Matrix4(), qq = new THREE.Quaternion(), vv = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), YY = new THREE.Vector3(0, 1, 0);
+    anim.push((dt) => { lanes.forEach((l, k) => { l.a += l.w * dt; vv.set(cx + Math.cos(l.a) * l.r, l.h, cz + Math.sin(l.a) * l.r); qq.setFromAxisAngle(YY, -l.a + (l.w > 0 ? 0 : Math.PI)); mm.compose(vv, qq, one); cars.setMatrixAt(k, mm); }); cars.instanceMatrix.needsUpdate = true; });
+  } else if (d === 'obsidian' || d === 'asteroids') {
     const pos = place(Math.round(nT * 0.5), clear + 6, decorRadius + 30, (x, y, z) => M(x, y, z, 0.8 + rng() * 1.6, rng() * 6, 2 + rng() * 9));
-    const col = d === 'neonpillars' ? 0x2a1f5a : d === 'obsidian' ? 0x15100e : 0x4a4a62;
-    const g2 = d === 'neonpillars' ? geo('npil', () => new THREE.BoxGeometry(1.6, 4, 1.6).translate(0, 2, 0)) : geo('spire', () => new THREE.ConeGeometry(1, 4, 6).translate(0, 2, 0));
-    inst(g2, mat(col, { rough: 0.35, metal: 0.4, flat: true }), pos);
-    // bandes lumineuses
+    inst(geo('spire', () => new THREE.ConeGeometry(1, 4, 6).translate(0, 2, 0)), mat(d === 'obsidian' ? 0x15100e : 0x3a3a50, { rough: 0.35, metal: 0.4, flat: true }), pos);
     const em = d === 'obsidian' ? 0xff5a1a : theme.accents[0];
-    const bands = pos.map((m) => { const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); m.decompose(p, q, s); p.y += s.y * (1 + rng() * 2); return new THREE.Matrix4().compose(p, q, new THREE.Vector3(s.x * 1.05, 0.12, s.z * 1.05)); });
-    inst(geo('band', () => new THREE.BoxGeometry(1.65, 1, 1.65)), mat(em, { emissive: em, ei: 2.5 }), bands, false);
+    const bands = pos.map((m) => { const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); m.decompose(p, q, s); p.y += s.y * (1 + rng() * 2); return new THREE.Matrix4().compose(p, q, new THREE.Vector3(s.x * 0.8, 0.12, s.z * 0.8)); });
+    inst(geo('band', () => new THREE.CylinderGeometry(1, 1, 1, 6)), mat(em, { emissive: em, ei: 2.5 }), bands, false);
   }
   // ---- îles flottantes et cristaux animés (objets vivants dans le décor)
   const nIs = engine.mobile ? 4 : 7;
   for (let i = 0; i < nIs; i++) {
     const a = rng() * Math.PI * 2, r = clear + 25 + rng() * 60, y = (low ? -4 : 8) + rng() * 16, s = 1.5 + rng() * 2.5;
     const isl = new THREE.Group(); isl.position.set(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r);
-    const topc = mesh(geo('isl-top', () => new THREE.CylinderGeometry(1, 0.9, 0.5, 9)), mat(theme.ground[1], { rough: 0.9, flat: true })); topc.scale.set(s, 1, s); isl.add(topc);
-    const bot = mesh(geo('isl-bot', () => new THREE.ConeGeometry(0.9, 2.2, 9).rotateX(Math.PI).translate(0, -1.35, 0)), mat(theme.rock, { rough: 0.95, flat: true })); bot.scale.set(s, s * 0.8, s); isl.add(bot);
+    const topc = mesh(geo('isl-top', () => new THREE.CylinderGeometry(1, 0.9, 0.5, 8)), mat(0x1a1d2a, { rough: 0.35, metal: 0.7 })); topc.scale.set(s, 1, s); isl.add(topc);
+    const bot = mesh(geo('isl-bot', () => new THREE.ConeGeometry(0.9, 1.4, 8).rotateX(Math.PI).translate(0, -0.95, 0)), mat(theme.accents[i % 2], { emissive: theme.accents[i % 2], ei: 1.2, rough: 0.3 })); bot.scale.set(s, s * 0.8, s); isl.add(bot);
     const cr = mesh(geo('isl-cr', () => new THREE.OctahedronGeometry(0.5, 0)), mat(theme.accents[i % 2], { emissive: theme.accents[i % 2], ei: 1.8, flat: true }));
     cr.position.y = 1.4 + s * 0.2; cr.scale.set(1, 1.6, 1); isl.add(cr);
     const gl = glowSprite(theme.accents[i % 2], 3, 0.5); gl.position.copy(cr.position); isl.add(gl);
@@ -159,7 +160,7 @@ export function buildWorld(engine, theme, rng, opts = {}) {
     anim.push((dt, t) => { isl.position.y = y0 + Math.sin(t * 0.5 + ph) * 0.8; isl.rotation.y += dt * 0.05; cr.rotation.y += dt * 1.2; cr.position.y = 1.4 + s * 0.2 + Math.sin(t * 2 + ph) * 0.2; });
   }
   // ---- nuages
-  if (!theme.stars) {
+  if (false) {
     const cl = [], ng = engine.mobile ? 8 : 14;
     for (let i = 0; i < ng; i++) {
       const a = rng() * Math.PI * 2, r = 70 + rng() * 140, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, y = 30 + rng() * 30;
@@ -168,7 +169,7 @@ export function buildWorld(engine, theme, rng, opts = {}) {
     const cm = theme.id === 'neon' || theme.lava ? mat(theme.sky[1], { rough: 1, emissive: theme.sky[2], ei: 0.25 }) : mat(0xffffff, { rough: 1, emissive: 0xffffff, ei: 0.25 });
     const clouds = inst(geo('cloud', () => new THREE.IcosahedronGeometry(1, 1)), cm, cl, false);
     anim.push((dt) => { clouds.position.x += dt * 0.8; if (clouds.position.x > 60) clouds.position.x = -60; });
-  } else {
+  } else if (theme.id === 'space') {
     // planète au loin
     const pl = mesh(new THREE.SphereGeometry(60, 48, 32), mat(0x6a4aff, { rough: 0.8, emissive: 0x2a1a8a, ei: 0.4 }), { cast: false, receive: false });
     pl.position.set(cx - 180, 60, cz - 260); group.add(pl);
@@ -178,6 +179,8 @@ export function buildWorld(engine, theme, rng, opts = {}) {
   }
   // ---- particules d'ambiance
   const A = {
+    rain: { rate: 150, spread: 36, y0: 4, h: 14, v: 0.3, vy: -22, life: 0.75, size: 0.07, colors: [0x9fb8ff, 0xc8d4ff], shape: 0, alpha: 0.55 },
+    spores: { rate: 22, spread: 50, y0: 0.3, h: 9, v: 0.5, vy: 0.4, life: 5, size: 0.2, colors: [0x39ff8a, 0xb8ff3a], shape: 0, alpha: 1 },
     pollen: { rate: 14, spread: 50, y0: 0.5, h: 8, v: 0.6, vy: 0.2, life: 5, size: 0.14, colors: [0xffffff, 0xfff3a0], shape: 0, alpha: 0.8 },
     dust: { rate: 16, spread: 50, y0: 0, h: 6, v: 2, vy: 0.1, life: 4, size: 0.5, colors: [0xffe0b0], shape: 2, alpha: 0.18, normal: true },
     snow: { rate: 40, spread: 60, y0: 8, h: 14, v: 0.8, vy: -1.4, life: 7, size: 0.16, colors: [0xffffff], shape: 2, alpha: 0.9, normal: true },

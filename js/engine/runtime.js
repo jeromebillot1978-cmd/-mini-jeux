@@ -71,7 +71,9 @@ export class GameRun {
     this.diff = clamp(opt.difficulty ?? 0.35, 0, 1);
     this.state = 'intro'; this.points = 0; this.comboN = 0; this.bestCombo = 0; this.elapsed = 0; this.timers = [];
     const perks = opt.perks || {};
-    this.maxLives = def.lives === 0 ? 0 : (def.lives ?? 3) + (perks.lives || 0);
+    // mode exigeant : une vie de moins par épreuve (minimum 2)
+    this.maxLives = def.lives === 0 ? 0 : Math.max(2, (def.lives ?? 3) - 1) + (perks.lives || 0);
+    this.pace = 1.15; // tout le jeu tourne 15 % plus vite (le chrono reste en temps réel)
     this.livesN = this.maxLives; this.shield = perks.shield || 0;
     this.total = def.time ? def.time + (perks.time || 0) : 0; this.left = this.total;
     this.mult = perks.mult || 1; this.comboStart = perks.combo || 0;
@@ -163,7 +165,7 @@ export class GameRun {
           else this.finish(t === 'win' ? true : t === 'lose' ? false : this.points >= (this.def.par * (this.def.minRatio ?? 0.35)));
         }
       }
-      if (this.state === 'play') i.update?.(dt);
+      if (this.state === 'play') i.update?.(dt * this.pace);
       if (this.state === 'play' && i.tap) for (const t of this.app.input.taps) i.tap(t);
     } else if (this.state === 'count' || this.state === 'intro') i.idle?.(dt);
     else if (this.state === 'end') i.update?.(dt * 0.25);
@@ -174,8 +176,8 @@ export class GameRun {
     const stars = ok ? (this.points >= def.par ? 3 : this.points >= def.par * 0.6 ? 2 : 1) : 0;
     this.result = { ok, stars, score: this.points, bestCombo: this.bestCombo, id: def.id };
     const app = this.app, f = this.ctx.focus || this.e.rig.curLook;
-    if (ok) { app.audio.play('win'); this.e.particles.emit('victory', f.clone ? f.clone() : f, 0xffffff, 1); app.hud.message(stars === 3 ? 'PARFAIT !' : 'RÉUSSI !', false, 1.4); }
-    else { app.audio.play('lose'); app.hud.message(this.left <= 0 && this.total ? 'TEMPS ÉCOULÉ' : 'PERDU !', true, 1.4); }
+    if (ok) { app.audio.play('win'); this.e.particles.emit('victory', f.clone ? f.clone() : f, 0xffffff, 1); app.hud.message(stars === 3 ? 'RANG S' : 'MISSION OK', false, 1.4); }
+    else { app.audio.play('lose'); app.hud.message(this.left <= 0 && this.total ? 'TEMPS ÉCOULÉ' : 'ÉCHEC', true, 1.4); }
     this.e.timeScale = 0.35; this._slowT = setTimeout(() => { this.e.timeScale = 1; }, 900);
     this._endT = setTimeout(() => { if (!this.disposed) this.opt.onEnd?.(this.result); }, 1500);
   }

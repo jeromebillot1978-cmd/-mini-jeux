@@ -132,7 +132,7 @@ export const precision = {
 
 // ---------------------------------------------------------------- PARCOURS D'ÉQUILIBRE
 export const balance = {
-  id: 'balance', name: 'Parcours d\'équilibre', cat: 'adresse', icon: '⚖️', desc: 'Incline le plateau pour faire rouler ta bulle et récupérer toutes les gemmes. Ne tombe pas !',
+  id: 'balance', name: 'Parcours d\'équilibre', cat: 'adresse', icon: '⚖️', desc: 'Incline le plateau pour guider ta sphère de confinement et récupérer toutes les gemmes. Pas de rambarde.',
   controls: 'move', themes: ['candy', 'meadow', 'space', 'ice'], time: 50, timeout: 'score', lives: 3, par: 1500, goal: 'Récupère toutes les gemmes',
   world: () => ({ low: true, clear: 30 }),
   setup(ctx) {

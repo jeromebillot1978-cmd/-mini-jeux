@@ -14,26 +14,27 @@ import { GAMES, CATS, byId } from './games/index.js';
 const $ = (id) => document.getElementById(id);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
+export const RANK = (st, played = true) => (played ? ['C', 'B', 'A', 'S'][st] : '—');
 const PERKS = [
-  { id: 'heart', icon: '❤️', name: '+1 cœur', desc: 'Une chance de plus pour la campagne', apply: (c) => { c.hearts++; } },
+  { id: 'heart', icon: '❤️', name: '+1 vie de campagne', desc: 'Une épreuve ratée de plus autorisée', apply: (c) => { c.hearts++; } },
   { id: 'mult', icon: '✖️', name: 'Score x1,25', desc: 'Tous tes points sont multipliés', apply: (c) => { c.perks.mult = +(c.perks.mult * 1.25).toFixed(3); } },
   { id: 'time', icon: '⏱️', name: '+5 secondes', desc: 'Sur toutes les épreuves chronométrées', apply: (c) => { c.perks.time += 5; } },
   { id: 'shield', icon: '🛡️', name: 'Bouclier', desc: 'Absorbe un coup à chaque manche', apply: (c) => { c.perks.shield++; } },
-  { id: 'lives', icon: '💖', name: '+1 vie', desc: 'Une vie de plus dans chaque épreuve', apply: (c) => { c.perks.lives++; } },
+  { id: 'lives', icon: '🔋', name: '+1 cellule', desc: 'Une cellule d\'énergie de plus par épreuve', apply: (c) => { c.perks.lives++; } },
   { id: 'combo', icon: '🔥', name: 'Combo express', desc: 'Le multiplicateur démarre plus haut', apply: (c) => { c.perks.combo += 4; } },
-  { id: 'coins', icon: '🪙', name: '+150 pièces', desc: 'Directement dans ta tirelire', apply: (c, app) => { app.addCoins(150); } },
+  { id: 'coins', icon: '🪙', name: '+150 crédits', desc: 'Versés immédiatement', apply: (c, app) => { app.addCoins(150); } },
 ];
 const TROPHIES = [
   { id: 'first', icon: '🎉', name: 'Première partie', ok: (d) => d.totalGames >= 1 },
-  { id: 'perfect', icon: '🌟', name: 'Perfection (3 étoiles)', ok: (d) => Object.values(d.stars).some((s) => s >= 3) },
-  { id: 'explorer', icon: '🧭', name: 'Explorateur : les 25 jeux', ok: (d) => Object.keys(d.played).length >= 25 },
-  { id: 's30', icon: '⭐', name: '30 étoiles', ok: () => Save.starsTotal() >= 30 },
-  { id: 's60', icon: '💫', name: '60 étoiles', ok: () => Save.starsTotal() >= 60 },
-  { id: 's75', icon: '👑', name: 'Légende : 75 étoiles', ok: () => Save.starsTotal() >= 75 },
+  { id: 'perfect', icon: '🌟', name: 'Premier rang S', ok: (d) => Object.values(d.stars).some((s) => s >= 3) },
+  { id: 'explorer', icon: '🧭', name: 'Les 25 épreuves jouées', ok: (d) => Object.keys(d.played).length >= 25 },
+  { id: 's30', icon: '⭐', name: 'Maîtrise 30', ok: () => Save.starsTotal() >= 30 },
+  { id: 's60', icon: '💫', name: 'Maîtrise 60', ok: () => Save.starsTotal() >= 60 },
+  { id: 's75', icon: '👑', name: 'Légende : rang S partout', ok: () => Save.starsTotal() >= 75 },
   { id: 'champ', icon: '🏆', name: 'Champion de campagne', ok: (d) => d.campaignWins >= 1 },
   { id: 'combo', icon: '🔥', name: 'Combo x20', ok: (d) => (d.bestCombo || 0) >= 20 },
-  { id: 'rich', icon: '💰', name: '2 000 pièces gagnées', ok: (d) => (d.earned || 0) >= 2000 },
-  { id: 'collector', icon: '🤖', name: 'Collectionneur : 5 robots', ok: (d) => d.skins.length >= 5 },
+  { id: 'rich', icon: '💰', name: '2 000 crédits gagnés', ok: (d) => (d.earned || 0) >= 2000 },
+  { id: 'collector', icon: '🤖', name: 'Collectionneur : 5 androïdes', ok: (d) => d.skins.length >= 5 },
   { id: 'marathon', icon: '🏃', name: 'Marathon : 50 parties', ok: (d) => d.totalGames >= 50 },
 ];
 
@@ -165,22 +166,22 @@ class App {
   renderHub(cat) {
     const d = Save.d, g = $('grid');
     g.innerHTML = GAMES.filter((x) => cat === 'all' || x.cat === cat).map((x, i) => {
-      const s = d.stars[x.id] || 0, b = d.best[x.id];
+      const s = d.stars[x.id] || 0, b = d.best[x.id], rk = RANK(s, !!d.played[x.id]);
       return `<button class="card" data-id="${x.id}" style="--c1:${CATS[x.cat].color};animation-delay:${i * 0.025}s">${d.played[x.id] ? '' : '<span class="new">NOUVEAU</span>'}
         <span class="ic">${x.icon}</span><small>${CATS[x.cat].name}</small><b>${x.name}</b>
-        <span class="st"><span>${[0, 1, 2].map((k) => `<i class="${k < s ? 'on' : ''}">★</i>`).join('')}</span><span>${b ? fmt(b) : '—'}</span></span></button>`;
+        <span class="st"><span class="rk ${rk}">${rk}</span><span>${b ? fmt(b) : '—'}</span></span></button>`;
     }).join('');
-    g.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { this.audio.play('click'); const def = byId[c.dataset.id], s = d.stars[def.id] || 0; this.mode = 'single'; this.startGame(def, { difficulty: 0.2 + s * 0.15 + Math.random() * 0.1 }); }));
+    g.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => { this.audio.play('click'); const def = byId[c.dataset.id], s = d.stars[def.id] || 0; this.mode = 'single'; this.startGame(def, { difficulty: Math.min(1, 0.45 + s * 0.15 + Math.random() * 0.1) }); }));
   }
   // ---------- garage ----------
   renderGarage() {
     const d = Save.d;
     $('skins').innerHTML = SKINS.map((s) => { const own = d.skins.includes(s.id), on = d.skin === s.id, hex = (c) => '#' + c.toString(16).padStart(6, '0');
       return `<button class="skin ${on ? 'on' : ''} ${own ? '' : 'locked'}" data-id="${s.id}"><span class="sw" style="background:radial-gradient(circle at 35% 30%,#fff,${hex(s.color)} 45%,${hex(s.accent)})"></span>
-        <b>${s.name}</b><small>${on ? '✔ Équipé' : own ? 'Équiper' : `🪙 ${fmt(s.price)}`}</small></button>`; }).join('');
+        <b>${s.name}</b><small>${on ? 'Équipé' : own ? 'Équiper' : `🪙 ${fmt(s.price)}`}</small></button>`; }).join('');
     $('skins').querySelectorAll('.skin').forEach((b) => b.addEventListener('click', () => {
       const s = SKINS.find((x) => x.id === b.dataset.id);
-      if (!d.skins.includes(s.id)) { if (d.coins < s.price) { this.audio.play('bad'); toast(`Il te manque ${fmt(s.price - d.coins)} pièces`); return; }
+      if (!d.skins.includes(s.id)) { if (d.coins < s.price) { this.audio.play('bad'); toast(`Il te manque ${fmt(s.price - d.coins)} crédits`); return; }
         this.addCoins(-s.price); d.skins.push(s.id); this.audio.play('win'); toast(`${s.name} débloqué !`); }
       else this.audio.play('click');
       d.skin = s.id; Save.save(); this.showcase?.setSkin(s.id); this.renderGarage(); this.checkTrophies();
@@ -197,7 +198,7 @@ class App {
     this.mode = 'quick'; const d = Save.d, last = this.lastQuick;
     const pool = GAMES.filter((g) => g.id !== last).map((g) => ({ g, w: 1 / (1 + (d.played[g.id] || 0)) }));
     let r = Math.random() * pool.reduce((a, b) => a + b.w, 0); let def = pool[0].g; for (const p of pool) { r -= p.w; if (r <= 0) { def = p.g; break; } }
-    this.lastQuick = def.id; this.startGame(def, { difficulty: 0.2 + Math.random() * 0.45 });
+    this.lastQuick = def.id; this.startGame(def, { difficulty: 0.4 + Math.random() * 0.4 });
   }
   startCampaign() {
     const rng = makeRng();
@@ -208,7 +209,7 @@ class App {
   nextRound() {
     const c = this.campaign;
     if (c.hearts <= 0 || c.round >= c.total) { this.summary(); return; }
-    const def = c.order[c.round], diff = 0.12 + (c.round / (c.total - 1)) * 0.78;
+    const def = c.order[c.round], diff = 0.3 + (c.round / (c.total - 1)) * 0.7;
     this.startGame(def, { difficulty: diff, perks: { ...c.perks } });
   }
   startGame(def, opt = {}) {
@@ -226,11 +227,11 @@ class App {
     if (def.controls.includes('action')) ctl.push(touch ? `🔘 Bouton : ${(def.action || 'action').toLowerCase()}` : `␣ Espace : ${(def.action || 'action').toLowerCase()}`);
     if (def.controls.includes('tap')) ctl.push(touch ? '👆 Touche l\'écran' : '🖱️ Clic' + (def.id === 'rotate' ? ' ou flèches' : '') + (['align', 'reaction', 'stack'].includes(def.id) ? ' ou Espace' : ''));
     $('intro-ctrl').innerHTML = ctl.map((x) => `<li>${x}</li>`).join('');
-    const extra = [def.time ? `⏱️ ${def.time + (opt.perks?.time || 0)} s` : '', run.maxLives ? `❤️ ${run.maxLives}` : ''].filter(Boolean).join(' · ');
-    $('intro-goal').textContent = `🎯 ${def.goal}${extra ? ' · ' + extra : ''}`;
+    const extra = [def.time ? `${def.time + (opt.perks?.time || 0)} s` : '', run.maxLives ? `${run.maxLives} vie${run.maxLives > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+    $('intro-goal').textContent = `Objectif : ${def.goal}${extra ? ' · ' + extra : ''}`;
     $('btn-restart').style.display = this.mode === 'campaign' ? 'none' : '';
     this.show('intro', ['hud']); $('hud').classList.add('show');
-    if (this.mode === 'campaign') { const c = this.campaign; this.hud.pill(`Manche ${c.round + 1}/${c.total} · ${'❤️'.repeat(c.hearts)} · ${fmt(c.score)} pts${c.perks.mult > 1 ? ` · x${c.perks.mult}` : ''}`); } else this.hud.pill('');
+    if (this.mode === 'campaign') { const c = this.campaign; this.hud.pill(`Manche ${c.round + 1}/${c.total} · Vies ${'▮'.repeat(c.hearts)} · ${fmt(c.score)} pts${c.perks.mult > 1 ? ` · x${c.perks.mult}` : ''}`); } else this.hud.pill('');
     this.audio.setMood(1); this.audio.play('whoosh');
   }
   go() {
@@ -253,26 +254,26 @@ class App {
     const coins = Math.round(r.score / 10) + r.stars * 15 + newStars * 25;
     this.addCoins(coins);
     // panneau de résultat
-    $('res-title').textContent = r.ok ? (r.stars === 3 ? 'Parfait !' : 'Bravo !') : 'Dommage…';
-    const st = $$('#res-stars i'); st.forEach((s) => s.classList.remove('on'));
-    for (let i = 0; i < r.stars; i++) setTimeout(() => { st[i].classList.add('on'); this.audio.play('star', i); screenFlash('#ffd23f', 0.12); }, 450 + i * 320);
+    $('res-title').textContent = r.ok ? (r.stars === 3 ? 'Rang S · Parfait' : 'Mission accomplie') : 'Mission échouée';
+    const rk = RANK(r.ok ? r.stars : 0), re = $('res-rank'); re.className = `res-rank ${rk}`; re.textContent = rk;
+    setTimeout(() => { re.classList.add('on'); this.audio.play('star', r.stars); if (r.ok) screenFlash(rk === 'S' ? '#ffd23f' : '#22e1ff', 0.18); }, 500);
     const el = $('res-score'); let t0 = performance.now();
     const count = () => { const k = Math.min(1, (performance.now() - t0) / 900); el.textContent = fmt(r.score * easeOutCubic(k)); if (k < 1) requestAnimationFrame(count); }; count();
     $('res-best').textContent = isRec ? '🏅 Nouveau record !' : `Record : ${fmt(d.best[def.id] || 0)}`; $('res-best').classList.toggle('rec', isRec);
-    const rw = [`🪙 +${coins}`]; if (r.bestCombo >= 3) rw.push(`🔥 Combo max ${r.bestCombo}`); if (newStars) rw.push(`⭐ +${newStars} étoile${newStars > 1 ? 's' : ''}`);
+    const rw = [`🪙 +${coins} crédits`]; if (r.bestCombo >= 3) rw.push(`🔥 Combo max ${r.bestCombo}`); if (newStars) rw.push(`◆ +${newStars} maîtrise`);
     $('res-rewards').innerHTML = rw.map((x, i) => `<span style="animation-delay:${0.9 + i * 0.12}s">${x}</span>`).join('');
     const btns = $('res-btns'); btns.innerHTML = '';
     const add = (txt, cls, fn) => { const b = document.createElement('button'); b.className = `btn ${cls}`; b.textContent = txt; b.onclick = () => { this.audio.play('click'); fn(); }; btns.appendChild(b); };
     if (this.mode === 'campaign') {
       const c = this.campaign; c.score += r.score; c.list.push({ def, r }); if (!r.ok) c.hearts--; c.round++;
       const done = c.hearts <= 0 || c.round >= c.total;
-      if (!r.ok) rw.push(c.hearts > 0 ? `💔 Il reste ${c.hearts} cœur${c.hearts > 1 ? 's' : ''}` : '💔 Plus de cœurs');
+      if (!r.ok) rw.push(c.hearts > 0 ? `Il reste ${c.hearts} vie${c.hearts > 1 ? 's' : ''}` : 'Plus aucune vie');
       $('res-rewards').innerHTML = rw.map((x, i) => `<span style="animation-delay:${0.9 + i * 0.12}s">${x}</span>`).join('');
-      add(done ? 'Voir le bilan' : 'Manche suivante ›', 'btn-lg btn-primary pulse', () => { if (!done && c.round % 2 === 0) this.perks(); else this.nextRound(); });
+      add(done ? 'Voir le bilan' : 'Manche suivante', 'btn-lg btn-primary pulse', () => { if (!done && c.round % 2 === 0) this.perks(); else this.nextRound(); });
       add('Abandonner', 'btn-md btn-glass', () => { this.campaign = null; this.toMenu(); });
     } else {
-      if (this.mode === 'quick') { add('Encore un jeu ! ⚡', 'btn-lg btn-primary pulse', () => this.quick()); add('Rejouer ce jeu', 'btn-md btn-glass', () => this.startGame(def, this.run.opt)); }
-      else { add('Rejouer', 'btn-lg btn-primary pulse', () => this.startGame(def, { difficulty: Math.min(1, 0.2 + (d.stars[def.id] || 0) * 0.15 + Math.random() * 0.1) })); add('Jeu au hasard ⚡', 'btn-md btn-glass', () => this.quick()); }
+      if (this.mode === 'quick') { add('Épreuve suivante', 'btn-lg btn-primary pulse', () => this.quick()); add('Rejouer', 'btn-md btn-glass', () => this.startGame(def, this.run.opt)); }
+      else { add('Rejouer', 'btn-lg btn-primary pulse', () => this.startGame(def, { difficulty: Math.min(1, 0.45 + (d.stars[def.id] || 0) * 0.15 + Math.random() * 0.1) })); add('Épreuve au hasard', 'btn-md btn-glass', () => this.quick()); }
       add('Menu', 'btn-md btn-glass', () => this.toMenu());
     }
     Save.save(); this.checkTrophies();
@@ -280,7 +281,7 @@ class App {
   }
   perks() {
     const c = this.campaign, rng = makeRng(), opts = rng.shuffle(PERKS.slice()).slice(0, 3);
-    $('perks-sub').textContent = `Manche ${c.round + 1}/${c.total} à venir · ${'❤️'.repeat(c.hearts)} · ${fmt(c.score)} pts`;
+    $('perks-sub').textContent = `Manche ${c.round + 1}/${c.total} à venir · Vies ${'▮'.repeat(c.hearts)} · ${fmt(c.score)} pts`;
     $('perk-list').innerHTML = opts.map((p) => `<button class="perk" data-id="${p.id}"><i>${p.icon}</i><b>${p.name}</b><small>${p.desc}</small></button>`).join('');
     $('perk-list').querySelectorAll('.perk').forEach((b) => b.addEventListener('click', () => {
       const p = PERKS.find((x) => x.id === b.dataset.id); p.apply(c, this); this.audio.play('power'); screenFlash('#ffd23f', 0.3); toast(`${p.icon} ${p.name}`);
@@ -292,12 +293,12 @@ class App {
     const c = this.campaign, d = Save.d, win = c.hearts > 0;
     const total = Math.round(c.score), rec = total > d.campaignBest; if (rec) d.campaignBest = total; if (win) d.campaignWins++;
     const coins = Math.round(total / 6) + (win ? 300 : 0); this.addCoins(coins);
-    $('sum-title').textContent = win ? '🏆 Campagne réussie !' : 'Campagne terminée';
+    $('sum-title').textContent = win ? 'Campagne réussie' : 'Campagne terminée';
     let t0 = performance.now(); const el = $('sum-score');
     const count = () => { const k = Math.min(1, (performance.now() - t0) / 1200); el.textContent = fmt(total * easeOutCubic(k)); if (k < 1) requestAnimationFrame(count); }; count();
     $('sum-best').textContent = rec ? '🏅 Nouveau record de campagne !' : `Record : ${fmt(d.campaignBest)}`;
-    $('sum-list').innerHTML = c.list.map(({ def, r }) => `<li>${def.icon} ${def.name} ${r.ok ? '★'.repeat(r.stars) : '✖'}<em>${fmt(r.score)}</em></li>`).join('');
-    $('sum-rewards').innerHTML = [`🪙 +${coins}`, win ? '🏆 Victoire' : `Manches : ${c.list.length}`].map((x) => `<span>${x}</span>`).join('');
+    $('sum-list').innerHTML = c.list.map(({ def, r }) => `<li>${def.name} · rang ${RANK(r.ok ? r.stars : 0)}<em>${fmt(r.score)}</em></li>`).join('');
+    $('sum-rewards').innerHTML = [`🪙 +${coins} crédits`, win ? 'Victoire' : `Manches jouées : ${c.list.length}`].map((x) => `<span>${x}</span>`).join('');
     Save.save(); this.checkTrophies();
     if (win) { this.audio.play('win'); this.engine.particles.emit('victory', this.engine.rig.curLook.clone(), 0xffffff, 1.5); }
     this.hud.pill(''); this.show('summary', ['hud']);

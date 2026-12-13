@@ -1,5 +1,5 @@
 // PUZZLE : Labyrinthe 3D, Mémoire, Rotation de formes, Alignement d'objets
-import { THREE, V3, TAU, pool, makeBlock, makeCoin, makeArrow, emojiTexture, glowSprite, groundDisc, mat, mesh } from './kit.js';
+import { THREE, V3, TAU, pool, makeBlock, makeCoin, makeArrow, glyphTexture, glowSprite, groundDisc, mat, mesh } from './kit.js';
 
 // ---------------------------------------------------------------- LABYRINTHE 3D
 export const maze = {
@@ -57,7 +57,8 @@ export const maze = {
 };
 
 // ---------------------------------------------------------------- MÉMOIRE
-const SYMBOLS = ['🍓', '🚀', '⭐', '🐱', '🍩', '🎈', '🌈', '💎', '👾', '🍀', '🔥', '🎵', '🦄', '🍉'];
+const SYMBOLS = ['tri', 'sq', 'circ', 'dia', 'cross', 'plus', 'hex', 'bolt', 'star', 'ring2', 'arrow', 'eye', 'wave', 'chev'];
+const SYMCOL = ['#22e1ff', '#ff2fd0', '#ffd23f', '#39ff8a', '#ff5a3a', '#b07cff', '#7dffef'];
 export const memory = {
   id: 'memory', name: 'Mémoire', cat: 'puzzle', icon: '🃏', desc: 'Mémorise les cartes, puis retrouve toutes les paires le plus vite possible.',
   controls: 'tap', themes: ['candy', 'meadow', 'neon', 'ice'], time: 70, timeout: 'score', lives: 0, par: 1800, goal: 'Retrouve toutes les paires',
@@ -66,10 +67,10 @@ export const memory = {
     const [C, Rr] = diff < 0.34 ? [4, 3] : diff < 0.67 ? [4, 4] : [5, 4], pairs = (C * Rr) / 2;
     const sy = rng.shuffle(SYMBOLS.slice()).slice(0, pairs), deck = rng.shuffle([...sy, ...sy]);
     const table = makeBlock(ctx.theme, C * 2.1 + 1.5, 0.6, Rr * 2.6 + 1.5); ctx.add(table);
-    const back = new THREE.MeshPhysicalMaterial({ map: emojiTexture('✦', '#2a1a6a', '#7c5cff'), roughness: 0.35, clearcoat: 1 });
+    const back = new THREE.MeshPhysicalMaterial({ map: glyphTexture('logo', '#7c5cff', true), roughness: 0.35, metalness: 0.3, clearcoat: 1 });
     const side = mat(0xffffff, { rough: 0.3 });
     const cards = deck.map((s, i) => {
-      const face = new THREE.MeshPhysicalMaterial({ map: emojiTexture(s, '#fbf7ff', '#ffd9f0'), color: 0xc8c8c8, roughness: 0.5, clearcoat: 0.6, emissive: 0x000000 });
+      const tex = glyphTexture(s, SYMCOL[SYMBOLS.indexOf(s) % SYMCOL.length]); const face = new THREE.MeshPhysicalMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.7, roughness: 0.4, metalness: 0.3, clearcoat: 1 });
       const m = mesh(new THREE.BoxGeometry(1.75, 0.12, 2.25), [side, side, back, face, side, side]);
       const g = new THREE.Group(); g.add(m); const x = (i % C - (C - 1) / 2) * 2.1, z = (Math.floor(i / C) - (Rr - 1) / 2) * 2.6;
       g.position.set(x, 0.1, z); ctx.add(g); g.userData = { s, up: false, done: false, rot: 0, lift: 0, face, home: V3(x, 0.1, z) }; return g;
@@ -85,7 +86,7 @@ export const memory = {
         c.position.y = u.home.y + Math.sin(Math.min(Math.PI, Math.abs(u.rot - tgt) / Math.PI * Math.PI)) * 0.8 + u.lift; },
       update(dt) {
         if (busy > 0) busy -= dt;
-        cards.forEach((c) => { this.anim(c, dt); if (c.userData.done) { c.userData.lift = 0.15 + Math.sin(ctx.time * 3 + c.position.x) * 0.06; c.userData.face.emissiveIntensity = 0.25 + Math.sin(ctx.time * 4) * 0.1; } });
+        cards.forEach((c) => { this.anim(c, dt); if (c.userData.done) { c.userData.lift = 0.15 + Math.sin(ctx.time * 3 + c.position.x) * 0.06; c.userData.face.emissiveIntensity = 1 + Math.sin(ctx.time * 4) * 0.25; } });
         ctx.progress(`Paires : ${found} / ${pairs}`);
       },
       tap(t) {
@@ -96,7 +97,7 @@ export const memory = {
           const [a, b] = open; busy = 0.45;
           ctx.after(0.4, () => {
             if (a.userData.s === b.userData.s) {
-              a.userData.done = b.userData.done = true; [a, b].forEach((x) => { x.userData.face.emissive.set(0x3dffa8); fx.emit('burst', x.position.clone().setY(0.8), 0x3dffa8, 0.6); });
+              a.userData.done = b.userData.done = true; [a, b].forEach((x) => { x.userData.face.emissive.set(0x9affc8); fx.emit('burst', x.position.clone().setY(0.8), 0x3dffa8, 0.6); });
               found++; ctx.combo(b.position); ctx.score(100, b.position.clone().setY(1.5)); ctx.sfx('good'); open = [];
               if (found === pairs) { ctx.score(Math.round(ctx.left * 15), V3(0, 2, 0), { noMult: true }); ctx.end(true); }
             } else { ctx.sfx('bad'); ctx.breakCombo(); busy = 0.8; ctx.after(0.75, () => { flip(a, false); flip(b, false); open = []; }); }
