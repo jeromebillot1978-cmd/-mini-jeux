@@ -4,7 +4,9 @@ export class Input {
     this.canvas = canvas;
     this.move = { x: 0, y: 0 };            // -1..1, y négatif = vers l'avant (haut de l'écran)
     this.action = false; this.pressed = false; this.released = false;
-    this.taps = [];                          // { x, y } en coordonnées normalisées (-1..1)
+    this.taps = [];
+    // pointeur suivi en continu (glisser-déposer, visée) : coordonnées normalisées -1..1
+    this.ptr = { down: false, x: 0, y: 0, pressed: false, released: false, id: null };                          // { x, y } en coordonnées normalisées (-1..1)
     this.keys = new Set();
     this.mode = 'none';                      // 'move' | 'tap' | 'action' | 'move+tap' | 'none'
     this.touchUI = matchMedia('(pointer:coarse)').matches || 'ontouchstart' in window;
@@ -27,6 +29,7 @@ export class Input {
   }
   resetJoy() { this.joy.id = null; this.joy.x = this.joy.y = 0; this.el.joy.classList.remove('on'); this.el.knob.style.transform = ''; }
   bind() {
+    const setPtr = (e) => { this.ptr.x = (e.clientX / innerWidth) * 2 - 1; this.ptr.y = -(e.clientY / innerHeight) * 2 + 1; };
     const down = (e) => {
       if (!this.enabled) return;
       if (e.target.closest && e.target.closest('button') && e.target !== this.el.act && !this.el.act.contains(e.target)) return;
@@ -36,6 +39,7 @@ export class Input {
         const s = this.el.joy.style; s.left = `${e.clientX}px`; s.top = `${e.clientY}px`; this.el.joy.classList.add('on');
         e.preventDefault(); return;
       }
+      if (this.ptr.id === null) { this.ptr.id = e.pointerId; this.ptr.down = true; this.ptr.pressed = true; setPtr(e); }
       if (this.mode.includes('tap')) {
         this.taps.push({ x: (e.clientX / innerWidth) * 2 - 1, y: -(e.clientY / innerHeight) * 2 + 1, px: e.clientX, py: e.clientY });
       } else if (this.mode.includes('action') && e.pointerType === 'mouse' && e.target === this.canvas) {
@@ -43,7 +47,7 @@ export class Input {
       }
     };
     const moveH = (e) => {
-      if (e.pointerId !== this.joy.id) return;
+      if (e.pointerId !== this.joy.id) { if (this.ptr.id === null || e.pointerId === this.ptr.id) setPtr(e); return; }
       const R = 56; let dx = e.clientX - this.joy.ox, dy = e.clientY - this.joy.oy; const d = Math.hypot(dx, dy);
       if (d > R) { // le joystick suit le doigt s'il dépasse
         this.joy.ox += dx * (1 - R / d) * 0.5; this.joy.oy += dy * (1 - R / d) * 0.5;
@@ -57,6 +61,7 @@ export class Input {
     };
     const up = (e) => {
       if (e.pointerId === this.joy.id) { this.resetJoy(); this.placeJoyHome(); }
+      if (e.pointerId === this.ptr.id) { this.ptr.id = null; this.ptr.down = false; this.ptr.released = true; setPtr(e); }
       if (e.pointerType === 'mouse' && this.action && !this._actPointer) this.setAction(false);
     };
     window.addEventListener('pointerdown', down, { passive: false });
@@ -89,6 +94,6 @@ export class Input {
     if (x || y) { const l = Math.hypot(x, y); x /= l; y /= l; } else { x = this.joy.x; y = this.joy.y; }
     this.move.x = x; this.move.y = y;
   }
-  endFrame() { this.pressed = false; this.released = false; this.taps.length = 0; }
-  clear() { this.keys.clear(); this.setAction(false); this.pressed = this.released = false; this.taps.length = 0; this.resetJoy(); }
+  endFrame() { this.pressed = false; this.released = false; this.taps.length = 0; this.ptr.pressed = this.ptr.released = false; }
+  clear() { this.ptr.down = false; this.ptr.id = null; this.keys.clear(); this.setAction(false); this.pressed = this.released = false; this.taps.length = 0; this.resetJoy(); }
 }

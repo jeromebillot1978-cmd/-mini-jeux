@@ -27,10 +27,10 @@ const PERKS = [
 const TROPHIES = [
   { id: 'first', icon: '🎉', name: 'Première partie', ok: (d) => d.totalGames >= 1 },
   { id: 'perfect', icon: '🌟', name: 'Premier rang S', ok: (d) => Object.values(d.stars).some((s) => s >= 3) },
-  { id: 'explorer', icon: '🧭', name: 'Les 25 épreuves jouées', ok: (d) => Object.keys(d.played).length >= 25 },
+  { id: 'explorer', icon: '🧭', name: 'Toutes les épreuves jouées', ok: (d) => GAMES.every((g) => d.played[g.id]) },
   { id: 's30', icon: '⭐', name: 'Maîtrise 30', ok: () => Save.starsTotal() >= 30 },
   { id: 's60', icon: '💫', name: 'Maîtrise 60', ok: () => Save.starsTotal() >= 60 },
-  { id: 's75', icon: '👑', name: 'Légende : rang S partout', ok: () => Save.starsTotal() >= 75 },
+  { id: 's75', icon: '👑', name: 'Légende : rang S partout', ok: (d) => GAMES.every((g) => (d.stars[g.id] || 0) >= 3) },
   { id: 'champ', icon: '🏆', name: 'Champion de campagne', ok: (d) => d.campaignWins >= 1 },
   { id: 'combo', icon: '🔥', name: 'Combo x20', ok: (d) => (d.bestCombo || 0) >= 20 },
   { id: 'rich', icon: '💰', name: '2 000 crédits gagnés', ok: (d) => (d.earned || 0) >= 2000 },
@@ -117,7 +117,7 @@ class App {
   }
   refreshWallet() {
     const d = Save.d; $$('#coins,.coins').forEach((e) => (e.textContent = fmt(d.coins)));
-    const st = Save.starsTotal(); $$('#stars-total,.stars-total').forEach((e) => (e.textContent = st));
+    const st = Save.starsTotal(); $$('#stars-total,.stars-total').forEach((e) => (e.textContent = st)); $$('.stars-max').forEach((e) => (e.textContent = GAMES.length * 3));
   }
   addCoins(n) { Save.d.coins += n; Save.d.earned = (Save.d.earned || 0) + Math.max(0, n); Save.save(); this.refreshWallet(); $$('.chip.coin').forEach((c) => { c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); }
 
@@ -222,10 +222,10 @@ class App {
     const cat = CATS[def.cat];
     $('intro-cat').textContent = cat.name.toUpperCase(); $('intro').style.setProperty('--c1', cat.color);
     $('intro-icon').textContent = def.icon; $('intro-name').textContent = def.name; $('intro-desc').textContent = def.desc;
-    const touch = this.input.touchUI, ctl = [];
+    const touch = this.input.touchUI, ctl = def.hint ? [...def.hint] : [];
     if (def.controls.includes('move')) ctl.push(touch ? '🕹️ Joystick : se déplacer' : '⌨️ ZQSD / WASD / flèches');
     if (def.controls.includes('action')) ctl.push(touch ? `🔘 Bouton : ${(def.action || 'action').toLowerCase()}` : `␣ Espace : ${(def.action || 'action').toLowerCase()}`);
-    if (def.controls.includes('tap')) ctl.push(touch ? '👆 Touche l\'écran' : '🖱️ Clic' + (def.id === 'rotate' ? ' ou flèches' : '') + (['align', 'reaction', 'stack'].includes(def.id) ? ' ou Espace' : ''));
+    if (def.controls.includes('tap') && !def.hint) ctl.push(touch ? '👆 Touche l\'écran' : '🖱️ Clic' + (def.id === 'rotate' ? ' ou flèches' : '') + (['align', 'reaction', 'stack'].includes(def.id) ? ' ou Espace' : ''));
     $('intro-ctrl').innerHTML = ctl.map((x) => `<li>${x}</li>`).join('');
     const extra = [def.time ? `${def.time + (opt.perks?.time || 0)} s` : '', run.maxLives ? `${run.maxLives} vie${run.maxLives > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
     $('intro-goal').textContent = `Objectif : ${def.goal}${extra ? ' · ' + extra : ''}`;

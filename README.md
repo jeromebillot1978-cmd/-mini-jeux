@@ -1,6 +1,6 @@
-# Nova Party — 25 mini-jeux 3D
+# Nova Party — 28 mini-jeux 3D
 
-Jeu web 3D (Three.js) à l'univers néon cyberpunk, jouable sur mobile et ordinateur : **25 mini-jeux**, une **campagne**, des **parties rapides**, des **records**, des **rangs S/A/B/C**, des **androïdes à débloquer** et des **trophées**.
+Jeu web 3D (Three.js) à l'univers néon cyberpunk, jouable sur mobile et ordinateur : **28 mini-jeux**, une **campagne**, des **parties rapides**, des **records**, des **rangs S/A/B/C**, des **androïdes à débloquer** et des **trophées**.
 
 Aucune compilation : c'est un site statique. Ouvre `index.html` via un serveur web (GitHub Pages, Vercel, Netlify, ou `python3 -m http.server`).
 
@@ -8,13 +8,13 @@ Aucune compilation : c'est un site statique. Ouvre `index.html` via un serveur w
 
 | Catégorie | Jeux |
 |---|---|
-| Action | Dodge Cubes · Tir sur cibles · Défense de base · Arène de survie · Laser Escape |
+| Action | Dodge Cubes · Tir sur cibles · Sniper · Défense de base · Arène de survie · Laser Escape |
 | Course | Sprint · Course d'obstacles · Checkpoints |
 | Adresse | Plateformes mouvantes · Sauts de précision · Parcours d'équilibre |
-| Puzzle | Labyrinthe 3D · Mémoire · Rotation de formes · Alignement |
+| Puzzle | Block Puzzle · Labyrinthe 3D · Mémoire · Rotation de formes · Alignement |
 | Réflexe | Click Challenge · Réaction instantanée · Séquences lumineuses |
 | Collecte | Rush de crédits · Chasse aux gemmes · Mine de cristaux |
-| Arcade | Sol piégé · Pluie de météores · Ring Clash · Empilement |
+| Arcade | Ball Blast · Sol piégé · Pluie de météores · Ring Clash · Empilement |
 
 Chaque partie est générée au hasard : thème et couleurs du décor, positions, obstacles, bonus, ordre des jeux en campagne.
 
@@ -22,7 +22,7 @@ Chaque partie est générée au hasard : thème et couleurs du décor, positions
 
 - **Campagne** : 8 épreuves tirées au hasard, difficulté croissante, 3 cœurs, score global, un bonus à choisir toutes les 2 manches, bilan final.
 - **Partie rapide** : un jeu au hasard (les moins joués sortent plus souvent), puis « Encore un jeu ! ».
-- **Les 25 jeux** : choix libre ; la difficulté monte avec le rang déjà obtenu.
+- **Les 28 épreuves** : choix libre ; la difficulté monte avec le rang déjà obtenu.
 - **Garage** : 9 androïdes à débloquer avec les pièces gagnées, 11 trophées.
 
 ## Difficulté
