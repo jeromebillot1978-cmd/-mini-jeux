@@ -1,6 +1,21 @@
-# Nova Logique — 12 jeux de logique
+# Nova Party — 6 jeux d'action et 12 jeux de logique
 
 Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable sur téléphone et ordinateur.
+
+## Jeux d'action
+
+| Jeu | Principe | Genre |
+|---|---|---|
+| Bagarre de rue | Cinq quartiers, voyous et chefs, enchaînements et coup spécial | Bagarre |
+| Ring | Duels en deux manches contre huit adversaires | Bagarre |
+| Zone robots | Vagues de robots, une amélioration à choisir après chaque vague | Tir |
+| Chars | Vingt niveaux, les obus rebondissent sur les murs | Tir |
+| Saloon | Bandits aux fenêtres, innocents à épargner | Tir |
+| Escadrille | Avions, formations et forteresses volantes | Tir |
+
+Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
+
+## Jeux de logique
 
 | Jeu | Principe | Genre |
 |---|---|---|
@@ -32,6 +47,7 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 js/app.js            écrans, sauvegarde, défi du jour, victoire
 js/board.js          plateau canvas, gestes, animations
 js/games/            règles et dessin des 12 jeux
+js/action/           les 6 jeux d'action (engine.js : boucle, manettes, particules ; fighter.js : combattants)
 js/solvers.js        solveurs Tubes et Parking (indices et création)
 data/levels.js       les 1 200 grilles (généré)
 tools/gen.mjs        crée les grilles : node tools/gen.mjs [jeu]

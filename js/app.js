@@ -1,13 +1,15 @@
-// NOVA LOGIQUE — accueil, niveaux, partie, défi du jour, sauvegarde.
+// NOVA PARTY — accueil, niveaux, partie, défi du jour, sauvegarde.
 import { LEVELS } from '../data/levels.js';
 import { GAMES, byId } from './games/index.js';
 import { Stage, UI, thumb } from './board.js';
 import { icon } from './icons.js';
 import { play, setSound } from './sound.js';
+import { ACTION, actionById } from './action/index.js';
+import { Action } from './action/engine.js';
 
 const $ = (s) => document.querySelector(s), KEY = 'nova-logique-1', N = 60;
 // ---------- sauvegarde ----------
-const blank = () => ({ g: {}, cur: {}, hints: 10, wins: 0, day: { last: -1, streak: 0, done: {} }, sound: true, seen: {} });
+const blank = () => ({ g: {}, cur: {}, hints: 10, wins: 0, day: { last: -1, streak: 0, done: {} }, sound: true, seen: {}, act: {} });
 let D = blank(); try { D = Object.assign(D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* sauvegarde illisible : on repart à zéro */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch { /* stockage bloqué : la partie continue sans sauvegarde */ } };
 setSound(D.sound);
@@ -78,21 +80,40 @@ addEventListener('pagehide', () => { if (P) store(); });
 // ---------- règles ----------
 function rules(first) { const g = P.g; $('#r-name').textContent = g.name; $('#r-list').innerHTML = g.rules.map((r) => `<li>${r}</li>`).join(''); $('#r-ok').textContent = first ? 'Commencer' : 'Reprendre'; $('#rules').style.setProperty('--c', g.color); D.seen[g.id] = 1; save(); $('#rules').showModal(); }
 
+// ---------- jeux d'action ----------
+const dlg = $('#a-dlg'); dlg.addEventListener('cancel', (e) => e.preventDefault());
+const arena = new Action($('#arena'), {
+  hud(h, score) { const l = h.l || '', r = h.r || '', n = Math.round(score).toLocaleString('fr-FR'); if ($('#a-l').textContent !== l) $('#a-l').textContent = l; if ($('#a-r').textContent !== r) $('#a-r').textContent = r; if ($('#a-s').textContent !== n) $('#a-s').textContent = n; const f = arena.g?.p?.en >= 100; $('#pads').classList.toggle('full', !!f); },
+  pause: () => pauseA(),
+  choose(t, sub, o) { arena.paused = true; arena.free(); panel(`<h2>${t}</h2><p>${sub}</p><div class="picks">${o.map((x, i) => `<button data-k="${i}"><b>${x.t}</b><span>${x.d}</span><small>${x.n}</small></button>`).join('')}</div>`, (i) => { o[i].fn(); arena.paused = false; }); },
+  reach(l) { const g = arena.d, r = actOf(g); r.l = Math.min(g.levels, Math.max(r.l || 1, l + 1)); r.u = Math.max(r.u || 0, l); r.s = g.stars.filter((x) => r.u >= x).length; save(); },
+  end(win, l, score) { const g = arena.d, r = actOf(g), rec = score > r.b; if (!g.levels) r.u = Math.max(r.u || 0, l); r.b = Math.max(r.b, score); r.s = g.stars.filter((x) => (r.u || 0) >= x).length; save(); arena.paused = true; const nx = g.stars.find((x) => (r.u || 0) < x);
+    panel(`<div class="big">${stars(r.s)}</div><h2>${win ? 'Victoire !' : 'Partie terminée'}</h2><p class="pts">${score.toLocaleString('fr-FR')}</p><p>${rec && score ? 'Nouveau record !' : `Record : ${r.b.toLocaleString('fr-FR')}`}<br>${g.unit} ${l}${nx ? `. Prochaine étoile : ${g.unit.toLowerCase()} ${nx}` : ''}</p><button class="btn" data-k="0">${g.levels && !win && l > 1 ? `Reprendre : ${g.unit.toLowerCase()} ${l}` : 'Rejouer'}</button><button class="lnk" data-k="1">Retour à l'accueil</button>`, (i) => (i ? go('') : arena.start(g, g.levels && !win ? l : 1))); },
+});
+const actOf = (g) => D.act[g.id] || (D.act[g.id] = { b: 0, s: 0, u: 0, l: 1 });
+function panel(html, fn) { dlg.innerHTML = html; dlg.onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; dlg.close(); play('put'); fn(+b.dataset.k); }; if (!dlg.open) dlg.showModal(); }
+function arcade(g) { show('arcade'); document.title = `${g.name} — Nova Party`; $('#arcade').style.setProperty('--c', g.color); $('#pads').hidden = g.ctrl !== 'fight'; $('#pads [data-b=guard]').textContent = g.guard || ''; $('#a-l').textContent = g.name; $('#a-r').textContent = ''; $('#a-s').textContent = '0'; const c = $('#arena'); c.width = c.width || 1; const l = D.act[g.id]?.l || 1;
+  panel(`<img src="img/${g.id}.webp" alt="" width="560" height="350"><h2>${g.name}</h2><ul class="rules">${g.rules.map((r) => `<li>${r}</li>`).join('')}</ul>${l > 1 ? `<button class="btn" data-k="${l}">Continuer : ${g.unit.toLowerCase()} ${l}</button><button class="lnk" data-k="1">Recommencer au début</button>` : '<button class="btn" data-k="1">Jouer</button>'}<button class="lnk" data-k="0">Retour à l'accueil</button>`, (k) => (k ? arena.start(g, k) : go(''))); }
+function pauseA() { if (!arena.on || arena.paused || arena.over) return; arena.paused = true; arena.free(); panel(`<h2>Pause</h2><button class="btn" data-k="0">Reprendre</button><button class="lnk" data-k="1">Recommencer</button><button class="lnk" data-k="2">Retour à l'accueil</button>`, (k) => { if (k === 0) { arena.paused = false; arena.lastT = performance.now(); } else if (k === 1) arena.start(arena.d, arena.d.levels ? arena.g.lvl : 1); else go(''); }); }
+$('#a-pause').onclick = pauseA; document.addEventListener('visibilitychange', () => { if (document.hidden) pauseA(); }); addEventListener('blur', pauseA);
+document.querySelectorAll('#pads button').forEach((b) => { const k = b.dataset.b, off = () => { b.classList.remove('on'); arena.pad(k, false); }; b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); arena.mouse = false; arena.pad(k, true); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, off); b.addEventListener('contextmenu', (e) => e.preventDefault()); });
+
 // ---------- écrans ----------
-function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } scrollTo(0, 0); }
+function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') { arena.stop(); if (dlg.open) dlg.close(); } scrollTo(0, 0); }
 const sample = (g, idx, demo) => { const L = LEVELS[g.id][idx], S = g.start(L); if (!demo) return [L, S]; const ui = new UI({ still: true }); const r = Math.random; let k = 7; Math.random = () => ((k = (k * 16807) % 2147483647) / 2147483647); try { const n = g.demo < 1 && g.demo > 0 ? Math.round(L.h * g.demo) : g.demo; for (let i = 0; i < n && !g.done(L, S); i++) g.hint(L, S, ui); } finally { Math.random = r; } return [L, S]; };
 function thumbs(root) { requestAnimationFrame(() => root.querySelectorAll('canvas[data-g]').forEach((c) => { const g = byId[c.dataset.g]; thumb(c, g, ...sample(g, +c.dataset.l, c.dataset.demo)); })); }
 
 function home() {
-  show('home'); document.title = 'Nova Logique — 12 jeux de logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
+  show('home'); document.title = 'Nova Party — jeux d\'action et de logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
   $('#day-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#day-streak').innerHTML = s ? `${icon('fire')} ${s} jour${s > 1 ? 's' : ''} de suite` : 'Résous une grille par jour pour lancer ta série.';
   $('#day-list').innerHTML = daily(d).map(([g, l], i) => `<a href="#jour/${i + 1}" class="dg${dn[i] ? ' ok' : ''}" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${l}"></canvas><span><b>${g.name}</b>${dn[i] ? stars(dn[i]) : '<em>À résoudre</em>'}</span></a>`).join('');
+  $('#action').innerHTML = ACTION.map((g) => { const r = D.act[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : `<b>${g.genre}</b>`}</small></div></a>`; }).join('');
   $('#games').innerHTML = GAMES.map((g) => { const c = count(g.id), cur = D.cur[g.id]; return `<a href="#${g.id}" class="card" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${g.lv}" data-demo="1"></canvas><div><h3>${g.name}</h3><p>${g.tag}</p><div class="prog"><i style="width:${c / N * 100}%"></i></div><small>${cur ? `Niveau ${cur.n + 1} en cours` : c ? `${c} niveau${c > 1 ? 'x' : ''} sur ${N}` : `${N} niveaux`}</small></div></a>`; }).join('');
   thumbs($('#home'));
 }
 function levels(g) {
-  show('levels'); document.title = `${g.name} — Nova Logique`; const cur = D.cur[g.id], n = cur ? cur.n + 1 : nextOf(g.id), st = Object.values(D.g[g.id] || {}).reduce((a, x) => a + x[0], 0);
+  show('levels'); document.title = `${g.name} — Nova Party`; const cur = D.cur[g.id], n = cur ? cur.n + 1 : nextOf(g.id), st = Object.values(D.g[g.id] || {}).reduce((a, x) => a + x[0], 0);
   $('#levels').style.setProperty('--c', g.color); $('#l-name').textContent = g.name; $('#l-tag').textContent = g.tag; $('#l-count').textContent = `${count(g.id)} niveaux sur ${N}, ${st} étoiles sur ${N * 3}`;
   $('#l-go').href = `#${g.id}/${n}`; $('#l-go').textContent = cur ? `Reprendre le niveau ${n}` : `Jouer le niveau ${n}`;
   $('#l-pic').innerHTML = `<canvas data-g="${g.id}" data-l="${n - 1}"></canvas>`; $('#l-grid').innerHTML = Array.from({ length: N }, (_, i) => { const k = i + 1, r = D.g[g.id]?.[k]; return isOpen(g.id, k) ? `<a href="#${g.id}/${k}" class="${r ? 'done' : ''}${k === n ? ' next' : ''}"><b>${k}</b>${r ? stars(r[0]) : ''}</a>` : `<span aria-label="Niveau ${k} verrouillé"><b>${k}</b>${icon('lock')}</span>`; }).join('');
@@ -101,8 +122,8 @@ function levels(g) {
 const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 function route() {
   if ($('#rules').open) $('#rules').close(); const [a, b] = location.hash.slice(1).split('/'), k = parseInt(b, 10);
-  if (a === 'jour' && k >= 1 && k <= 3) { const [g, l] = daily(today())[k - 1]; open(g, l, k - 1); document.title = 'Défi du jour — Nova Logique'; return; }
-  const g = byId[a]; if (!g) return home(); if (k >= 1 && k <= N && isOpen(a, k)) { open(g, k - 1); document.title = `${g.name} ${k} — Nova Logique`; } else levels(g);
+  if (a === 'jour' && k >= 1 && k <= 3) { const [g, l] = daily(today())[k - 1]; open(g, l, k - 1); document.title = 'Défi du jour — Nova Party'; return; }
+  if (actionById[a]) return arcade(actionById[a]); const g = byId[a]; if (!g) return home(); if (k >= 1 && k <= N && isOpen(a, k)) { open(g, k - 1); document.title = `${g.name} ${k} — Nova Party`; } else levels(g);
 }
 addEventListener('hashchange', route);
 
@@ -115,6 +136,7 @@ $('#b-undo').onclick = undo; $('#b-redo').onclick = restart; $('#b-hint').onclic
 $('#r-ok').onclick = () => { $('#rules').close(); play('put'); }; $('#w-list').onclick = () => go(P.day === undefined ? P.g.id : '');
 $('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b && P) { P.ui.tool = b.dataset.tool; play('tick'); P.ui.touch(); bar(); } };
 addEventListener('keydown', (e) => { if (!P || $('#rules').open || e.ctrlKey && e.key !== 'z' || e.metaKey) return; if (e.key === 'z' || e.key === 'u') { e.preventDefault(); return undo(); } if (P.ui.won || !P.g.key) return; P.before = JSON.stringify(P.S); if (P.g.key(e.key, P.L, P.S, P.ui)) { e.preventDefault(); P.ui.touch(); commit(); } else P.before = undefined; });
+document.querySelectorAll('.jump a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.to).scrollIntoView({ behavior: 'smooth' }); }; });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!P) thumbs(document); }, 150); });
-if (new URLSearchParams(location.search).has('test')) window.__nova = { get P() { return P; }, GAMES, LEVELS, stage, D, commit };
+if (new URLSearchParams(location.search).has('test')) window.__nova = { arena, get P() { return P; }, GAMES, LEVELS, stage, D, commit };
 (document.fonts?.load ? Promise.all([document.fonts.load('700 40px Bricolage'), document.fonts.load('500 16px Instrument')]).catch(() => {}) : Promise.resolve()).then(route);
