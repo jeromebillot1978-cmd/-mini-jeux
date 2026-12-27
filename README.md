@@ -1,61 +1,43 @@
-# Nova Party — 28 mini-jeux 3D
+# Nova Logique — 12 jeux de logique
 
-Jeu web 3D (Three.js) à l'univers néon cyberpunk, jouable sur mobile et ordinateur : **28 mini-jeux**, une **campagne**, des **parties rapides**, des **records**, des **rangs S/A/B/C**, des **androïdes à débloquer** et des **trophées**.
+Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable sur téléphone et ordinateur.
 
-Aucune compilation : c'est un site statique. Ouvre `index.html` via un serveur web (GitHub Pages, Vercel, Netlify, ou `python3 -m http.server`).
+| Jeu | Principe | Genre |
+|---|---|---|
+| Couronnes | Une par ligne, colonne et couleur, sans contact | Queens |
+| Fils | Relier les paires en remplissant la grille | Numberlink |
+| Sudoku | 6×6 puis 9×9, avec notes | Sudoku |
+| Coffre-fort | Déduire un code à partir d'essais ratés | Code à déduire |
+| Image cachée | Des nombres au bord, un dessin à révéler | Nonogramme |
+| Parking | Dégager la voiture rouge | Blocs coulissants |
+| Circuit | Tourner les câbles pour tout alimenter | Rotation de tuyaux |
+| Jour et nuit | Soleils et lunes, jamais trois à la suite | Binairo |
+| Démineur | Toujours résoluble sans deviner | Démineur |
+| Ponts | Relier les îles en un seul réseau | Hashi |
+| Tubes | Trier les couleurs | Tri de liquides |
+| Lampes | Éclairer sans éblouir | Akari |
 
-## Contenu
+- **720 niveaux** (60 par jeu), difficulté croissante, trois niveaux d'avance toujours ouverts.
+- **Défi du jour** : trois grilles, les mêmes pour tout le monde, avec une série de jours. 480 grilles à part, sans répétition pendant 160 jours.
+- **Indices**, annulation illimitée, reprise automatique de la partie en cours (sauvegarde locale).
+- **Étoiles** : 3 sans aide ni erreur, 2 jusqu'à deux aides, 1 au-delà. Le temps n'est jamais éliminatoire.
 
-| Catégorie | Jeux |
-|---|---|
-| Action | Dodge Cubes · Tir sur cibles · Sniper · Défense de base · Arène de survie · Laser Escape |
-| Course | Sprint · Course d'obstacles · Checkpoints |
-| Adresse | Plateformes mouvantes · Sauts de précision · Parcours d'équilibre |
-| Puzzle | Block Puzzle · Labyrinthe 3D · Mémoire · Rotation de formes · Alignement |
-| Réflexe | Click Challenge · Réaction instantanée · Séquences lumineuses |
-| Collecte | Rush de crédits · Chasse aux gemmes · Mine de cristaux |
-| Arcade | Ball Blast · Sol piégé · Pluie de météores · Ring Clash · Empilement |
+## Lancer en local
 
-Chaque partie est générée au hasard : thème et couleurs du décor, positions, obstacles, bonus, ordre des jeux en campagne.
+`python3 -m http.server`, puis ouvrir `http://localhost:8000`.
 
-## Modes
-
-- **Campagne** : 8 épreuves tirées au hasard, difficulté croissante, 3 cœurs, score global, un bonus à choisir toutes les 2 manches, bilan final.
-- **Partie rapide** : un jeu au hasard (les moins joués sortent plus souvent), puis « Encore un jeu ! ».
-- **Les 28 épreuves** : choix libre ; la difficulté monte avec le rang déjà obtenu.
-- **Garage** : 9 androïdes à débloquer avec les pièces gagnées, 11 trophées.
-
-## Difficulté
-
-Pensé pour ados et adultes : rythme accéléré (+15 %), une vie de moins par épreuve (minimum 2), difficulté de départ relevée, campagne de plus en plus dure.
-
-## Commandes
-
-- Mobile : joystick flottant à gauche, bouton d'action à droite, toucher l'écran pour les jeux de visée.
-- Ordinateur : ZQSD / WASD / flèches, Espace pour l'action, clic souris.
-
-## Architecture
+## Fichiers
 
 ```
-index.html            écrans (HTML) + importmap
-css/style.css         interface verre dépoli / néons
-js/main.js            application : menus, hub, campagne, garage, résultats
-js/engine/
-  engine.js           rendu, éclairage 4 points, ombres douces, post-traitement
-                      (MSAA, bloom, GTAO, étalonnage, vignette), caméra cinématique,
-                      qualité adaptative (Éco / Haute / Ultra)
-  particles.js        particules en pool (1 draw call par couche)
-  world.js            7 thèmes + décors procéduraux instanciés
-  models.js           robot, cible, pièces, gemmes, cristaux, ennemis, plateformes
-  runtime.js          moteur de partie commun : chrono, vies, combo, multiplicateur
-  input.js            clavier, souris, joystick virtuel, bouton d'action
-  audio.js            sons et musique synthétisés (WebAudio)
-  ui.js               HUD animé, textes flottants, toasts
-  util.js             aléatoire à graine, bruit, sauvegarde locale
-js/games/*.js         les 25 mini-jeux, par catégorie
-vendor/three/         Three.js r170 (local, aucune dépendance réseau)
+js/app.js            écrans, sauvegarde, défi du jour, victoire
+js/board.js          plateau canvas, gestes, animations
+js/games/            règles et dessin des 12 jeux
+js/solvers.js        solveurs Tubes et Parking (indices et création)
+data/levels.js       les 1 200 grilles (généré)
+tools/gen.mjs        crée les grilles : node tools/gen.mjs [jeu]
+tools/verify.mjs     contrôle les grilles : node tools/verify.mjs
 ```
 
-### Ajouter un mini-jeu
+Les grilles de Couronnes, Sudoku, Coffre-fort, Image cachée, Jour et nuit, Ponts et Lampes ont une solution unique. Fils et Circuit acceptent toute solution valable.
 
-Créer un objet `{ id, name, cat, icon, desc, controls, time, lives, par, goal, setup(ctx) }` dans un fichier de `js/games/`, puis l'ajouter à `js/games/index.js`. `setup(ctx)` reçoit l'API commune (`ctx.player()`, `ctx.score()`, `ctx.combo()`, `ctx.hurt()`, `ctx.end()`, `ctx.fx`, `ctx.cam`, `ctx.rng`…) et renvoie `{ update(dt), tap(t) }`.
+Icônes et images cachées : [Phosphor](https://phosphoricons.com) (MIT). Polices : Bricolage Grotesque et Instrument Sans (OFL).

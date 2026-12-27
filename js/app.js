@@ -1,0 +1,120 @@
+// NOVA LOGIQUE — accueil, niveaux, partie, défi du jour, sauvegarde.
+import { LEVELS } from '../data/levels.js';
+import { GAMES, byId } from './games/index.js';
+import { Stage, UI, thumb } from './board.js';
+import { icon } from './icons.js';
+import { play, setSound } from './sound.js';
+
+const $ = (s) => document.querySelector(s), KEY = 'nova-logique-1', N = 60;
+// ---------- sauvegarde ----------
+const blank = () => ({ g: {}, cur: {}, hints: 10, wins: 0, day: { last: -1, streak: 0, done: {} }, sound: true, seen: {} });
+let D = blank(); try { D = Object.assign(D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* sauvegarde illisible : on repart à zéro */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch { /* stockage bloqué : la partie continue sans sauvegarde */ } };
+setSound(D.sound);
+const lv = (id) => D.g[id] || (D.g[id] = {});
+const count = (id) => Object.keys(D.g[id] || {}).length;
+const nextOf = (id) => { for (let i = 1; i <= N; i++) if (!D.g[id]?.[i]) return i; return N; };
+const isOpen = (id, n) => n <= count(id) + 3 || !!D.g[id]?.[n]; // trois niveaux d'avance pour ne jamais rester bloqué
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const stars = (n) => `<span class="stars" role="img" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 3">${[1, 2, 3].map((k) => `<i class="${k <= n ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>`;
+
+// ---------- défi du jour : 3 grilles, les mêmes pour tout le monde ----------
+const today = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) - 20454; };
+const daily = (d) => { const p = ((d % 160) + 160) % 160; return [0, 4, 8].map((o) => [GAMES[(p * 5 + o) % 12], N + Math.floor(p / 4)]); };
+const dayDone = (d) => D.day.done[d] || [];
+const streak = () => (D.day.last >= today() - 1 ? D.day.streak : 0);
+
+// ---------- moteur de partie ----------
+let P = null; // partie en cours
+const cv = $('#board');
+const stage = new Stage(cv, { begin() { P.before = JSON.stringify(P.S); }, end() { commit(); } });
+function commit() {
+  if (!P) return; const now = JSON.stringify(P.S);
+  if (P.before !== undefined && now !== P.before) { P.hist.push(P.before); if (P.hist.length > 400) P.hist.shift(); }
+  P.before = undefined; bar(); store(); if (!P.ui.won && P.g.done(P.L, P.S)) win();
+}
+function store() { if (P.ui.won) return; D.cur[P.key] = { n: P.idx, S: P.S, t: Math.round(P.t), a: P.aid, d: P.dayN }; save(); }
+let sayT; const say = (t) => { const e = $('#say'); e.textContent = t; e.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => e.classList.remove('on'), 3200); };
+
+function open(g, idx, day) {
+  const L = LEVELS[g.id][idx], dayN = day === undefined ? undefined : today(), key = day === undefined ? g.id : `jour${day + 1}`, old = D.cur[key];
+  const ui = new UI({ redraw: () => stage.draw(), snd: play, say, miss: (t) => { P.aid++; play('bad'); say(t); } });
+  P = { g, idx, L, key, day, dayN, ui, S: g.start(L), t: 0, aid: 0, hist: [] };
+  if (old && old.n === idx && old.d === dayN) { P.S = old.S; P.t = old.t; P.aid = old.a; }
+  ui.tool = g.tools?.[0][0] || null;
+  $('#play').style.setProperty('--c', g.color); $('#p-name').textContent = g.name; $('#p-lv').textContent = day === undefined ? `Niveau ${idx + 1}` : `Défi du jour, grille ${day + 1} sur 3`;
+  $('#p-rules').innerHTML = g.rules.map((r) => `<li>${r}</li>`).join('');
+  $('#tools').innerHTML = (g.tools || []).map(([k, t]) => `<button data-tool="${k}">${t}</button>`).join(''); $('#tools').hidden = !g.tools;
+  $('#say').classList.remove('on'); $('#win').hidden = true; show('play'); stage.open(g, L, P.S, ui); bar();
+  if (!D.seen[g.id]) rules(true);
+}
+function bar() {
+  if (!P) return; $('#b-undo').disabled = !P.hist.length || !!P.ui.won; $('#b-redo').disabled = !!P.ui.won; $('#b-hint').disabled = !!P.ui.won; $('#h-n').textContent = D.hints; $('#p-info').textContent = P.g.info?.(P.L, P.S) || ''; $('#p-time').textContent = mmss(P.t);
+  document.querySelectorAll('#tools button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === P.ui.tool));
+}
+function undo() { if (!P?.hist.length || P.ui.won) return; P.S = JSON.parse(P.hist.pop()); P.ui.tmp = { s: P.g.id === 'sudoku' ? P.ui.tmp.s : undefined }; stage.S = P.S; play('tick', 0.8); P.ui.touch(); bar(); store(); }
+function restart() { if (!P || P.ui.won) return; P.hist.push(JSON.stringify(P.S)); P.S = P.g.start(P.L); P.ui.tmp = {}; stage.S = P.S; play('slide'); P.ui.touch(); bar(); store(); say('Grille remise à zéro. Annuler la rétablit.'); }
+function hint() {
+  if (!P || P.ui.won) return; if (D.hints < 1) { say('Plus d\'indices. Tu en gagnes un tous les deux niveaux réussis, et trois avec le défi du jour complet.'); play('bad'); return; }
+  P.before = JSON.stringify(P.S); const m = P.g.hint(P.L, P.S, P.ui); if (!m) { P.before = undefined; return; }
+  D.hints--; P.aid++; play('hint'); say(m); commit();
+}
+function win() {
+  const p = P; p.ui.won = p.ui.now; stage.draw(); play('win'); bar(); $('#say').classList.remove('on'); delete D.cur[p.key]; D.wins++;
+  const s = p.aid === 0 ? 3 : p.aid <= 2 ? 2 : 1, t = Math.round(p.t); let gain = 0, first = false, note = '';
+  if (p.day === undefined) { const g = lv(p.g.id), o = g[p.idx + 1]; first = !o; g[p.idx + 1] = [Math.max(s, o?.[0] || 0), Math.min(t, o?.[1] || 1e9)]; if (first && count(p.g.id) % 2 === 0) gain = 1; note = o && t < o[1] ? 'Nouveau meilleur temps' : ''; }
+  else { const d = p.dayN, a = dayDone(d).slice(); a[p.day] = s; const was = dayDone(d).filter(Boolean).length; D.day.done = { [d]: a }; if (D.day.last !== d) { D.day.streak = D.day.last === d - 1 ? D.day.streak + 1 : 1; D.day.last = d; } if (was < 3 && a.filter(Boolean).length === 3) gain = 3; note = `Série : ${D.day.streak} jour${D.day.streak > 1 ? 's' : ''}`; }
+  D.hints += gain; save();
+  setTimeout(() => { if (P !== p) return; const last = p.day === undefined && p.idx >= N - 1; const nx = p.day === undefined ? null : [0, 1, 2].find((i) => !dayDone(today())[i]);
+    $('#w-stars').innerHTML = stars(s); $('#w-t').textContent = p.day === undefined ? `Niveau ${p.idx + 1} résolu` : 'Grille du jour résolue';
+    $('#w-d').innerHTML = [p.g.reward?.(p.L, p.S), `Temps : ${mmss(t)}`, note, s < 3 ? `${p.aid} aide${p.aid > 1 ? 's' : ''} ou erreur${p.aid > 1 ? 's' : ''}` : 'Sans aide ni erreur', gain ? `+${gain} indice${gain > 1 ? 's' : ''}` : ''].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
+    const b = $('#w-next'); if (p.day === undefined) { b.textContent = last ? 'Voir les niveaux' : 'Niveau suivant'; b.onclick = () => go(last ? p.g.id : `${p.g.id}/${p.idx + 2}`); } else { b.textContent = nx === undefined ? 'Retour à l\'accueil' : 'Grille suivante'; b.onclick = () => go(nx === undefined ? '' : `jour/${nx + 1}`); }
+    $('#w-list').hidden = p.day !== undefined; $('#win').hidden = false; b.focus({ preventScroll: true }); }, 1250);
+}
+let lastT = performance.now();
+setInterval(() => { const n = performance.now(), dt = Math.min(1.5, (n - lastT) / 1000); lastT = n; if (P && !P.ui.won && !document.hidden && !$('#rules').open) { P.t += dt; $('#p-time').textContent = mmss(P.t); } }, 500);
+addEventListener('pagehide', () => { if (P) store(); });
+
+// ---------- règles ----------
+function rules(first) { const g = P.g; $('#r-name').textContent = g.name; $('#r-list').innerHTML = g.rules.map((r) => `<li>${r}</li>`).join(''); $('#r-ok').textContent = first ? 'Commencer' : 'Reprendre'; $('#rules').style.setProperty('--c', g.color); D.seen[g.id] = 1; save(); $('#rules').showModal(); }
+
+// ---------- écrans ----------
+function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } scrollTo(0, 0); }
+const sample = (g, idx, demo) => { const L = LEVELS[g.id][idx], S = g.start(L); if (!demo) return [L, S]; const ui = new UI({ still: true }); const r = Math.random; let k = 7; Math.random = () => ((k = (k * 16807) % 2147483647) / 2147483647); try { const n = g.demo < 1 && g.demo > 0 ? Math.round(L.h * g.demo) : g.demo; for (let i = 0; i < n && !g.done(L, S); i++) g.hint(L, S, ui); } finally { Math.random = r; } return [L, S]; };
+function thumbs(root) { requestAnimationFrame(() => root.querySelectorAll('canvas[data-g]').forEach((c) => { const g = byId[c.dataset.g]; thumb(c, g, ...sample(g, +c.dataset.l, c.dataset.demo)); })); }
+
+function home() {
+  show('home'); document.title = 'Nova Logique — 12 jeux de logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
+  $('#day-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#day-streak').innerHTML = s ? `${icon('fire')} ${s} jour${s > 1 ? 's' : ''} de suite` : 'Résous une grille par jour pour lancer ta série.';
+  $('#day-list').innerHTML = daily(d).map(([g, l], i) => `<a href="#jour/${i + 1}" class="dg${dn[i] ? ' ok' : ''}" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${l}"></canvas><span><b>${g.name}</b>${dn[i] ? stars(dn[i]) : '<em>À résoudre</em>'}</span></a>`).join('');
+  $('#games').innerHTML = GAMES.map((g) => { const c = count(g.id), cur = D.cur[g.id]; return `<a href="#${g.id}" class="card" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${g.lv}" data-demo="1"></canvas><div><h3>${g.name}</h3><p>${g.tag}</p><div class="prog"><i style="width:${c / N * 100}%"></i></div><small>${cur ? `Niveau ${cur.n + 1} en cours` : c ? `${c} niveau${c > 1 ? 'x' : ''} sur ${N}` : `${N} niveaux`}</small></div></a>`; }).join('');
+  thumbs($('#home'));
+}
+function levels(g) {
+  show('levels'); document.title = `${g.name} — Nova Logique`; const cur = D.cur[g.id], n = cur ? cur.n + 1 : nextOf(g.id), st = Object.values(D.g[g.id] || {}).reduce((a, x) => a + x[0], 0);
+  $('#levels').style.setProperty('--c', g.color); $('#l-name').textContent = g.name; $('#l-tag').textContent = g.tag; $('#l-count').textContent = `${count(g.id)} niveaux sur ${N}, ${st} étoiles sur ${N * 3}`;
+  $('#l-go').href = `#${g.id}/${n}`; $('#l-go').textContent = cur ? `Reprendre le niveau ${n}` : `Jouer le niveau ${n}`;
+  $('#l-pic').innerHTML = `<canvas data-g="${g.id}" data-l="${n - 1}"></canvas>`; $('#l-grid').innerHTML = Array.from({ length: N }, (_, i) => { const k = i + 1, r = D.g[g.id]?.[k]; return isOpen(g.id, k) ? `<a href="#${g.id}/${k}" class="${r ? 'done' : ''}${k === n ? ' next' : ''}"><b>${k}</b>${r ? stars(r[0]) : ''}</a>` : `<span aria-label="Niveau ${k} verrouillé"><b>${k}</b>${icon('lock')}</span>`; }).join('');
+  thumbs($('#levels'));
+}
+const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+function route() {
+  if ($('#rules').open) $('#rules').close(); const [a, b] = location.hash.slice(1).split('/'), k = parseInt(b, 10);
+  if (a === 'jour' && k >= 1 && k <= 3) { const [g, l] = daily(today())[k - 1]; open(g, l, k - 1); document.title = 'Défi du jour — Nova Logique'; return; }
+  const g = byId[a]; if (!g) return home(); if (k >= 1 && k <= N && isOpen(a, k)) { open(g, k - 1); document.title = `${g.name} ${k} — Nova Logique`; } else levels(g);
+}
+addEventListener('hashchange', route);
+
+// ---------- commandes ----------
+document.querySelectorAll('[data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
+const sound = () => { $('#b-snd').innerHTML = icon(D.sound ? 'snd' : 'mute'); $('#b-snd').setAttribute('aria-label', D.sound ? 'Couper le son' : 'Activer le son'); }; sound();
+$('#b-snd').onclick = () => { D.sound = !D.sound; setSound(D.sound); save(); sound(); play('put'); };
+$('#p-back').onclick = () => { const p = P; go(p.day === undefined ? p.g.id : ''); };
+$('#b-undo').onclick = undo; $('#b-redo').onclick = restart; $('#b-hint').onclick = hint; $('#b-help').onclick = () => rules(false);
+$('#r-ok').onclick = () => { $('#rules').close(); play('put'); }; $('#w-list').onclick = () => go(P.day === undefined ? P.g.id : '');
+$('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b && P) { P.ui.tool = b.dataset.tool; play('tick'); P.ui.touch(); bar(); } };
+addEventListener('keydown', (e) => { if (!P || $('#rules').open || e.ctrlKey && e.key !== 'z' || e.metaKey) return; if (e.key === 'z' || e.key === 'u') { e.preventDefault(); return undo(); } if (P.ui.won || !P.g.key) return; P.before = JSON.stringify(P.S); if (P.g.key(e.key, P.L, P.S, P.ui)) { e.preventDefault(); P.ui.touch(); commit(); } else P.before = undefined; });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!P) thumbs(document); }, 150); });
+if (new URLSearchParams(location.search).has('test')) window.__nova = { get P() { return P; }, GAMES, LEVELS, stage, D, commit };
+(document.fonts?.load ? Promise.all([document.fonts.load('700 40px Bricolage'), document.fonts.load('500 16px Instrument')]).catch(() => {}) : Promise.resolve()).then(route);
