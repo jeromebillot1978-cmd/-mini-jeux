@@ -15,7 +15,7 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 
 Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
 
-## Simulation
+## Simulation (3D)
 
 | Jeu | Principe |
 |---|---|
@@ -75,7 +75,8 @@ js/app.js            écrans, sauvegarde, défi du jour, victoire
 js/board.js          plateau canvas, gestes, animations
 js/games/            règles et dessin des 12 jeux
 js/action/           les 6 jeux d'action (engine.js : boucle, manettes, particules ; fighter.js : combattants)
-js/sim/              les 6 jeux de simulation (même moteur que l'action)
+js/sim/              les 6 jeux de simulation en 3D (g3.js : rendu, modèles, caméra ; index.js : fiches)
+vendor/              Three.js r170 (MIT), chargé seulement à l'ouverture d'une simulation
 js/culture/          les 8 jeux de culture générale
 data/culture.js      questions, dates, pays (généré)
 data/carte.js        carte du monde (généré)
