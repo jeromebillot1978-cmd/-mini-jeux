@@ -88,7 +88,7 @@ const mn = new WeakMap(); const mInfo = (L) => { let r = mn.get(L); if (!r) { co
 const NC = ['', '#2f6fb0', '#3f8a4a', '#d0482f', '#6a4a9c', '#9a4a2a', '#2a8a8a', '#333', '#777'];
 export const demineur = {
   id: 'demineur', name: 'Démineur', tag: 'Garanti sans hasard : tout se déduit', color: '#3f9e98', demo: 6, lv: 24, tools: [['o', 'Creuser'], ['f', 'Drapeau']],
-  rules: ['Chaque nombre indique combien de mines touchent la case, diagonales comprises.', 'Creuse toutes les cases sans mine. Aucune grille ne demande de deviner.', 'Pour poser un drapeau : appui long, clic droit ou bouton Drapeau.'],
+  rules: ['Chaque nombre indique combien de mines touchent la case, diagonales comprises.', 'Creuse toutes les cases sans mine. Aucune grille ne demande de deviner.', 'Marque les mines avec le bouton Drapeau. Téléphone : un appui long marche aussi. Ordinateur : le clic droit marche aussi.'],
   size: (L) => [L.w * U, L.h * U], start(L) { const S = { o: Array(L.w * L.h).fill(0), f: Array(L.w * L.h).fill(0) }; this.open(L.s, L, S); return S; },
   info3: (L) => mInfo(L),
   open(i, L, S, ui) { const f = mInfo(L), st = [i]; let n = 0; while (st.length) { const j = st.pop(); if (S.o[j] || f.m[j]) continue; S.o[j] = 1; S.f[j] = 0; n++; ui?.pop(j); if (!f.c[j]) st.push(...near(j, L.w, L.h, 1)); } return n; },

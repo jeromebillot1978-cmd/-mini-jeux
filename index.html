@@ -8,12 +8,14 @@
 <meta name="description" content="Bagarre de rue, tir, chars, avions, sudoku, couronnes, parking : jeux d'action, simulations, quiz de culture générale et 12 jeux de logique, avec un défi chaque jour. Sur téléphone et ordinateur.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f0b43c'/%3E%3Cpath d='M16 44 13 22l11 9 8-15 8 15 11-9-3 22z' fill='%231c2f33'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 <main id="home" class="screen">
-  <header class="top"><h1>Nova Party</h1><span class="pill" title="Indices disponibles"><span data-i="bulb"></span><b id="hints">10</b></span><button id="b-snd" class="ic"></button></header>
-  <nav class="jump"><a href="#home-action" data-to="s-action">Action</a><a href="#home-sim" data-to="s-sim">Simulation</a><a href="#home-culture" data-to="s-culture">Culture</a><a href="#home-logique" data-to="s-logique">Logique</a></nav>
+  <header class="top"><h1>Nova Party</h1><span id="h-lvl"></span><a id="h-coin" class="pill" href="#boutique" aria-label="Boutique"></a><span class="pill hp-h" title="Indices disponibles"><span data-i="bulb"></span><b id="hints">10</b></span><button id="b-snd" class="ic"></button></header>
+  <section id="tour-c"></section>
+  <div class="duo"><section id="quests"></section><section id="gift"></section></div>
+  <nav class="jump"><a href="#home-action" data-to="s-action">Action</a><a href="#home-sim" data-to="s-sim">Simulation</a><a href="#home-culture" data-to="s-culture">Culture</a><a href="#home-logique" data-to="s-logique">Logique</a><a href="#boutique" class="sh"><span data-i="shirt"></span>Boutique</a></nav>
   <section id="s-action"><div class="sec"><h2>Tir et bagarre</h2></div><div id="action"></div></section>
   <section id="s-sim"><div class="sec"><h2>Simulation</h2></div><div id="sim"></div></section>
   <section id="s-culture"><div class="sec"><h2>Culture générale</h2></div><div id="culture-list"></div></section>
@@ -41,10 +43,20 @@
   <div id="win" hidden role="dialog" aria-labelledby="w-t"><div id="w-stars"></div><h2 id="w-t"></h2><ul id="w-d"></ul><button id="w-next" class="btn"></button><button id="w-list" class="lnk">Retour aux niveaux</button></div>
 </main>
 
+<main id="shop" class="screen" hidden>
+  <header class="top"><a class="ic" href="#" aria-label="Retour à l'accueil" data-i="back"></a><h1>Boutique</h1><b id="shop-c" class="pill"></b></header>
+  <div id="shop-v"></div>
+  <p id="shop-s" role="status">Tes tenues et peintures se voient dans tous les jeux d'action et dans le taxi.</p>
+  <button id="shop-ad" class="adb" hidden><span data-i="video"></span><span>Regarder une pub : +60 pièces</span></button>
+  <h2>Tenues</h2><div id="shop-o" class="its"></div>
+  <h2>Peintures</h2><div id="shop-p" class="its"></div>
+</main>
+
 <main id="arcade" class="screen" hidden>
   <canvas id="gl3" hidden></canvas>
   <canvas id="arena" aria-label="Zone de jeu"></canvas>
   <header><button id="a-pause" class="ic" aria-label="Pause" data-i="pause"></button><span id="a-l"></span><b id="a-s">0</b><span id="a-r"></span></header>
+  <p id="tip" hidden></p>
   <div id="pads" hidden><button data-b="spec">Spécial</button><button data-b="guard"></button><button data-b="kick">Pied</button><button data-b="punch">Poing</button></div>
 </main>
 
@@ -58,6 +70,6 @@
 <dialog id="a-dlg"></dialog>
 <dialog id="rules"><h2 id="r-name"></h2><ul id="r-list" class="rules"></ul><button id="r-ok" class="btn"></button></dialog>
 <noscript>Nova Party a besoin de JavaScript.</noscript>
-<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/app.js?v=17"></script>
 </body>
 </html>

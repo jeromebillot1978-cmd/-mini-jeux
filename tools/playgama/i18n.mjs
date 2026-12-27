@@ -1,0 +1,21 @@
+// Traduit les textes du code sans y toucher : dictionnaire français -> langue cible (en.json).
+// Les textes absents du dictionnaire sont signalés : la construction s'arrête s'il en manque un seul.
+import * as acorn from 'acorn';
+const SKIP = /^( [a-z]|\[|linear-|#|\.|\/|\(|rgba?\(|hsl|https?:|data:|[MLZ]\d|\d+ \$|\d{3} |[a-z0-9_\-./:]+$|[a-z-]+ [a-z-]+$)/, OK = new Set(['Bricolage', 'Escape', 'Enter', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyJ', 'KeyK', 'KeyL', 'KeyI', 'KeyP', 'KeyR', 'Space', 'WebGL', 'Alt', 'YXZ', 'use strict', 'alslaslala', 'XYZ', 'Accept', 'cachée', 'liqEnd', 'BOSS', 'lineTo', 'moveTo', 'Nova Party']);
+const walk = (n, f, p) => { if (!n || typeof n.type !== 'string') return; if (f(n, p) === false) return; for (const k in n) { if (k === 'type' || k === 'start' || k === 'end') continue; const v = n[k]; if (Array.isArray(v)) v.forEach((x) => x && walk(x, f, n)); else if (v && typeof v.type === 'string') walk(v, f, n); } };
+const words = (s) => /[A-Za-zÀ-ÿ]{2}/.test(s);
+export function html(s, D, miss) { // textes entre balises et quelques attributs
+  const t = (x) => { const k = x.trim(); if (!words(k) || /^&\w+;$/.test(k)) return x; if (D[k] !== undefined) return x.replace(k, D[k]); miss.add(k); return x; };
+  return s.replace(/((?:aria-label|title|alt|content)=")([^"]*)(")/g, (m, a, b, c) => (words(b) && !/^(width|#)/.test(b) ? a + t(b) + c : m)).replace(/(^|>)([^<>]+)(?=<|$)/g, (m, a, b) => a + t(b)); }
+export function js(src, D, miss, file) {
+  const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module', allowAwaitOutsideFunction: true }), R = []; const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
+  walk(ast, (n, p) => {
+    if (/^(Import|Export(All|Named))/.test(n.type) && n.source) return false;
+    if (n.type === 'Literal' && typeof n.value === 'string') { const v = n.value; if (D[v] !== undefined) { if (D[v] !== v) R.push([n.start, n.end, q(D[v])]); return; } if (!words(v) || OK.has(v)) return; if (p?.type === 'Property' && p.key === n) return; if (/</.test(v)) { const h = html(v, D, miss); if (h !== v) R.push([n.start, n.end, q(h)]); return; } if (SKIP.test(v) && !/^[A-ZÀ-Ý]/.test(v)) return; miss.add(v); }
+    if (n.type === 'TemplateLiteral') { const raw = src.slice(n.start + 1, n.end - 1); if (D[raw] !== undefined) { if (D[raw] !== raw) R.push([n.start, n.end, '`' + D[raw] + '`']); return false; }
+      const hasHtml = n.quasis.some((x) => /[<>]/.test(x.value.raw)); const vis = n.quasis.map((x) => x.value.raw).join(''); if (hasHtml) { let open = false; for (const x of n.quasis) { const v = x.value.raw; let out = ''; if (open) { const i = v.search(/>|$/); const j = v.indexOf('>'); if (j < 0) { const o = frag(v, D); if (o !== v) R.push([x.start, x.end, o]); continue; } out = frag(v.slice(0, j + 1), D); const rest = v.slice(j + 1); const lt = rest.lastIndexOf('<'), gt = rest.lastIndexOf('>'); open = lt > gt; const body = open ? rest.slice(0, lt) : rest, tail = open ? rest.slice(lt) : ''; out += html(body, D, miss) + attrs(tail, D, miss); void i; } else { const lt = v.lastIndexOf('<'), gt = v.lastIndexOf('>'); open = lt > gt; const body = open ? v.slice(0, lt) : v, tail = open ? v.slice(lt) : ''; out = html(body, D, miss) + attrs(tail, D, miss); } if (out !== v) R.push([x.start, x.end, out]); } } else if (words(vis) && !/^[\d\s]*(px|deg|%)|Bricolage|^#|^\.|\/|^linear|^rgb\(|^rgba|^hsl|^translate|^jour$|^t-|^[a-z]+$|gradient|px,/.test(vis)) miss.add(raw); }
+  });
+  R.sort((a, b) => b[0] - a[0]); let out = src; for (const [a, b, s] of R) out = out.slice(0, a) + s + out.slice(b); try { acorn.parse(out, { ecmaVersion: 'latest', sourceType: 'module', allowAwaitOutsideFunction: true }); } catch (e) { throw Error(`${file} : traduction invalide, ${e.message}`); } return out; }
+const attrs = (s, D, miss) => s.replace(/((?:aria-label|title|alt)=")([^"$]+)("|$)/g, (m, a, b, c) => { const k = b.trim(); if (!words(k)) return m; if (D[k] !== undefined) return a + b.replace(k, D[k]) + c; miss.add(k); return m; });
+// bouts d'attributs coupés par une valeur : clés commençant par « @ »
+const frag = (s, D) => { for (const k in D) if (k[0] === '@') s = s.replace(k.slice(1), D[k]); return s; };

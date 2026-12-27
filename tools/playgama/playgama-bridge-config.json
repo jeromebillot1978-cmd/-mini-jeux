@@ -1,0 +1,6 @@
+{
+  "advertisement": {
+    "interstitial": { "placementFallback": "level_completed", "placements": [{ "id": "level_completed" }] },
+    "rewarded": { "placementFallback": "double_coins", "placements": [{ "id": "double_coins" }, { "id": "hints" }, { "id": "shop_coins" }] }
+  }
+}

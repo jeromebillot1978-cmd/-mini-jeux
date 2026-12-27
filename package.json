@@ -1,1 +1,9 @@
-{"type":"module"}
+{
+  "type": "module",
+  "scripts": {
+    "playgama": "node tools/playgama/build.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.0.0"
+  }
+}

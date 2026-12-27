@@ -1,6 +1,6 @@
 # Nova Party — action, simulation, culture générale et logique
 
-Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable sur téléphone et ordinateur.
+Site statique (HTML, CSS, JavaScript, sans compilation), jouable sur téléphone et ordinateur.
 
 ## Jeux d'action
 
@@ -13,7 +13,7 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 | Saloon | Bandits aux fenêtres, innocents à épargner | Tir |
 | Escadrille | Avions, formations et forteresses volantes | Tir |
 
-Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
+Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Le bouton pause arrête la partie.
 
 Les 32 jeux sont en 3D (Three.js, chargé seulement à l'ouverture d'un jeu).
 
@@ -66,6 +66,18 @@ Données : carte [Natural Earth](https://www.naturalearthdata.com) (domaine publ
 - **Indices**, annulation illimitée, reprise automatique de la partie en cours (sauvegarde locale).
 - **Étoiles** : 3 sans aide ni erreur, 2 jusqu'à deux aides, 1 au-delà. Le temps n'est jamais éliminatoire.
 
+## Progression commune
+
+Le Tour (`js/meta.js`) enchaîne des étapes prises dans tous les jeux : 6 chapitres de 10, puis sans fin. Pièces, niveau de joueur, trois quêtes par jour, cadeau sur 7 jours, boutique de tenues et de peintures (`js/shop.js`, `js/skin.js`).
+
+## Version Playgama
+
+`npm install`, puis `npm run playgama` crée `dist/nova-party-playgama.zip` : 24 jeux (sans la culture), anglais et français, sauvegarde et pubs par Playgama Bridge.
+
+- `tools/playgama/en.tsv` : traductions. La création s'arrête si un texte n'est pas traduit.
+- `tools/playgama/platform.js` : remplace `js/platform.js` (le site garde la sauvegarde locale, sans pub).
+- `tools/playgama/fiche.md` et `covers/` : textes et images de la fiche.
+
 ## Lancer en local
 
 `python3 -m http.server`, puis ouvrir `http://localhost:8000`.
@@ -92,3 +104,5 @@ tools/verify.mjs     contrôle les grilles : node tools/verify.mjs
 Les grilles de Couronnes, Sudoku, Coffre-fort, Image cachée, Jour et nuit, Ponts et Lampes ont une solution unique. Fils et Circuit acceptent toute solution valable.
 
 Icônes et images cachées : [Phosphor](https://phosphoricons.com) (MIT). Polices : Bricolage Grotesque et Instrument Sans (OFL).
+
+Sons (`snd/`) : bruitages CC0 (`game-sound-effects`, Kenney) ; musiques originales, jouées avec la banque d'instruments GeneralUser GS.

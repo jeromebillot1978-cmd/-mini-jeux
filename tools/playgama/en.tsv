@@ -1,0 +1,627 @@
+Mission : ${t} ${coin}+60	Quest: ${t} ${coin}+60
+Niveau ${m.l} ! ${coin}+${50 * up}, +${up} indice${up > 1 ? 's' : ''}	Level ${m.l}! ${coin}+${50 * up}, +${up} hint${up > 1 ? 's' : ''}
+Doubler avec une pub	Watch an ad: double it
+Pub indisponible	No ad available
+Chapitre terminé !	Chapter complete!
+Mission : ${t}	Quest: ${t}
+Le Tour, étape ${tour.n + 1}	The Tour, stage ${tour.n + 1}
+Niveau ${idx + 1}	Level ${idx + 1}
+Défi du jour, grille ${day + 1} sur 3	Daily challenge, puzzle ${day + 1} of 3
+Grille remise à zéro. Annuler la rétablit.	Puzzle reset. Undo brings it back.
+Plus d'indices	Out of hints
+Tu en gagnes un tous les deux niveaux réussis.	You earn one every two levels you solve.
+Regarder une pub : +3 indices	Watch an ad: +3 hints
+Continuer sans indice	Keep going without a hint
+Pub indisponible pour le moment.	No ad available right now.
+Plus d'indices. Tu en gagnes un tous les deux niveaux réussis, et trois avec le défi du jour complet.	Out of hints. You earn one every two levels, and three for a full daily challenge.
+Nouveau meilleur temps	New best time
+Série : ${D.day.streak} jour${D.day.streak > 1 ? 's' : ''}	Streak: ${D.day.streak} day${D.day.streak > 1 ? 's' : ''}
+Étape ${p.tour.n + 1} réussie	Stage ${p.tour.n + 1} complete
+Niveau ${p.idx + 1} résolu	Level ${p.idx + 1} solved
+Grille du jour résolue	Daily puzzle solved
+Temps : ${mmss(t)}	Time: ${mmss(t)}
+${p.aid} aide${p.aid > 1 ? 's' : ''} ou erreur${p.aid > 1 ? 's' : ''}	${p.aid} hint${p.aid > 1 ? 's' : ''} or mistake${p.aid > 1 ? 's' : ''}
+Sans aide ni erreur	No hints, no mistakes
++${gain} indice${gain > 1 ? 's' : ''}	+${gain} hint${gain > 1 ? 's' : ''}
+Étape suivante	Next stage
+Voir les niveaux	See all levels
+Niveau suivant	Next level
+Retour à l'accueil	Back to home
+Grille suivante	Next puzzle
+Retour aux niveaux	Back to levels
+Commencer	Start
+Reprendre	Resume
+fr-FR	en-US
+Objectif atteint !	Goal reached!
+Victoire !	Victory!
+Partie terminée	Game over
+Nouveau record !	New record!
+Record : ${r.b.toLocaleString('fr-FR')}	Best: ${r.b.toLocaleString('en-US')}
+. Prochaine étoile : ${g.unit.toLowerCase()} ${nx}	. Next star: ${g.unit.toLowerCase()} ${nx}
+Reprendre : ${g.unit.toLowerCase()} ${l}	Continue: ${g.unit.toLowerCase()} ${l}
+Rejouer	Play again
+Chargement…	Loading…
+Préparation du décor 3D	Setting up the 3D scene
+Oups	Oops
+Le jeu n'a pas pu se charger. Vérifie ta connexion.	The game could not load. Check your connection.
+3D indisponible	3D not available
+Ce jeu a besoin de la 3D, et ton navigateur ne peut pas l'afficher.	This game needs 3D, and your browser cannot display it.
+Objectif : ${T.goal.toLocaleString('fr-FR')} points	Goal: ${T.goal.toLocaleString('en-US')} points
+Le Tour — Nova Party	The Tour — Nova Party
+, étape	, stage
+sur 10	of 10
+Récompense :	Reward:
+C'est parti	Let's go
+Résous cette grille.	Solve this puzzle.
+Marque ${T.goal.toLocaleString('fr-FR')} points.	Score ${T.goal.toLocaleString('en-US')} points.
+Étape ${T.n + 1} réussie	Stage ${T.n + 1} complete
+Presque !	So close!
+Réessayer	Try again
+Boutique — Nova Party	Shop — Nova Party
+Porté	In use
+À toi	Owned
+Il te manque ${(o.p - m.c).toLocaleString('fr-FR')} pièces. Le Tour en rapporte beaucoup.	You need ${(o.p - m.c).toLocaleString('en-US')} more coins. The Tour pays well.
+${o.n} : c'est à toi !	${o.n}: it's yours!
+${g.name} — Nova Party	${g.name} — Nova Party
+Continuer ma ville	Continue my city
+Nouvelle ville	New city
+Continuer :	Continue:
+Recommencer au début	Start over
+Jouer	Play
+Raser cette ville ?	Replace this city?
+Ta ville actuelle sera remplacée.	Your current city will be lost.
+Garder ma ville	Keep my city
+Repartir de zéro	Start from scratch
+Pause	Paused
+Recommencer	Restart
+À revoir (	To review (
+Changer de choix	Change options
+Niveau ${m.l}	Level ${m.l}
+Le Tour :	The Tour:
+Étape	Stage
+Résous la grille pour avancer.	Solve the puzzle to move on.
+Marque ${T.goal.toLocaleString('fr-FR')} points pour avancer.	Score ${T.goal.toLocaleString('en-US')} points to move on.
+Étape ${T.n + 1}	Stage ${T.n + 1}
+Missions du jour	Daily quests
+Cadeau du jour	Daily gift
+Prendre ${M.GIFT[gd]} pièces	Collect ${M.GIFT[gd]} coins
+Reviens demain	Come back tomorrow
+Nova Party — action, simulation, culture et logique	Nova Party
+${icon('fire')} ${s} jour${s > 1 ? 's' : ''} de suite	${icon('fire')} ${s} day${s > 1 ? 's' : ''} in a row
+Résous une grille par jour pour lancer ta série.	Solve one puzzle a day to start a streak.
+À résoudre	To solve
+${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}	${stars(r.s)} Best: ${r.b.toLocaleString('en-US')}
+À découvrir	New
+Niveau ${cur.n + 1} en cours	Level ${cur.n + 1} in progress
+${c} niveau${c > 1 ? 'x' : ''} sur ${N}	${c} of ${N} levels
+${N} niveaux	${N} levels
+${count(g.id)} niveaux sur ${N}, ${st} étoiles sur ${N * 3}	${count(g.id)} of ${N} levels, ${st} of ${N * 3} stars
+Reprendre le niveau ${n}	Resume level ${n}
+Jouer le niveau ${n}	Play level ${n}
+Niveau	Level
+Défi du jour — Nova Party	Daily challenge — Nova Party
+${g.name} ${k} — Nova Party	${g.name} ${k} — Nova Party
+Couper le son	Mute sound
+Activer le son	Turn sound on
+Classique	Classic
+Nuit bleue	Blue Night
+Plage	Beach
+Punk	Punk
+Livreur	Courier
+Disco	Disco
+Ombre	Shadow
+Champion doré	Golden Champ
+D'origine	Original
+Bleu ciel	Sky Blue
+Menthe	Mint
+Rose	Pink
+Violet	Purple
+Blanc perle	Pearl White
+Noir mat	Matte Black
+Or	Gold
+Plein soleil	Sunny Start
+Bord de mer	Seaside
+Grande ville	Big City
+Forêt profonde	Deep Forest
+Nuit étoilée	Starry Night
+Le sommet	The Summit
+Joue 3 parties	Play 3 games
+Résous 2 grilles de logique	Solve 2 logic puzzles
+Joue 3 parties d'action ou de simulation	Play 3 action or simulation games
+Essaie 3 jeux différents	Try 3 different games
+Réussis 2 étapes du Tour	Clear 2 Tour stages
+Réussis 4 étapes du Tour	Clear 4 Tour stages
+Gagne 150 pièces	Earn 150 coins
+Résous une grille sans aide ni erreur	Solve a puzzle with no hints or mistakes
+Bats un de tes records	Beat one of your records
+Glisse le doigt pour piloter. Le tir est automatique.	Drag your finger to fly. Firing is automatic.
+Bouge la souris pour piloter. Le tir est automatique.	Move the mouse to fly. Firing is automatic.
+Pouce gauche pour marcher, boutons à droite pour frapper.	Left thumb to walk, buttons on the right to hit.
+Flèches pour marcher, clic gauche pour frapper, L pour esquiver.	Arrow keys to walk, left click to hit, L to dodge.
+Pouce gauche pour bouger. Le tir est automatique.	Left thumb to move. Firing is automatic.
+Flèches ou ZQSD pour bouger, clic maintenu pour tirer.	WASD or arrow keys to move, hold the mouse button to fire.
+Pouce gauche pour bouger, boutons à droite pour boxer.	Left thumb to move, buttons on the right to box.
+Flèches pour bouger, clic gauche pour frapper, L pour te protéger.	Arrow keys to move, left click to punch, L to block.
+Pouce gauche pour rouler, pouce droit pour viser et tirer.	Left thumb to drive, right thumb to aim and fire.
+Flèches ou ZQSD pour rouler, clic pour tirer.	WASD or arrow keys to drive, click to fire.
+Touche les bandits avant que leur cercle se referme.	Tap the bandits before their circle closes.
+Clique sur les bandits avant que leur cercle se referme.	Click the bandits before their circle closes.
+Suis l'objectif affiché en haut.	Follow the goal shown at the top.
+Pose un steak sur la plaque, puis prépare la commande.	Put a patty on the grill, then build the order.
+Clique sur la plaque pour poser un steak, puis prépare la commande.	Click the grill to add a patty, then build the order.
+Pose le doigt pour rouler, glisse sur les côtés pour tourner.	Hold your finger down to drive, slide sideways to steer.
+Haut pour accélérer, gauche et droite pour tourner.	Up to accelerate, left and right to steer.
+Trace un chemin de l'avion jusqu'à la piste de sa couleur.	Draw a path from the plane to the runway of its color.
+Tire l'avion jusqu'à la piste de sa couleur.	Drag the plane to the runway of its color.
+Choisis une action en bas, puis touche l'île.	Pick an action below, then tap the island.
+Choisis une action en bas, puis clique sur l'île.	Pick an action below, then click the island.
+Glisse vers le haut pour le moteur, sur les côtés pour pencher.	Slide up for the engine, sideways to tilt.
+Haut ou Espace pour le moteur, gauche et droite pour pencher.	Up or Space for the engine, left and right to tilt.
+Appuie deux fois sur la case qui clignote : une couronne va ici.	Tap the glowing square twice: a crown goes here.
+Glisse d'une pastille qui clignote à l'autre.	Drag from one glowing dot to the other.
+Choisis la case qui clignote, puis trouve son chiffre.	Pick the glowing square, then find its number.
+Compare les voyants : quel chiffre va dans la case qui clignote ?	Compare the lights: which digit goes in the glowing slot?
+Commence par la ligne qui clignote et remplis ses cases.	Start with the glowing row and fill its squares.
+Glisse le véhicule vers la place qui clignote.	Slide the vehicle to the glowing spot.
+Appuie sur la case qui clignote pour tourner son câble.	Tap the glowing tile to turn its cable.
+La case qui clignote se déduit de ses voisines : soleil ou lune ?	You can work out the glowing square: sun or moon?
+La case qui clignote est sans danger : creuse.	The glowing square is safe: dig it.
+Glisse d'une île qui clignote à l'autre pour poser un pont.	Drag from one glowing island to the other to build a bridge.
+Appuie sur un des tubes qui clignotent, puis sur l'autre.	Tap one glowing tube, then the other.
+Appuie sur la case qui clignote pour poser une lampe.	Tap the glowing square to place a lamp.
+Couronnes	Crowns
+Une couronne par couleur, jamais deux qui se touchent	One crown per color, never two touching
+Place une couronne dans chaque ligne, chaque colonne et chaque zone de couleur.	Place one crown in every row, every column and every color area.
+Deux couronnes ne se touchent jamais, même en diagonale.	Two crowns never touch, not even diagonally.
+Un appui pose une croix, deux appuis posent une couronne. Glisse pour poser plusieurs croix.	One tap marks a cross, two taps place a crown. Drag to mark several crosses.
+Cette couronne était mal placée.	That crown was in the wrong place.
+Cette croix cachait une couronne.	That cross was hiding a crown.
+Une couronne va ici.	A crown goes here.
+Jour et nuit	Day & Night
+Jamais trois pareils à la suite	Never three of a kind in a row
+Remplis la grille de soleils et de lunes.	Fill the grid with suns and moons.
+Jamais plus de deux symboles identiques à la suite, en ligne ou en colonne.	Never more than two identical symbols in a row, across or down.
+Chaque ligne et chaque colonne contient autant de soleils que de lunes.	Every row and column holds as many suns as moons.
+Un appui pose un soleil, un deuxième une lune, un troisième efface.	One tap places a sun, a second one a moon, a third one clears it.
+Cette case est donnée au départ.	This square is fixed from the start.
+Cette case était fausse, elle est corrigée.	This square was wrong. Now it's right.
+Une case trouvée.	One square found.
+Sudoku	Sudoku
+Le grand classique, de 6 à 9 chiffres	The great classic, from 6 to 9 digits
+Chiffre	Number
+Notes	Notes
+Complète la grille : chaque chiffre apparaît une seule fois par ligne, par colonne et par bloc.	Complete the grid: each number appears once per row, column and block.
+Choisis une case, puis un chiffre. Appuie à nouveau sur le même chiffre pour l'effacer.	Pick a square, then a number. Tap the same number again to clear it.
+Le mode Notes sert à écrire les chiffres possibles en petit.	Notes mode writes small candidate numbers.
+Choisis d'abord une case.	Pick a square first.
+Ce chiffre était faux, il est corrigé.	That number was wrong. Now it's right.
+Un chiffre trouvé.	One number found.
+Image cachée	Hidden Picture
+Des nombres au bord, un dessin à révéler	Numbers on the edge, a picture to reveal
+Remplir	Fill
+Croix	Cross
+Les nombres indiquent les groupes de cases pleines de la ligne ou de la colonne, dans l'ordre.	The numbers give the groups of filled squares in each row or column, in order.
+Exemple : « 3 1 » veut dire trois cases pleines, un espace, puis une case pleine.	Example: "3 1" means three filled squares, a gap, then one filled square.
+Marque d'une croix les cases que tu sais vides. Glisse pour remplir plusieurs cases.	Mark empty squares with a cross. Drag to fill several squares.
+${w.length} cases fausses corrigées.	${w.length} wrong squares fixed.
+Une case fausse corrigée.	One wrong square fixed.
+Une ligne entière révélée.	A whole row revealed.
+L'image : ${L.t}	The picture: ${L.t}
+Démineur	Minesweeper
+Garanti sans hasard : tout se déduit	No guessing, ever: pure logic
+Creuser	Dig
+Drapeau	Flag
+Chaque nombre indique combien de mines touchent la case, diagonales comprises.	Each number tells how many mines touch that square, diagonals included.
+Creuse toutes les cases sans mine. Aucune grille ne demande de deviner.	Dig every safe square. You never have to guess.
+Marque les mines avec le bouton Drapeau. Téléphone : un appui long marche aussi. Ordinateur : le clic droit marche aussi.	Mark mines with the Flag button. Phone: a long press works too. Computer: right click works too.
+Une mine ! Tu peux continuer, mais ça compte comme une erreur.	A mine! You can keep going, but it counts as a mistake.
+Ce drapeau était faux.	That flag was wrong.
+Cette case était sûre.	This square was safe.
+${mInfo(L).k - S.f.reduce((a, b) => a + b, 0) - S.o.filter((v) => v === 2).length} mines	${mInfo(L).k - S.f.reduce((a, b) => a + b, 0) - S.o.filter((v) => v === 2).length} mines
+Lampes	Lamps
+Éclaire toute la pièce sans éblouir personne	Light the whole room without dazzling anyone
+Une lampe éclaire sa ligne et sa colonne jusqu'au prochain mur.	A lamp lights its row and column up to the next wall.
+Toutes les cases doivent être éclairées, mais une lampe ne doit jamais en éclairer une autre.	Every square must be lit, but no lamp may shine on another lamp.
+Un mur avec un nombre touche exactement ce nombre de lampes.	A wall with a number touches exactly that many lamps.
+Un appui pose une lampe, un deuxième une croix, un troisième efface.	One tap places a lamp, a second one a cross, a third one clears it.
+Une lampe va ici.	A lamp goes here.
+Fils	Wires
+Relie les paires, remplis toute la grille	Link the pairs, fill the whole grid
+Relie chaque paire de pastilles du même numéro en glissant le doigt.	Drag to link each pair of dots with the same number.
+Les fils ne se croisent jamais.	Wires never cross.
+Toutes les cases doivent être traversées par un fil.	Every square must have a wire through it.
+Le fil ${k + 1} est en place.	Wire ${k + 1} is in place.
+${Math.round(S.p.reduce((a, p) => a + p.length, 0) / (L.n * L.n) * 100)} % rempli	${Math.round(S.p.reduce((a, p) => a + p.length, 0) / (L.n * L.n) * 100)}% filled
+Ponts	Bridges
+Relie toutes les îles en un seul réseau	Join all the islands into one network
+Le nombre d'une île indique combien de ponts en partent.	An island's number tells how many bridges leave it.
+Les ponts sont droits, ne se croisent pas, et il y en a deux au maximum entre deux îles.	Bridges are straight, never cross, and there are at most two between two islands.
+À la fin, toutes les îles forment un seul réseau.	In the end, all the islands form a single network.
+Glisse d'une île vers une autre pour poser un pont. Recommence pour le doubler, puis pour l'enlever.	Drag from one island to another to build a bridge. Do it again to double it, then to remove it.
+Un autre pont bloque le passage.	Another bridge is in the way.
+Glisse depuis l'île vers une île voisine.	Drag from the island to a neighboring one.
+Il y avait trop de ponts entre ces îles.	There were too many bridges between these islands.
+Entre ces îles : ${s[k] === 2 ? 'deux ponts' : 'un pont'}.	Between these islands: ${s[k] === 2 ? 'two bridges' : 'one bridge'}.
+Circuit	Circuit
+Tourne les câbles, allume chaque ampoule	Turn the cables, light every bulb
+Appuie sur une case pour la faire tourner d'un quart de tour.	Tap a tile to give it a quarter turn.
+Le courant part de la pile, au centre.	Power comes from the battery in the center.
+Toutes les cases doivent être alimentées, sans boucle ni câble perdu.	Every tile must be powered, with no loops and no loose cables.
+Cette case est déjà bien orientée.	This tile is already right.
+Cette case est maintenant bien orientée.	This tile is now right.
+${this.pow(L, S).size} / ${L.n * L.n} alimentées	${this.pow(L, S).size} / ${L.n * L.n} powered
+Tubes	Tubes
+Trie les couleurs, un versement à la fois	Sort the colors, one pour at a time
+Appuie sur un tube, puis sur celui où tu veux verser.	Tap a tube, then the one you want to pour into.
+On verse sur la même couleur ou dans un tube vide, s'il reste de la place.	Pour onto the same color or into an empty tube, if there is room.
+C'est gagné quand chaque tube ne contient qu'une couleur.	You win when each tube holds a single color.
+Impasse : annule quelques coups, puis redemande.	Dead end: undo a few moves, then ask again.
+Un bon versement.	A good pour.
+Parking	Parking Jam
+Dégage la voiture rouge	Free the red car
+Fais sortir la voiture rouge par la droite.	Get the red car out on the right.
+Chaque véhicule avance ou recule seulement dans son sens.	Each vehicle only moves forward or back.
+Glisse un véhicule pour le déplacer.	Drag a vehicle to move it.
+Ce véhicule est coincé.	This vehicle is stuck.
+Un bon coup. Il en reste ${m.length - 1}.	A good move. ${m.length - 1} to go.
+${S.n} coups · record possible ${L.k}	${S.n} moves · best possible ${L.k}
+Nombre de coups parfait !	Perfect number of moves!
+${S.n} coups (minimum possible : ${L.k})	${S.n} moves (best possible: ${L.k})
+Coffre-fort	Safe Cracker
+Retrouve le code grâce aux essais ratés	Find the code from the failed attempts
+Écrire	Enter
+Barrer	Cross out
+Quelqu'un a déjà essayé plusieurs codes. Sers-toi des voyants pour trouver le bon.	Someone already tried a few codes. Use the lights to find the right one.
+Voyant vert : un chiffre juste et bien placé. Voyant orange : un chiffre juste mais mal placé.	Green light: a right digit in the right place. Orange light: a right digit in the wrong place.
+Le bon code n'a jamais deux fois le même chiffre.	The right code never uses the same digit twice.
+Le mode Barrer sert à éliminer des chiffres du clavier.	Cross out mode removes digits from the keypad.
+Mauvais code. Relis bien les voyants.	Wrong code. Look at the lights again.
+Le chiffre n° ${i + 1} est trouvé.	Digit ${i + 1} found.
+Forteresse volante	Flying Fortress
+Vague 	Wave 
+Vague ${wave}	Wave ${wave}
+Tir ${p.lv} / 5	Power ${p.lv} / 5
+Tir renforcé	Power up
++1 vie	+1 life
+Bouclier	Shield
+Niveau 	Level 
+${en.length} chars ennemis	${en.length} enemy tanks
+Niveau ${lvl} / 20	Level ${lvl} / 20
+${en.filter((e) => !e.dead).length} ennemis	${en.filter((e) => !e.dead).length} enemies
+Bien joué !	Well played!
+Bagarre de rue	Street Brawl
+Nettoie cinq quartiers à coups de poing	Clean up five districts with your fists
+Bagarre	Fighting
+Esquive	Dodge
+Quartier	District
+Avance vers la droite et bats tous les voyous, puis le chef du quartier.	Move right and beat every thug, then the district boss.
+Poing trois fois de suite : le dernier coup envoie en l'air. Le pied repousse. Le coup spécial demande une jauge pleine.	Punch three times: the last hit launches them. Kicks push back. The special needs a full gauge.
+Ordinateur : ZQSD ou flèches pour bouger, J poing, K pied, L esquive, Espace spécial. Clic gauche et clic droit marchent aussi.	Computer: WASD or arrow keys to move, J punch, K kick, L dodge, Space special. Left and right click work too.
+Un point d'exclamation annonce un coup : esquive !	An exclamation mark means a hit is coming: dodge!
+Zone robots	Robot Zone
+Tire, esquive et améliore ton arme à chaque vague	Shoot, dodge and upgrade your gun every wave
+Tir	Shooting
+Vague	Wave
+Survis aux vagues de robots. Après chaque vague, choisis une amélioration.	Survive the waves of robots. Pick an upgrade after each wave.
+Téléphone : pouce gauche pour bouger. Le tir est automatique, ou vise toi-même avec le pouce droit.	Phone: left thumb to move. Firing is automatic, or aim yourself with your right thumb.
+Ordinateur : ZQSD ou flèches pour bouger, souris pour viser, clic maintenu pour tirer.	Computer: WASD or arrow keys to move, mouse to aim, hold the button to fire.
+Ring	Nova Ring
+Duels en deux manches contre huit adversaires	Two-round duels against eight rivals
+Garde	Block
+Combat	Fight
+Gagne deux manches pour passer à l'adversaire suivant.	Win two rounds to face the next rival.
+Garde le bouton Garde enfoncé pour bloquer. Le spécial passe à travers la garde.	Hold Block to guard. A special goes right through a block.
+Poing trois fois de suite pour un enchaînement. Vers le haut : saut.	Punch three times for a combo. Up to jump.
+Ordinateur : Q et D ou flèches pour bouger, J poing, K pied, L garde, Espace spécial.	Computer: A and D or arrow keys to move, J punch, K kick, L block, Space special.
+Chars	Bouncy Tanks
+Les obus rebondissent : vise les murs !	Shells bounce: aim for the walls!
+Détruis tous les chars ennemis. Un seul obus suffit, pour eux comme pour toi.	Destroy every enemy tank. One shell is enough, for them and for you.
+Tes obus rebondissent une fois sur les murs. Les caisses en bois se cassent.	Your shells bounce once off walls. Wooden crates break.
+Téléphone : pouce gauche pour rouler, pouce droit pour viser et tirer. Ordinateur : ZQSD ou flèches, souris et clic.	Phone: left thumb to drive, right thumb to aim and fire. Computer: WASD or arrow keys, mouse and click.
+Saloon	Saloon
+Dégaine avant les bandits, épargne les innocents	Outdraw the bandits, spare the innocent
+Tire sur les bandits avant que leur cercle ne se referme. Touche la tête pour plus de points.	Shoot the bandits before their circle closes. Aim for the hat for more points.
+Ne tire pas sur les habitants : ils lèvent les mains.	Don't shoot the townsfolk: they have their hands up.
+Tu as six balles. Téléphone : recharge avec le bouton. Ordinateur : recharge avec le clic droit ou la touche R.	You have six bullets. Phone: reload with the button. Computer: reload with right click or R.
+Escadrille	Sky Squad
+Abats les avions ennemis et leurs forteresses volantes	Take down enemy planes and their flying fortresses
+Ton avion tire tout seul : esquive les balles et abats tout ce qui vole.	Your plane fires by itself: dodge the bullets and hit everything that flies.
+Ramasse les étoiles pour renforcer ton tir, les cœurs pour te soigner et les bulles pour te protéger.	Grab stars to boost your guns, hearts to heal and bubbles for a shield.
+Téléphone : glisse le doigt n'importe où. Ordinateur : l'avion suit la souris, ou utilise les flèches.	Phone: drag your finger anywhere. Computer: the plane follows the mouse, or use the arrow keys.
+Tonton Moule	Uncle Mussel
+Il est venu pour les frites	He came for the fries
+Kenza Éclair	Kenza Flash
+Rapide, très rapide	Fast, really fast
+Le Facteur	The Mailman
+Toujours à l'heure	Always on time
+Mina Crête	Mina Mohawk
+Ne lui parle pas de ses cheveux	Don't mention her hair
+Gros Bruno	Big Bruno
+Encaisse tout	Takes any hit
+L'Ombre	The Shadow
+Personne ne connaît son visage	Nobody knows his face
+Rosa Marteau	Rosa Hammer
+Son crochet est célèbre	Her hook is famous
+Le Champion	The Champion
+Invaincu depuis dix ans	Unbeaten for ten years
+${cnt} coups	${cnt} hits
+Manche ${sc[0] + sc[1] + 1}	Round ${sc[0] + sc[1] + 1}
+Parfait !	Perfect!
+Manche perdue	Round lost
+Combat ${lvl} / 8	Fight ${lvl} / 8
+Boxez !	Box!
+Jauge pas pleine	Gauge not full
+Toi	You
+NOVA RING	NOVA RING
+Tir rapide	Rapid Fire
++25 % de cadence	+25% fire rate
+Balles lourdes	Heavy Rounds
++30 % de dégâts	+30% damage
+Double canon	Twin Barrel
+Une balle de plus à chaque tir	One more bullet per shot
+Perforation	Piercing
+Les balles traversent un robot de plus	Bullets go through one more robot
+Baskets	Sneakers
++12 % de vitesse	+12% speed
+Blindage	Armor
++30 points de vie, et soin complet	+30 health, and a full heal
+Drone garde	Guard Drone
+Un drone tourne autour de toi et frappe	A drone circles you and strikes
+Réaction en chaîne	Chain Reaction
+Les robots détruits explosent parfois	Destroyed robots sometimes explode
+Récupération	Salvage
+Chaque robot détruit soigne un peu	Every robot destroyed heals you a little
+Onde de choc	Shockwave
+Une onde repousse les robots toutes les 6 s	A wave pushes robots back every 6 s
+Boss !	Boss!
+Ils arrivent !	Here they come!
+Trousse de soin	First Aid Kit
+Rend 50 points de vie	Restores 50 health
+Prime	Bonus
++1 000 points	+1,000 points
+Vague ${wave} terminée	Wave ${wave} cleared
+Choisis une amélioration	Pick an upgrade
+Vague ${Math.max(1, wave)}	Wave ${Math.max(1, wave)}
+${en.length + sp.length} robots	${en.length + sp.length} robots
+Turbo !	Turbo!
+Le marché	The Market
+Le Boucher	Big Chop
+Les docks	The Docks
+La Mouette	The Seagull
+Le métro	The Subway
+Double Voie	Double Track
+Les toits	The Rooftops
+Le Funambule	The Tightrope
+La tour	The Tower
+Le Patron	The Chief
+${cnt} coups !	${cnt} hits!
+Quartier ${lvl} sur 5	District ${lvl} of 5
+Relève-toi !	Get up!
+${lives} vie${lives > 1 ? 's' : ''}	${lives} ${lives > 1 ? 'lives' : 'life'}
+Bagarre !	Fight!
+Chef du quartier	District boss
+Quartier nettoyé !	District cleared!
+En route vers le suivant	On to the next one
+La ville est à toi	The city is yours
++${v} vie	+${v} health
+Spécial prêt	Special ready
+BOXE	BOXING
+CAFÉ	COFFEE
+RADIO	RADIO
+PNEUS	TIRES
+HÔTEL	HOTEL
+TACOS	TACOS
+VÉLOS	BIKES
+FLEURS	FLOWERS
+Dégaine !	Draw!
+${left} bandits	${left} bandits
+Innocent !	Innocent!
+Blindé	Armored
+Tête ! +${v}	Hat shot! +${v}
+Série de ${combo}	${combo} in a row
+Série ${combo}	Streak ${combo}
+Recharge	Reloading
+Recharger	Reload
+SALOON	SALOON
+Herbe	Grass
+Pluie	Rain
+Lapins	Rabbits
+Renard	Fox
+Soigner	Heal
+Sécheresse	Drought
+L'herbe pousse mal	Grass grows slowly
+Hiver rude	Harsh Winter
+Tout le monde a plus faim	Everyone gets hungrier
+Épidémie	Sickness
+Une partie des lapins tombe malade	Some of the rabbits fall ill
+Printemps doux	Mild Spring
+L'herbe pousse deux fois plus vite	Grass grows twice as fast
+Migration	Migration
+Des lapins arrivent sur l'île	Rabbits arrive on the island
+Vise l'île	Aim at the island
+Pas assez d'énergie	Not enough energy
+Aucun animal ici	No animal here
+Année ${year}	Year ${year}
+Plus aucun renard…	No foxes left…
+Plus aucun lapin…	No rabbits left…
+Herbe ${Math.round(gv * 100)} %	Grass ${Math.round(gv * 100)}%
+Lapins ${nl}	Rabbits ${nl}
+Renards ${nr}	Foxes ${nr}
+Les renards vont disparaître !	The foxes are dying out!
+Les lapins vont disparaître !	The rabbits are dying out!
+Énergie ${Math.floor(en)}	Energy ${Math.floor(en)}
+Petite ville	Little City
+Bâtis ta ville et rends ses habitants heureux	Build your city and keep its people happy
+Gestion	Building
+Habitants	Population
+Choisis un bâtiment en bas, puis appuie sur une case. Une maison doit toucher une route.	Pick a building below, then tap a square. A house must touch a road.
+Les habitants veulent du travail, de l'électricité, des parcs et une école. Ils n'aiment pas vivre près des usines.	People want jobs, power, parks and a school. They hate living near factories.
+Glisse pour déplacer la vue, utilise les boutons pour zoomer et tourner. Ta ville est sauvegardée.	Drag to move around, use the buttons to zoom and turn. Your city is saved.
+Food truck	Food Truck
+Cuisine vite, sers bien, agrandis ton camion	Cook fast, serve well, upgrade your truck
+Cuisine	Cooking
+Jour	Day
+Pose un steak sur la plaque, retire-le quand il est doré, puis ajoute les ingrédients demandés.	Put a patty on the grill, take it off when it's golden, then add what the order asks for.
+Quand le plateau correspond à une commande, appuie sur le client pour le servir.	When the tray matches an order, tap the customer to serve it.
+Gagne assez d'argent avant la fin de la journée pour ouvrir le lendemain.	Earn enough before closing time to open the next day.
+Taxi	Taxi Rush
+Fonce en ville et dépose tes clients à l'heure	Race through town and drop off your riders on time
+Conduite	Driving
+Courses	Rides
+Arrête-toi près d'un client, puis suis la flèche jusqu'à sa destination.	Stop next to a rider, then follow the arrow to the destination.
+Chaque course réussie ajoute du temps. Les chocs en font perdre.	Every ride adds time. Crashes cost you some.
+Ordinateur : haut pour accélérer, gauche et droite pour tourner, bas pour reculer, Espace pour freiner. Téléphone : pose le doigt pour rouler, glisse sur les côtés pour tourner, vers le bas pour freiner.	Computer: up to accelerate, left and right to steer, down to reverse, Space to brake. Phone: hold your finger down to drive, slide sideways to steer, down to brake.
+Tour de contrôle	Control Tower
+Guide chaque avion vers sa piste	Guide every plane to its runway
+Pilotage	Piloting
+Atterrissages	Landings
+Trace un chemin depuis chaque avion jusqu'à la piste de sa couleur.	Draw a path from each plane to the runway of its color.
+Les avions rouges vont sur la piste rouge, les jaunes sur la jaune, les hélicoptères sur le rond bleu.	Red planes go to the red runway, yellow ones to the yellow one, helicopters to the blue pad.
+Deux appareils qui se touchent, et c'est fini. Un cercle rouge t'avertit du danger.	If two aircraft touch, it's over. A red circle warns you.
+L'île sauvage	Wild Island
+Garde l'herbe, les lapins et les renards en équilibre	Keep grass, rabbits and foxes in balance
+Nature	Nature
+Année	Year
+Les lapins mangent l'herbe, les renards mangent les lapins. Aucune espèce ne doit disparaître.	Rabbits eat grass, foxes eat rabbits. No species may die out.
+Choisis une action en bas, puis appuie sur l'île. Elle coûte de l'énergie, qui revient plus vite si la nature est variée.	Pick an action below, then tap the island. It costs energy, which returns faster when nature is varied.
+Chaque année, un événement peut tout changer. Tiens le plus longtemps possible.	Every year an event can change everything. Last as long as you can.
+Alunissage	Moon Landing
+Pose ton module en douceur sur douze sites	Land your module softly on twelve sites
+Mission	Mission
+Pose le module sur une plateforme : doucement, bien droit, et avant la panne sèche.	Land on a platform: gently, upright, and before you run out of fuel.
+Les plateformes étroites rapportent plus de points.	Narrow platforms are worth more points.
+Ordinateur : flèches gauche et droite pour tourner, haut ou Espace pour le moteur. Téléphone : glisse vers le haut pour le moteur, sur les côtés pour tourner.	Computer: left and right to tilt, up or Space for the engine. Phone: slide up for the engine, sideways to tilt.
+La Lune	The Moon
+Mars	Mars
+Europe, lune de Jupiter	Europa, moon of Jupiter
+Planète inconnue	Unknown planet
+Mission ${lvl}	Mission ${lvl}
+Mission ${lvl} / 12	Mission ${lvl} / 12
+Tout en douceur !	Smooth as silk!
+Posé !	Landed!
+Plateforme × ${p.m}	Platform × ${p.m}
+Hors piste !	Off the platform!
+Trop penché !	Too tilted!
+Trop vite !	Too fast!
+${lives} module${lives > 1 ? 's' : ''} restant${lives > 1 ? 's' : ''}	${lives} module${lives === 1 ? '' : 's'} left
+Carburant	Fuel
+Descente ${Math.max(0, Math.round(v))}	Descent ${Math.max(0, Math.round(v))}
+Côté ${Math.abs(Math.round(s.vx))}	Drift ${Math.abs(Math.round(s.vx))}
+Vent ${wind > 0 ? '→' : '←'}	Wind ${wind > 0 ? '→' : '←'}
+Vitesse parfaite	Perfect speed
+${n} course${n > 1 ? 's' : ''}	${n} ride${n === 1 ? '' : 's'}
+En route !	Let's go!
++${pay + combo * 2} €	+$${pay + combo * 2}
+Destination : ${Math.round(dist(cust.to, p) / 10) * 10} m	Destination: ${Math.round(dist(cust.to, p) / 10) * 10} m
+Arrête-toi près d'un client	Stop next to a rider
+${n} posé${n > 1 ? 's' : ''}	${n} landed
+${P.length} en vol	${P.length} in the air
+${n} atterrissages	${n} landings
+Beau travail	Nice work
+Glisse-moi jusqu'à la piste	Drag me to the runway
+Steak	Patty
+Fromage	Cheese
+Salade	Lettuce
+Tomate	Tomato
+Frites	Fries
+Boisson	Drink
+Plaque plus grande	Bigger Grill
+Un steak de plus à la fois	One more patty at a time
+Gaz puissant	Strong Flame
+Les steaks et frites cuisent 25 % plus vite	Patties and fries cook 25% faster
+Musique d'ambiance	Nice Music
+Les clients patientent 20 % plus longtemps	Customers wait 20% longer
+Belle carte	Fancy Menu
+Chaque commande rapporte 20 % de plus	Every order pays 20% more
+Minuteur	Timer
+Les steaks brûlent deux fois moins vite	Patties burn half as fast
+Grand sourire	Big Smile
+Pourboires doublés	Double tips
+Jour ${day}	Day ${day}
+Objectif : ${need} €	Goal: $${need}
+Pas ma commande !	Not my order!
+Le plateau est vide	The tray is empty
++${v + tip} €	+$${v + tip}
+${streak} clients ravis d'affilée !	${streak} happy customers in a row!
+Jour ${day} : ${cash} €	Day ${day}: $${cash}
+${served} clients servis. Choisis une amélioration.	${served} customers served. Pick an upgrade.
+${cash} € sur ${need} €	$${cash} of $${need}
+Jour ${Math.max(1, day)}	Day ${Math.max(1, day)}
+Trop long !	Too slow!
+Brûlé !	Burnt!
+Pas encore cuit	Not cooked yet
+Déjà un steak	Already a patty
+Plaque : pose un steak	Grill: add a patty
+Plaque : appuie pour poser un steak	Grill: tap to add a patty
+Frites prêtes !	Fries ready!
+Cuisson…	Frying…
+Plateau	Tray
+Jeter	Bin
+Prêt	Ready
+Caisse : ${cash} € / ${need} €	Cash: $${cash} / $${need}
+Route	Road
+Maison	House
+Magasin	Shop
+Usine	Factory
+Parc	Park
+Éolienne	Wind Mill
+École	School
+Raser	Clear
+Trace 4 cases de route	Lay 4 squares of road
+Construis 3 maisons au bord d'une route	Build 3 houses next to a road
+Ouvre un magasin	Open a shop
+Atteins 30 habitants	Reach 30 people
+Plante un parc près des maisons	Add a park near the houses
+Construis une usine, loin des maisons	Build a factory, far from the houses
+Atteins 80 habitants	Reach 80 people
+Construis une école	Build a school
+Atteins 150 habitants	Reach 150 people
+Atteins 70 % de bonheur avec 200 habitants	Reach 70% happiness with 200 people
+Atteins 500 habitants	Reach 500 people
+Atteins 1 000 habitants	Reach 1,000 people
+Agrandie !	Upgraded!
+Objectif réussi !	Goal complete!
+${Math.floor(c.p)} habitants, bonheur ${Math.round((c.j ?? 0.5) * 100)} %	${Math.floor(c.p)} people, happiness ${Math.round((c.j ?? 0.5) * 100)}%
+Pas assez d'argent	Not enough money
+Bienvenue, maire !	Welcome, Mayor!
+Suis les objectifs pour bien démarrer	Follow the goals to get started
+Bonheur ${Math.round(st.joy * 100)} %	Happiness ${Math.round(st.joy * 100)}%
+${Math.floor(money)} €  ${flow >= 0 ? '+' : ''}${flow}/j	$${Math.floor(money)}  ${flow >= 0 ? '+' : ''}${flow}/day
+Emplois ${st.jobs} / ${Math.ceil(st.pop * 0.5)}	Jobs ${st.jobs} / ${Math.ceil(st.pop * 0.5)}
+Énergie ${Math.ceil(st.use)} / ${st.pow}	Power ${Math.ceil(st.use)} / ${st.pow}
+Objectif : ${q[0]}	Goal: ${q[0]}
+${pr} €	$${pr}
+Indices disponibles	Hints left
+Boutique	Shop
+Action	Action
+Simulation	Simulation
+Culture	Trivia
+Logique	Logic
+Tir et bagarre	Action
+Culture générale	Trivia
+Défi du jour	Daily Challenge
+Jeux de logique	Logic Puzzles
+niveaux résolus	levels solved
+Retour	Back
+Règles du jeu	How to play
+Règles	How to play
+Grille de jeu	Puzzle board
+Annuler	Undo
+Effacer	Reset
+Indice	Hint
+Zone de jeu	Game area
+Spécial	Special
+Pied	Kick
+Poing	Punch
+Tes tenues et peintures se voient dans tous les jeux d'action et dans le taxi.	Your outfits and paint jobs show up in the action games and in the taxi.
+Regarder une pub : +60 pièces	Watch an ad: +60 coins
+Tenues	Outfits
+Peintures	Paint jobs
+L'herbe pousse au ralenti	Grass grows at a crawl
+L'île tient bon	The island holds on
+L'herbe s'épuise !	The grass is running out!
+Nova Party	Nova Party
+@ étoile	 star
+@ sur 3	 of 3
+@ sur 10	 of 10
+@ verrouillé	 locked
