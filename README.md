@@ -15,6 +15,8 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 
 Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
 
+Les 32 jeux sont en 3D (Three.js, chargé seulement à l'ouverture d'un jeu).
+
 ## Simulation (3D)
 
 | Jeu | Principe |
@@ -72,12 +74,13 @@ Données : carte [Natural Earth](https://www.naturalearthdata.com) (domaine publ
 
 ```
 js/app.js            écrans, sauvegarde, défi du jour, victoire
-js/board.js          plateau canvas, gestes, animations
-js/games/            règles et dessin des 12 jeux
+js/board.js          gestes, animations, dessin à plat de secours (sans WebGL)
+js/logic3d.js        les 12 jeux de logique en 3D (pièces, caméra)
+js/games/            règles des 12 jeux de logique
 js/action/           les 6 jeux d'action (engine.js : boucle, manettes, particules ; fighter.js : combattants)
 js/sim/              les 6 jeux de simulation en 3D (g3.js : rendu, modèles, caméra ; index.js : fiches)
 vendor/              Three.js r170 (MIT), chargé seulement à l'ouverture d'une simulation
-js/culture/          les 8 jeux de culture générale
+js/culture/          les 8 jeux de culture (scene.js : décors 3D ; globe.js et terre.js : le globe)
 data/culture.js      questions, dates, pays (généré)
 data/carte.js        carte du monde (généré)
 js/solvers.js        solveurs Tubes et Parking (indices et création)

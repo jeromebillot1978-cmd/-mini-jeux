@@ -30,8 +30,8 @@ canvas{display:block;width:100%;height:100%}
 #day-streak{display:flex;align-items:center;gap:6px;color:#6b5a2f;font-size:15px}#day-streak svg{color:#d9552f}
 #day-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:0}
 .dg{display:flex;flex-direction:column;border-radius:17px;background:var(--felt);color:var(--paper);overflow:hidden;min-width:0;transition:transform .15s}
-.dg canvas{height:clamp(92px,24vw,170px)}
-.dg canvas{flex:none}.dg>span{flex:1}
+.dg img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;flex:none;display:block}
+.dg>span{flex:1}
 .dg span{display:flex;flex-direction:column;gap:3px;padding:8px 10px 11px;line-height:1.2;background:var(--edge);min-height:58px}
 .dg span .stars{flex-direction:row;padding:0;min-height:0;background:none;font-size:13px;flex:none}
 .dg b{font-size:15px}.dg em{font-style:normal;font-size:13px;color:var(--mut)}
@@ -41,7 +41,6 @@ canvas{display:block;width:100%;height:100%}
 #games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{border-radius:20px;background:var(--felt);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,background .15s}
 .card:hover{background:var(--up)}
-.card canvas{height:clamp(130px,38vw,205px);padding-top:8px}
 .card>div{padding:10px 14px 15px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:19px;font-weight:750;letter-spacing:-.01em}
 .card p{color:var(--mut);font-size:14px;line-height:1.35;margin:2px 0 12px}
@@ -101,9 +100,17 @@ canvas{display:block;width:100%;height:100%}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}.chips button{display:flex;gap:7px;align-items:center;justify-content:center;min-height:48px;padding:8px;line-height:1.15;border-radius:13px;background:#fffaf0;border:2px solid #d8ccb0;font-weight:650;font-size:15px;color:var(--ink)}.chips button:hover{border-color:var(--c);background:#fff}.chips svg{font-size:16px;color:#8b6a2f}
 .miss{text-align:left;margin-top:12px;font-size:15px}.miss summary{cursor:pointer;font-weight:700;text-align:center;padding:6px}.miss ul{list-style:none;display:grid;gap:8px;margin-top:8px;max-height:30dvh;overflow:auto}.miss li{background:#fffaf0;border-radius:11px;padding:9px 12px;display:grid;gap:2px}.miss li b{color:#2f7a3a}#a-dlg .miss .flag{width:74px;margin:0;max-height:none;border-radius:5px;aspect-ratio:4/3}
 
+/* décors 3D des jeux de culture */
+#culture #gl3{position:fixed;z-index:0}#culture>:not(#gl3):not(#c-toast){position:relative;z-index:1}#c-toast{z-index:2}.wait{margin:auto;color:var(--mut)}
+.s3 .top{background:rgba(10,27,31,.74);border-radius:18px;padding:5px;flex:none}.s3 #c-r{padding-right:12px}.s3 #c-bar{background:rgba(10,27,31,.6)}
+.s3 #c-body:not(.full){padding-top:27dvh;scrollbar-width:none}.s3[data-k=drapeaux] #c-body:not(.full),.s3[data-k=capitales] #c-body:not(.full){padding-top:35dvh}.s3[data-k=chrono] #c-body:not(.full){padding-top:10px;margin-top:21dvh}.s3[data-k=echelle] #c-body:not(.full){padding-top:22dvh}.s3 #c-body .dim{opacity:1;filter:brightness(.5) saturate(.6)}.s3 .jokers{gap:6px}.s3 .jokers button{padding:9px 11px;font-size:14px}
+.s3 #c-body:not(.full)>:last-child{margin-bottom:0}.s3 .q-foot{min-height:0}.s3 .q-foot .hint{background:rgba(10,27,31,.74);color:var(--paper);border-radius:10px;padding:5px 12px;margin:auto}.s3 .jokers button{background:var(--felt)}.s3 .why{background:rgba(10,27,31,.92)}.s3 .q-card.big{min-height:130px}.s3 .duel button{min-height:128px}.s3 .duel>i{color:#fff;text-shadow:0 1px 4px #000}.s3 .frise{border-color:rgba(10,27,31,.7)}.s3 .slot button{background:rgba(10,27,31,.7);color:var(--paper)}
+.map.g3{touch-action:none;cursor:grab}.map-lab{position:absolute;left:0;top:0;pointer-events:none;font:750 17px Bricolage,sans-serif;color:#fff;background:rgba(10,27,31,.85);padding:4px 12px;border-radius:10px;white-space:nowrap}
+@media (min-width:700px){.s3 .q-opts:not(.pics){grid-template-columns:1fr 1fr}.s3 .q-opts.pics{grid-template-columns:repeat(4,1fr)}}
+
 /* niveaux */
 .l-head{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center;margin:14px 0 24px}
-#l-pic{height:130px;border-radius:20px;background:var(--felt);overflow:hidden}
+#l-pic{border-radius:20px;background:var(--felt);overflow:hidden}#l-pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
 #l-tag{font-size:17px;line-height:1.3}#l-count{color:var(--mut);font-size:14px;margin:4px 0 14px}
 #l-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:9px}
 #l-grid>*{height:64px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--felt);font-size:13px}
@@ -140,7 +147,7 @@ dialog h2{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-bottom:12p
 @media (min-width:760px){
   .top h1{font-size:32px}.p-t h1{font-size:24px}
   .day{grid-template-columns:minmax(210px,1fr) 2.1fr;align-items:center;padding:26px;gap:26px}.day h2{font-size:42px;margin-bottom:8px}
-  #games,#action,#sim,#culture-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card canvas{height:195px}
+  #games,#action,#sim,#culture-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .l-head{grid-template-columns:200px 1fr;gap:26px}#l-pic{height:200px}#l-tag{font-size:21px}#l-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 }
 @media (min-width:1020px){

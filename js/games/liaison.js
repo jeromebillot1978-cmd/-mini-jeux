@@ -35,6 +35,7 @@ export const ponts = {
     E.forEach((e, k) => { const v = S.b[k]; if (!v) return; const a = this.P(L, e[0]), b = this.P(L, e[1]), g = ui.k('b' + k); for (const o of v === 2 ? [-13, 13] : [0]) { const q = e[2] ? [0, o] : [o, 0]; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = (p) => [m[0] + (p[0] - m[0]) * g + q[0], m[1] + (p[1] - m[1]) * g + q[1]]; line(c, [l(a), l(b)], '#7a5230', 17); line(c, [l(a), l(b)], '#d9a566', 10); } });
     const cnt = this.cnt(L, S); L.i.forEach(([x, y, v], i) => { const [px, py] = this.P(L, i), k = cnt[i]; at(c, px, py, ui.b(x, y) * (t.from === i ? 1.12 : 1), () => { disc(c, 0, 6, 39, 'rgba(0,0,0,.28)'); disc(c, 0, 0, 40, k > v ? '#f0a595' : k === v ? '#8ccf8f' : '#f1e3bd', k > v ? RED : k === v ? '#3f8a4a' : '#c4a766', 6); txt(c, v, 0, 0, 48, k > v ? '#8e2416' : INK, 750); }); }); },
   cnt(L, S) { const o = L.i.map(() => 0); bInfo(L).E.forEach((e, k) => { o[e[0]] += S.b[k]; o[e[1]] += S.b[k]; }); return o; },
+  info3: (L) => bInfo(L),
   isl: (p, L) => L.i.findIndex(([x, y]) => Math.hypot(x * U + 50 - p.x, y * U + 50 - p.y) < 52),
   cyc(k, S, L, ui) { const { X } = bInfo(L); if (!S.b[k] && X[k].some((l) => S.b[l])) { ui.say('Un autre pont bloque le passage.'); ui.snd('bad'); return; } S.b[k] = (S.b[k] + 1) % 3; ui.pop('b' + k); ui.snd(S.b[k] ? 'put' : 'tick'); },
   down(p, L, S, ui) { ui.tmp.from = this.isl(p, L); ui.tmp.pt = null; }, move(p, L, S, ui) { ui.tmp.pt = [p.x, p.y]; },

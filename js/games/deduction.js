@@ -68,6 +68,7 @@ export const nonogramme = {
   id: 'nonogramme', name: 'Image cachée', tag: 'Des nombres au bord, un dessin à révéler', color: '#7fb069', demo: 0.999, lv: 31, tools: [['f', 'Remplir'], ['x', 'Croix']],
   rules: ['Les nombres indiquent les groupes de cases pleines de la ligne ou de la colonne, dans l\'ordre.', 'Exemple : « 3 1 » veut dire trois cases pleines, un espace, puis une case pleine.', 'Marque d\'une croix les cases que tu sais vides. Glisse pour remplir plusieurs cases.'],
   size: (L) => { const f = nInfo(L); return [L.w * U + f.ml, L.h * U + f.mt]; }, start: (L) => ({ m: Array(L.w * L.h).fill(0) }),
+  info3: (L) => ({ ...nInfo(L), clue }),
   loc(p, L) { const f = nInfo(L); return cellAt({ x: p.x - f.ml, y: p.y - f.mt }, L.w, L.h); },
   draw(c, L, S, ui) { const f = nInfo(L), w = L.w, h = L.h, ok = (cl, a) => clue(a.map((v) => v === 1)).join() === cl.join(); c.save(); c.translate(f.ml, f.mt);
     for (let x = 0; x < w; x++) { const d = ok(f.C[x], S.m.filter((_, i) => i % w === x)); rr(c, x * U + 5, -f.mt + 4, 90, f.mt - 26, 14, x === ui.tmp.hx && !ui.won ? '#2f5d64' : '#214249'); f.C[x].forEach((n, k) => txt(c, n, x * U + 50, -20 - (f.C[x].length - k - 0.5) * 60, 58, d ? '#6d9094' : PAPER, 650)); }
@@ -89,6 +90,7 @@ export const demineur = {
   id: 'demineur', name: 'Démineur', tag: 'Garanti sans hasard : tout se déduit', color: '#3f9e98', demo: 6, lv: 24, tools: [['o', 'Creuser'], ['f', 'Drapeau']],
   rules: ['Chaque nombre indique combien de mines touchent la case, diagonales comprises.', 'Creuse toutes les cases sans mine. Aucune grille ne demande de deviner.', 'Pour poser un drapeau : appui long, clic droit ou bouton Drapeau.'],
   size: (L) => [L.w * U, L.h * U], start(L) { const S = { o: Array(L.w * L.h).fill(0), f: Array(L.w * L.h).fill(0) }; this.open(L.s, L, S); return S; },
+  info3: (L) => mInfo(L),
   open(i, L, S, ui) { const f = mInfo(L), st = [i]; let n = 0; while (st.length) { const j = st.pop(); if (S.o[j] || f.m[j]) continue; S.o[j] = 1; S.f[j] = 0; n++; ui?.pop(j); if (!f.c[j]) st.push(...near(j, L.w, L.h, 1)); } return n; },
   draw(c, L, S, ui) { const f = mInfo(L), w = L.w; plate(c, 0, 0, w * U, L.h * U, '#1d4047'); S.o.forEach((o, i) => { const [x, y] = xy(i, w), k = ui.k(i), px = x * U, py = y * U; if (o === 1) { rr(c, px + 2, py + 2, 96, 96, 8, '#efe6d2'); if (f.c[i]) at(c, px + 50, py + 50, k * ui.b(x, y), () => txt(c, f.c[i], 0, 0, 60, NC[f.c[i]], 750)); return; }
       if (o === 2) { rr(c, px + 2, py + 2, 96, 96, 8, '#e9a08f'); disc(c, px + 50, py + 50, 24 * k, INK); for (let a = 0; a < 4; a++) at(c, px + 50, py + 50, k, () => line(c, [[-34, 0], [34, 0]], INK, 8), a * Math.PI / 4); disc(c, px + 42, py + 42, 6, '#fff'); return; }

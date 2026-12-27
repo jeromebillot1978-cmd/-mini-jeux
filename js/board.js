@@ -35,23 +35,27 @@ function paint(cv, g, L, S, ui, cw, ch) {
   const [w, h] = g.size(L), s = Math.min(W / (w + 2 * M), H / (h + 2 * M), 0.92 * dpr), ox = (W - w * s) / 2, oy = (H - h * s) / 2; c.setTransform(s, 0, 0, s, ox, oy);
   g.draw(c, L, S, ui); return [s / dpr, ox / dpr, oy / dpr, c];
 }
-export function thumb(cv, g, L, S) { const r = cv.getBoundingClientRect(); if (r.width) paint(cv, g, L, S, new UI({ still: true }), r.width, r.height); }
+
+let mod = null, no3d = false; // rendu 3D chargé à la première grille ; sans WebGL, on garde le dessin à plat
+export const load3 = () => (mod ||= import('./logic3d.js').catch((e) => { mod = null; throw e; }));
 
 export class Stage {
   constructor(cv, hooks) { this.cv = cv; this.hooks = hooks; this.on = false; let down = null;
-    const pt = (e) => { const r = cv.getBoundingClientRect(), [s, x, y] = this.view; return { x: (e.clientX - r.left - x) / s, y: (e.clientY - r.top - y) / s, alt: e.button === 2 }; };
+    const pt = (e) => { const r = cv.getBoundingClientRect(), a = e.clientX - r.left, b = e.clientY - r.top; if (this.v3) return { ...this.v3.to(a, b), alt: e.button === 2 }; const [s, x, y] = this.view || [1, 0, 0]; return { x: (a - x) / s, y: (b - y) / s, alt: e.button === 2 }; };
     cv.addEventListener('contextmenu', (e) => e.preventDefault());
-    cv.addEventListener('pointerdown', (e) => { if (!this.on || down || this.ui.won) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pt(e); down = { id: e.pointerId, p, sx: e.clientX, sy: e.clientY, moved: false }; this.hooks.begin(); this.g.down?.(p, this.L, this.S, this.ui); this.ui.touch();
+    cv.addEventListener('pointerdown', (e) => { if (!this.on || down || this.ui.won || (!this.v3 && !this.view)) return; e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pt(e); down = { id: e.pointerId, p, sx: e.clientX, sy: e.clientY, moved: false }; this.hooks.begin(); this.g.down?.(p, this.L, this.S, this.ui); this.ui.touch();
       if (this.g.long) down.t = setTimeout(() => { if (down && !down.moved) { down.long = true; this.g.long(p, this.L, this.S, this.ui); this.ui.touch(); } }, 360); });
-    cv.addEventListener('pointermove', (e) => { if (!this.on) return; const p = pt(e); if (!down) { if (e.pointerType === 'mouse' && this.g.cursor) cv.style.cursor = this.g.cursor(p, this.L, this.S) ? 'pointer' : 'default'; return; } if (e.pointerId !== down.id || down.long) return; if (!down.moved && Math.hypot(e.clientX - down.sx, e.clientY - down.sy) > 7) down.moved = true; if (down.moved) { this.g.move?.(p, this.L, this.S, this.ui, down.p); this.ui.touch(); } });
+    cv.addEventListener('pointermove', (e) => { if (!this.on) return; if (!down) { if (e.pointerType === 'mouse' && this.v3 && !calm && !this.ui.won) { const r = cv.getBoundingClientRect(); this.v3.tilt((e.clientX - r.left) / r.width - 0.5, 0.5 - (e.clientY - r.top) / r.height); this.draw(); } return; } const p = pt(e); if (e.pointerId !== down.id || down.long) return; if (!down.moved && Math.hypot(e.clientX - down.sx, e.clientY - down.sy) > 7) down.moved = true; if (down.moved) { this.g.move?.(p, this.L, this.S, this.ui, down.p); this.ui.touch(); } });
     const end = (e) => { if (!down || e.pointerId !== down.id) return; clearTimeout(down.t); const d = down; down = null; if (!this.on) return; const p = pt(e); p.moved = d.moved; p.alt = d.p.alt; if (!d.long) this.g.up?.(p, this.L, this.S, this.ui, d.p); this.ui.touch(); this.hooks.end(); };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     this.cancel = () => { if (down) { clearTimeout(down.t); down = null; } };
     new ResizeObserver(() => this.draw()).observe(cv);
   }
-  open(g, L, S, ui) { this.cancel(); Object.assign(this, { g, L, S, ui, on: true }); this.draw(); }
-  close() { this.on = false; this.cancel(); }
-  draw() { if (this.raf || !this.on) return; this.raf = requestAnimationFrame(() => { this.raf = 0; if (!this.on) return; const r = this.cv.getBoundingClientRect(); if (!r.width) return; const ui = this.ui, [s, x, y, c] = paint(this.cv, this.g, this.L, this.S, ui, r.width, r.height); this.view = [s, x, y];
-    ui.marks = ui.marks.filter((m) => ui.now - m[3] < 1700); for (const [mx, my, mr, t] of ui.marks) { const v = (ui.now - t) / 1700; c.globalAlpha = 1 - v; disc(c, mx, my, mr * (1 + 0.25 * Math.sin(v * 12) * (1 - v)), null, '#fff', 14); disc(c, mx, my, mr * (1 + 0.25 * Math.sin(v * 12) * (1 - v)), null, RED, 7); c.globalAlpha = 1; }
-    if (ui.marks.length || ui.now - (ui.last || 0) < 700 || (ui.won && ui.now - ui.won < 1900)) this.draw(); }); }
+  open(g, L, S, ui) { this.close(); Object.assign(this, { g, L, S, ui, on: true, view: null }); const id = (this.id = (this.id || 0) + 1); if (no3d) { this.flat = true; this.draw(); return; } this.flat = false; load3().then((m) => { if (this.id !== id || !this.on) return; try { this.v3 = new m.View3(g, L); } catch (e) { console.error(e); no3d = this.flat = true; document.getElementById('gl3').hidden = true; } this.draw(); }, () => { if (this.id === id && this.on) { this.flat = true; this.draw(); } }); }
+  close() { this.on = false; this.cancel(); this.v3?.free(); this.v3 = null; this.cv.getContext('2d').clearRect(0, 0, this.cv.width, this.cv.height); }
+  draw() { if (this.raf || !this.on || (!this.v3 && !this.flat)) return; this.raf = requestAnimationFrame(() => { this.raf = 0; if (!this.on || (!this.v3 && !this.flat)) return; const r = this.cv.getBoundingClientRect(); if (!r.width) return; const ui = this.ui; let c, more = false, P = (x, y) => [x, y, 10];
+    if (this.v3) { this.v3.size(r.width, r.height); more = this.v3.draw(this.L, this.S, ui); const d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d), cv = this.cv; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } c = cv.getContext('2d'); if (ui.marks.length || this.dirty) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.setTransform(d, 0, 0, d, 0, 0); this.dirty = ui.marks.length > 0; } P = (x, y) => this.v3.at(x, y); }
+    else { const [s, x, y, c2] = paint(this.cv, this.g, this.L, this.S, ui, r.width, r.height); this.view = [s, x, y]; c = c2; }
+    ui.marks = ui.marks.filter((m) => ui.now - m[3] < 1700); for (const [mx, my, mr, t] of ui.marks) { const v = (ui.now - t) / 1700, [x, y, s] = P(mx, my), R = mr * s / 10 * (1 + 0.25 * Math.sin(v * 12) * (1 - v)), l = s / 10; c.globalAlpha = 1 - v; disc(c, x, y, R, null, '#fff', 14 * l); disc(c, x, y, R, null, RED, 7 * l); c.globalAlpha = 1; }
+    if (more || this.dirty || ui.marks.length || ui.now - (ui.last || 0) < 700 || (ui.won && ui.now - ui.won < 1900)) this.draw(); }); }
 }

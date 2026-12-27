@@ -1,7 +1,7 @@
 // NOVA PARTY — accueil, niveaux, partie, défi du jour, sauvegarde.
 import { LEVELS } from '../data/levels.js';
 import { GAMES, byId } from './games/index.js';
-import { Stage, UI, thumb } from './board.js';
+import { Stage, UI, load3 } from './board.js';
 import { icon } from './icons.js';
 import { play, setSound } from './sound.js';
 import { ACTION, actionById } from './action/index.js';
@@ -119,25 +119,22 @@ $('#c-back').onclick = () => go('');
 
 // ---------- écrans ----------
 function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') { arena.g?.save?.(); arena.stop(); } stopCulture(); if (dlg.open) dlg.close(); scrollTo(0, 0); }
-const sample = (g, idx, demo) => { const L = LEVELS[g.id][idx], S = g.start(L); if (!demo) return [L, S]; const ui = new UI({ still: true }); const r = Math.random; let k = 7; Math.random = () => ((k = (k * 16807) % 2147483647) / 2147483647); try { const n = g.demo < 1 && g.demo > 0 ? Math.round(L.h * g.demo) : g.demo; for (let i = 0; i < n && !g.done(L, S); i++) g.hint(L, S, ui); } finally { Math.random = r; } return [L, S]; };
-function thumbs(root) { requestAnimationFrame(() => root.querySelectorAll('canvas[data-g]').forEach((c) => { const g = byId[c.dataset.g]; thumb(c, g, ...sample(g, +c.dataset.l, c.dataset.demo)); })); }
 
 function home() {
   show('home'); document.title = 'Nova Party — action, simulation, culture et logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
   $('#day-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#day-streak').innerHTML = s ? `${icon('fire')} ${s} jour${s > 1 ? 's' : ''} de suite` : 'Résous une grille par jour pour lancer ta série.';
-  $('#day-list').innerHTML = daily(d).map(([g, l], i) => `<a href="#jour/${i + 1}" class="dg${dn[i] ? ' ok' : ''}" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${l}"></canvas><span><b>${g.name}</b>${dn[i] ? stars(dn[i]) : '<em>À résoudre</em>'}</span></a>`).join('');
+  $('#day-list').innerHTML = daily(d).map(([g, l], i) => `<a href="#jour/${i + 1}" class="dg${dn[i] ? ' ok' : ''}" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><span><b>${g.name}</b>${dn[i] ? stars(dn[i]) : '<em>À résoudre</em>'}</span></a>`).join('');
   for (const [id, list] of [['#action', ACTION], ['#sim', SIM]]) $(id).innerHTML = list.map((g) => { const r = D.act[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : `<b>${g.genre}</b>`}</small></div></a>`; }).join('');
   $('#culture-list').innerHTML = CULTURE.map((g) => { const r = D.cul[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : '<b>À découvrir</b>'}</small></div></a>`; }).join('');
-  $('#games').innerHTML = GAMES.map((g) => { const c = count(g.id), cur = D.cur[g.id]; return `<a href="#${g.id}" class="card" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${g.lv}" data-demo="1"></canvas><div><h3>${g.name}</h3><p>${g.tag}</p><div class="prog"><i style="width:${c / N * 100}%"></i></div><small>${cur ? `Niveau ${cur.n + 1} en cours` : c ? `${c} niveau${c > 1 ? 'x' : ''} sur ${N}` : `${N} niveaux`}</small></div></a>`; }).join('');
-  thumbs($('#home'));
+  $('#games').innerHTML = GAMES.map((g) => { const c = count(g.id), cur = D.cur[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><div class="prog"><i style="width:${c / N * 100}%"></i></div><small>${cur ? `Niveau ${cur.n + 1} en cours` : c ? `${c} niveau${c > 1 ? 'x' : ''} sur ${N}` : `${N} niveaux`}</small></div></a>`; }).join('');
 }
 function levels(g) {
   show('levels'); document.title = `${g.name} — Nova Party`; const cur = D.cur[g.id], n = cur ? cur.n + 1 : nextOf(g.id), st = Object.values(D.g[g.id] || {}).reduce((a, x) => a + x[0], 0);
   $('#levels').style.setProperty('--c', g.color); $('#l-name').textContent = g.name; $('#l-tag').textContent = g.tag; $('#l-count').textContent = `${count(g.id)} niveaux sur ${N}, ${st} étoiles sur ${N * 3}`;
   $('#l-go').href = `#${g.id}/${n}`; $('#l-go').textContent = cur ? `Reprendre le niveau ${n}` : `Jouer le niveau ${n}`;
-  $('#l-pic').innerHTML = `<canvas data-g="${g.id}" data-l="${n - 1}"></canvas>`; $('#l-grid').innerHTML = Array.from({ length: N }, (_, i) => { const k = i + 1, r = D.g[g.id]?.[k]; return isOpen(g.id, k) ? `<a href="#${g.id}/${k}" class="${r ? 'done' : ''}${k === n ? ' next' : ''}"><b>${k}</b>${r ? stars(r[0]) : ''}</a>` : `<span aria-label="Niveau ${k} verrouillé"><b>${k}</b>${icon('lock')}</span>`; }).join('');
-  thumbs($('#levels'));
+  $('#l-pic').innerHTML = `<img src="img/${g.id}.webp" alt="" width="560" height="350">`; $('#l-grid').innerHTML = Array.from({ length: N }, (_, i) => { const k = i + 1, r = D.g[g.id]?.[k]; return isOpen(g.id, k) ? `<a href="#${g.id}/${k}" class="${r ? 'done' : ''}${k === n ? ' next' : ''}"><b>${k}</b>${r ? stars(r[0]) : ''}</a>` : `<span aria-label="Niveau ${k} verrouillé"><b>${k}</b>${icon('lock')}</span>`; }).join('');
+  load3().catch(() => {}); // la 3D se prépare pendant qu'on choisit un niveau
 }
 const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 function route() {
@@ -157,6 +154,5 @@ $('#r-ok').onclick = () => { $('#rules').close(); play('put'); }; $('#w-list').o
 $('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b && P) { P.ui.tool = b.dataset.tool; play('tick'); P.ui.touch(); bar(); } };
 addEventListener('keydown', (e) => { if (!P || $('#rules').open || e.ctrlKey && e.key !== 'z' || e.metaKey) return; if (e.key === 'z' || e.key === 'u') { e.preventDefault(); return undo(); } if (P.ui.won || !P.g.key) return; P.before = JSON.stringify(P.S); if (P.g.key(e.key, P.L, P.S, P.ui)) { e.preventDefault(); P.ui.touch(); commit(); } else P.before = undefined; });
 document.querySelectorAll('.jump a').forEach((a) => { a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.to).scrollIntoView({ behavior: 'smooth' }); }; });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!P) thumbs(document); }, 150); });
 if (new URLSearchParams(location.search).has('test')) window.__nova = { get Q() { return quizG; }, arena, get P() { return P; }, GAMES, LEVELS, stage, D, commit };
 (document.fonts?.load ? Promise.all([document.fonts.load('700 40px Bricolage'), document.fonts.load('500 16px Instrument')]).catch(() => {}) : Promise.resolve()).then(route);
