@@ -1,0 +1,78 @@
+-776|Premiers Jeux olympiques antiques
+-490|Bataille de Marathon
+-323|Mort d'Alexandre le Grand
+-218|Hannibal traverse les Alpes
+-52|Bataille d'Alésia
+-44|Assassinat de Jules César
+79|Éruption du Vésuve à Pompéi
+476|Chute de l'Empire romain d'Occident
+800|Charlemagne devient empereur
+987|Hugues Capet devient roi
+1066|Bataille d'Hastings
+1163|Début du chantier de Notre-Dame de Paris
+1214|Bataille de Bouvines
+1271|Marco Polo part pour l'Asie
+1347|La peste noire arrive en Europe
+1431|Mort de Jeanne d'Arc
+1453|Prise de Constantinople
+1492|Christophe Colomb atteint l'Amérique
+1515|Bataille de Marignan
+1522|Fin du premier tour du monde
+1534|Jacques Cartier arrive au Canada
+1572|Massacre de la Saint-Barthélemy
+1598|Édit de Nantes
+1605|Première partie de Don Quichotte
+1643|Louis XIV devient roi
+1687|Newton publie la gravitation
+1762|Rousseau publie Du contrat social
+1776|Indépendance des États-Unis
+1783|Premier vol humain en montgolfière
+1789|Prise de la Bastille
+1804|Sacre de Napoléon
+1815|Bataille de Waterloo
+1825|Première ligne de train à vapeur pour voyageurs
+1830|Les Trois Glorieuses
+1848|Abolition de l'esclavage dans les colonies françaises
+1859|Darwin publie L'Origine des espèces
+1862|Victor Hugo publie Les Misérables
+1869|Ouverture du canal de Suez
+1876|Brevet du téléphone par Bell
+1882|Lois de Jules Ferry sur l'école laïque
+1886|Inauguration de la statue de la Liberté
+1889|La tour Eiffel est achevée
+1895|Première séance de cinéma des frères Lumière
+1896|Premiers Jeux olympiques modernes
+1903|Premier vol motorisé des frères Wright
+1905|Séparation des Églises et de l'État en France
+1909|Blériot traverse la Manche en avion
+1912|Naufrage du Titanic
+1914|Début de la Première Guerre mondiale
+1917|Révolution russe
+1922|Découverte de la tombe de Toutânkhamon
+1928|Découverte de la pénicilline
+1930|Première Coupe du monde de football
+1936|Premiers congés payés en France
+1939|Début de la Seconde Guerre mondiale
+1944|Débarquement de Normandie
+1948|Déclaration universelle des droits de l'homme
+1953|Première ascension de l'Everest
+1957|Lancement de Spoutnik
+1958|Début de la Ve République
+1961|Gagarine dans l'espace
+1967|Première greffe du cœur
+1969|Premiers pas sur la Lune
+1974|Élection de Valéry Giscard d'Estaing
+1977|Sortie du premier Star Wars
+1981|Abolition de la peine de mort en France
+1986|Catastrophe de Tchernobyl
+1989|Chute du mur de Berlin
+1991|Fin de l'URSS
+1994|Ouverture du tunnel sous la Manche
+1998|La France championne du monde de football
+2002|Arrivée des pièces et billets en euros
+2004|Création de Facebook
+2007|Sortie du premier iPhone
+2012|Jeux olympiques de Londres
+2015|Accord de Paris sur le climat
+2019|Incendie de Notre-Dame de Paris
+2024|Jeux olympiques de Paris

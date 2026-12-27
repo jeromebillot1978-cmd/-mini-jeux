@@ -1,0 +1,80 @@
+V|Un éclair est plus chaud que la surface du Soleil.|Environ 30 000 °C, contre environ 5 500 °C.
+F|La Grande Muraille de Chine se voit à l'œil nu depuis la Lune.|Depuis la Lune, on ne distingue aucune construction humaine.
+V|Les bananes sont légèrement radioactives.|Elles contiennent un peu de potassium 40, sans danger.
+F|Les autruches enfouissent leur tête dans le sable quand elles ont peur.|Elles baissent la tête vers le sol, ou elles s'enfuient.
+V|Une journée sur Vénus dure plus longtemps qu'une année sur Vénus.|243 jours terrestres pour tourner sur elle-même, 225 pour le tour du Soleil.
+F|On n'utilise que 10 % de notre cerveau.|L'imagerie montre que toutes les zones servent.
+V|La tour Eiffel grandit en été.|Le métal se dilate avec la chaleur, de quelques centimètres.
+F|Napoléon était beaucoup plus petit que les hommes de son époque.|Avec environ 1,69 m, il était dans la moyenne.
+V|Les requins existaient avant les arbres.|Ils sont apparus il y a plus de 400 millions d'années.
+F|Le caméléon change de couleur uniquement pour se camoufler.|C'est surtout pour communiquer et gérer sa température.
+V|Le cœur d'une crevette est dans sa tête.|Il se trouve dans la région que l'on appelle tête, le céphalothorax.
+F|Sydney est la capitale de l'Australie.|C'est Canberra.
+V|L'Alaska a été vendu par la Russie aux États-Unis.|C'était en 1867, pour 7,2 millions de dollars.
+F|Les taureaux sont excités par la couleur rouge.|Ils distinguent mal le rouge : c'est le mouvement qui les attire.
+V|Le miel peut se conserver des années sans pourrir.|Il contient très peu d'eau et il est acide.
+F|La foudre ne tombe jamais deux fois au même endroit.|La tour Eiffel est touchée plusieurs fois par an.
+V|La Russie et les États-Unis sont séparés de moins de 5 km à un endroit.|Les îles Diomède sont distantes d'environ 4 km.
+F|Einstein était mauvais en mathématiques à l'école.|Il maîtrisait déjà le calcul avancé à 15 ans.
+V|Le poulpe a le sang bleu.|Son sang transporte l'oxygène grâce au cuivre.
+F|Le Sahara est le plus grand désert du monde, tous types confondus.|L'Antarctique, un désert froid, est plus grand.
+V|La lumière du Soleil met environ 8 minutes à arriver sur Terre.|Le Soleil est à environ 150 millions de km.
+F|Les chauves-souris sont aveugles.|Elles voient, et beaucoup utilisent aussi l'écholocation.
+V|L'Écosse a la licorne comme animal national.|Elle figure sur les armoiries royales depuis des siècles.
+F|Il est prouvé que Marie-Antoinette a dit « Qu'ils mangent de la brioche ».|Aucune source de l'époque ne lui attribue cette phrase.
+V|Le Vatican est entièrement entouré par la ville de Rome.|C'est une enclave d'environ 0,44 km².
+F|Un poisson rouge a une mémoire de trois secondes.|Il peut retenir des choses pendant des mois.
+V|La Joconde a été volée en 1911.|Elle a été retrouvée à Florence en 1913.
+F|Les Vikings portaient des casques à cornes au combat.|Cette image vient surtout des opéras du XIXe siècle.
+V|L'eau de mer gèle à une température plus basse que l'eau douce.|Elle gèle vers −1,8 °C à cause du sel.
+F|Il n'y a pas de gravité dans la Station spatiale internationale.|La gravité y est encore forte : les astronautes sont en chute libre permanente.
+V|Le français est une langue officielle du Canada.|Avec l'anglais.
+F|Le Nil se jette dans la mer Rouge.|Il se jette dans la Méditerranée.
+V|Une fourmi peut porter plusieurs fois son propre poids.|Certaines portent de 10 à 50 fois leur poids.
+F|Le Danemark et la Suède ne sont reliés que par bateau.|Le pont de l'Øresund les relie depuis 2000.
+V|Cléopâtre a vécu plus près de nous que de la construction des pyramides.|Les pyramides avaient déjà environ 2 500 ans à sa naissance.
+F|La tomate est originaire d'Italie.|Elle vient d'Amérique du Sud et du Mexique.
+V|La flamme olympique moderne est allumée à Olympie.|On l'allume avec un miroir et les rayons du Soleil.
+F|Les diamants se forment surtout à partir de charbon.|La plupart sont nés dans le manteau terrestre, bien avant le charbon.
+V|Il existe des lacs roses.|Des algues et des bactéries très résistantes au sel leur donnent cette couleur.
+F|Le homard rouge est rouge aussi quand il est vivant, en général.|Le plus souvent il est bleu foncé : il rougit à la cuisson.
+V|La Turquie est à cheval sur deux continents.|L'Europe et l'Asie.
+F|Un verre de cristal est fait de cristaux.|C'est du verre enrichi, souvent en plomb : il n'est pas cristallin.
+V|Le record du monde du 100 mètres est inférieur à 10 secondes.|9,58 secondes, par Usain Bolt en 2009.
+F|Le Brésil a une frontière avec le Chili.|En Amérique du Sud, seuls le Chili et l'Équateur n'ont pas de frontière avec lui.
+V|Le Canada a la plus longue côte du monde.|Plus de 200 000 km, avec toutes ses îles.
+F|Le vent solaire est de l'air chaud.|C'est un flux de particules électriques émis par le Soleil.
+V|Victor Hugo est mort à Paris en 1885.|Il a eu des funérailles nationales.
+F|Les araignées sont des insectes.|Ce sont des arachnides : elles ont huit pattes.
+V|Un chat ne perçoit pas le goût sucré.|Il lui manque un récepteur fonctionnel.
+F|Le Rhin traverse Paris.|C'est la Seine.
+V|Le Japon compte plus de 6 000 îles.|Les quatre principales sont Honshu, Hokkaido, Kyushu et Shikoku.
+F|Beethoven était autrichien de naissance.|Il est né à Bonn, dans l'actuelle Allemagne.
+V|Une année-lumière est une distance.|Environ 9 500 milliards de kilomètres.
+F|Le pôle Sud est sur la mer gelée.|Il est sur un continent. C'est le pôle Nord qui est sur la mer gelée.
+V|La girafe a autant de vertèbres au cou que l'humain.|Sept, mais bien plus longues.
+F|La Suisse est membre de l'Union européenne.|Non, mais elle a de nombreux accords avec elle.
+V|Le mot « robot » vient d'une langue slave.|Il vient du tchèque « robota », la corvée.
+F|Vincent van Gogh a vendu des centaines de tableaux de son vivant.|On ne connaît que très peu de ventes de son vivant.
+V|Saturne flotterait sur l'eau si on trouvait un océan assez grand.|Sa densité moyenne est plus faible que celle de l'eau.
+F|Le son voyage dans le vide spatial.|Le son a besoin de matière pour se propager.
+V|Le basket a été inventé au XIXe siècle.|En 1891, par James Naismith.
+F|Le mont Blanc est le plus haut sommet du monde.|C'est l'Everest, presque deux fois plus haut.
+V|La Première Guerre mondiale s'est terminée en 1918.|L'armistice a été signé le 11 novembre.
+F|Un litre d'eau pèse environ dix kilos.|Il pèse environ un kilo.
+V|Le bambou est une herbe.|Il appartient à la même famille que le blé.
+F|Molière est mort sur scène, pendant la représentation.|Il a eu un malaise en scène, puis il est mort chez lui quelques heures après.
+V|Le Pérou est traversé par les Andes.|La cordillère longe tout l'ouest du continent.
+F|L'Islande est couverte de glace à plus de moitié.|Les glaciers couvrent environ 11 % du pays.
+V|Les ours polaires ont la peau noire.|Leurs poils sont en fait transparents.
+F|L'Afrique est un pays.|C'est un continent de 54 pays membres de l'ONU.
+V|Le squelette d'un bébé compte plus d'os que celui d'un adulte.|Certains os se soudent pendant la croissance.
+F|Le chameau stocke de l'eau dans ses bosses.|Il y stocke de la graisse.
+V|Le Portugal et l'Espagne partagent une péninsule.|La péninsule Ibérique.
+F|Il y a 100 centimètres carrés dans un mètre carré.|Il y en a 10 000.
+V|Le violoncelle se joue assis.|Il est posé entre les genoux.
+F|Le koala est un ours.|C'est un marsupial, cousin du wombat.
+V|Marie Curie est née en Pologne.|Elle est née à Varsovie, sous le nom de Maria Skłodowska.
+F|La Lune produit sa propre lumière.|Elle réfléchit celle du Soleil.
+V|La fraise porte ses fruits à l'extérieur.|Les vrais fruits sont les petits grains, les akènes.
+F|New York est la capitale des États-Unis.|C'est Washington.

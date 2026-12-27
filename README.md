@@ -1,4 +1,4 @@
-# Nova Party — 6 jeux d'action et 12 jeux de logique
+# Nova Party — action, culture générale et logique
 
 Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable sur téléphone et ordinateur.
 
@@ -14,6 +14,22 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 | Escadrille | Avions, formations et forteresses volantes | Tir |
 
 Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
+
+## Culture générale
+
+| Jeu | Principe |
+|---|---|
+| Grand Quiz | Dix questions, huit thèmes, une explication après chaque réponse |
+| Tour du monde | Trouver les pays sur la carte |
+| Drapeaux, Capitales | Par continent ou monde entier |
+| Vrai ou faux | Soixante secondes |
+| L'Échelle | Douze marches, trois jokers, deux paliers |
+| Chronologie | Placer les événements sur une frise |
+| Duel | Plus haut, plus lourd, plus rapide, plus peuplé… |
+
+Pour ajouter des questions : une ligne dans `tools/culture/questions.txt` (`thème|niveau|question|bonne réponse|3 mauvaises|explication`), puis relancer `tools/culture/build.mjs`.
+
+Données : carte [Natural Earth](https://www.naturalearthdata.com) (domaine public) ; drapeaux [flag-icons](https://github.com/lipis/flag-icons) (MIT) ; noms et superficies [world-countries](https://github.com/mledoze/countries) (ODbL). Territoires : le Sahara occidental, le Groenland, Taïwan et le Kosovo apparaissent sur la carte mais ne sont pas demandés.
 
 ## Jeux de logique
 
@@ -48,6 +64,9 @@ js/app.js            écrans, sauvegarde, défi du jour, victoire
 js/board.js          plateau canvas, gestes, animations
 js/games/            règles et dessin des 12 jeux
 js/action/           les 6 jeux d'action (engine.js : boucle, manettes, particules ; fighter.js : combattants)
+js/culture/          les 8 jeux de culture générale
+data/culture.js      questions, dates, pays (généré)
+data/carte.js        carte du monde (généré)
 js/solvers.js        solveurs Tubes et Parking (indices et création)
 data/levels.js       les 1 200 grilles (généré)
 tools/gen.mjs        crée les grilles : node tools/gen.mjs [jeu]
