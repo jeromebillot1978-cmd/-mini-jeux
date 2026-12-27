@@ -5,12 +5,13 @@ import { Stage, UI, thumb } from './board.js';
 import { icon } from './icons.js';
 import { play, setSound } from './sound.js';
 import { ACTION, actionById } from './action/index.js';
+import { SIM } from './sim/index.js';
 import { Action } from './action/engine.js';
 import { CULTURE, cultureById, startCulture, stopCulture } from './culture/index.js';
 
 const $ = (s) => document.querySelector(s), KEY = 'nova-logique-1', N = 60;
 // ---------- sauvegarde ----------
-const blank = () => ({ g: {}, cur: {}, hints: 10, wins: 0, day: { last: -1, streak: 0, done: {} }, sound: true, seen: {}, act: {}, cul: {}, qs: [] });
+const blank = () => ({ g: {}, cur: {}, hints: 10, wins: 0, day: { last: -1, streak: 0, done: {} }, sound: true, seen: {}, act: {}, cul: {}, qs: [], sim: {} });
 let D = blank(); try { D = Object.assign(D, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* sauvegarde illisible : on repart à zéro */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch { /* stockage bloqué : la partie continue sans sauvegarde */ } };
 setSound(D.sound);
@@ -76,26 +77,29 @@ function win() {
 }
 let lastT = performance.now();
 setInterval(() => { const n = performance.now(), dt = Math.min(1.5, (n - lastT) / 1000); lastT = n; if (P && !P.ui.won && !document.hidden && !$('#rules').open) { P.t += dt; $('#p-time').textContent = mmss(P.t); } }, 500);
-addEventListener('pagehide', () => { if (P) store(); });
+addEventListener('pagehide', () => { if (P) store(); arena.g?.save?.(); });
 
 // ---------- règles ----------
 function rules(first) { const g = P.g; $('#r-name').textContent = g.name; $('#r-list').innerHTML = g.rules.map((r) => `<li>${r}</li>`).join(''); $('#r-ok').textContent = first ? 'Commencer' : 'Reprendre'; $('#rules').style.setProperty('--c', g.color); D.seen[g.id] = 1; save(); $('#rules').showModal(); }
 
 // ---------- jeux d'action ----------
+for (const g of SIM) actionById[g.id] = g;
 const dlg = $('#a-dlg'); dlg.addEventListener('cancel', (e) => e.preventDefault());
 const arena = new Action($('#arena'), {
   hud(h, score) { const l = h.l || '', r = h.r || '', n = Math.round(score).toLocaleString('fr-FR'); if ($('#a-l').textContent !== l) $('#a-l').textContent = l; if ($('#a-r').textContent !== r) $('#a-r').textContent = r; if ($('#a-s').textContent !== n) $('#a-s').textContent = n; const f = arena.g?.p?.en >= 100; $('#pads').classList.toggle('full', !!f); },
   pause: () => pauseA(),
   choose(t, sub, o) { arena.paused = true; arena.free(); panel(`<h2>${t}</h2><p>${sub}</p><div class="picks">${o.map((x, i) => `<button data-k="${i}"><b>${x.t}</b><span>${x.d}</span><small>${x.n}</small></button>`).join('')}</div>`, (i) => { o[i].fn(); arena.paused = false; }); },
+  load: (k) => (D.sim[k] ? JSON.parse(JSON.stringify(D.sim[k])) : null), store: (k, v) => { D.sim[k] = v; save(); },
+  record(m, score) { const g = arena.d, r = actOf(g); if (score <= r.b) return; r.b = score; r.u = m; r.s = g.stars.filter((x) => m >= x).length; save(); },
   reach(l) { const g = arena.d, r = actOf(g); r.l = Math.min(g.levels, Math.max(r.l || 1, l + 1)); r.u = Math.max(r.u || 0, l); r.s = g.stars.filter((x) => r.u >= x).length; save(); },
   end(win, l, score) { const g = arena.d, r = actOf(g), rec = score > r.b; if (!g.levels) r.u = Math.max(r.u || 0, l); r.b = Math.max(r.b, score); r.s = g.stars.filter((x) => (r.u || 0) >= x).length; save(); arena.paused = true; const nx = g.stars.find((x) => (r.u || 0) < x);
     panel(`<div class="big">${stars(r.s)}</div><h2>${win ? 'Victoire !' : 'Partie terminée'}</h2><p class="pts">${score.toLocaleString('fr-FR')}</p><p>${rec && score ? 'Nouveau record !' : `Record : ${r.b.toLocaleString('fr-FR')}`}<br>${g.unit} ${l}${nx ? `. Prochaine étoile : ${g.unit.toLowerCase()} ${nx}` : ''}</p><button class="btn" data-k="0">${g.levels && !win && l > 1 ? `Reprendre : ${g.unit.toLowerCase()} ${l}` : 'Rejouer'}</button><button class="lnk" data-k="1">Retour à l'accueil</button>`, (i) => (i ? go('') : arena.start(g, g.levels && !win ? l : 1))); },
 });
 const actOf = (g) => D.act[g.id] || (D.act[g.id] = { b: 0, s: 0, u: 0, l: 1 });
 function panel(html, fn) { dlg.innerHTML = html; dlg.onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; dlg.close(); play('put'); fn(+b.dataset.k); }; if (!dlg.open) dlg.showModal(); }
-function arcade(g) { show('arcade'); document.title = `${g.name} — Nova Party`; $('#arcade').style.setProperty('--c', g.color); $('#pads').hidden = g.ctrl !== 'fight'; $('#pads [data-b=guard]').textContent = g.guard || ''; $('#a-l').textContent = g.name; $('#a-r').textContent = ''; $('#a-s').textContent = '0'; const c = $('#arena'); c.width = c.width || 1; const l = D.act[g.id]?.l || 1;
-  panel(`<img src="img/${g.id}.webp" alt="" width="560" height="350"><h2>${g.name}</h2><ul class="rules">${g.rules.map((r) => `<li>${r}</li>`).join('')}</ul>${l > 1 ? `<button class="btn" data-k="${l}">Continuer : ${g.unit.toLowerCase()} ${l}</button><button class="lnk" data-k="1">Recommencer au début</button>` : '<button class="btn" data-k="1">Jouer</button>'}<button class="lnk" data-k="0">Retour à l'accueil</button>`, (k) => (k ? arena.start(g, k) : go(''))); }
-function pauseA() { if (!arena.on || arena.paused || arena.over) return; arena.paused = true; arena.free(); panel(`<h2>Pause</h2><button class="btn" data-k="0">Reprendre</button><button class="lnk" data-k="1">Recommencer</button><button class="lnk" data-k="2">Retour à l'accueil</button>`, (k) => { if (k === 0) { arena.paused = false; arena.lastT = performance.now(); } else if (k === 1) arena.start(arena.d, arena.d.levels ? arena.g.lvl : 1); else go(''); }); }
+function arcade(g) { show('arcade'); document.title = `${g.name} — Nova Party`; $('#arcade').style.setProperty('--c', g.color); $('#pads').hidden = g.ctrl !== 'fight'; $('#pads [data-b=guard]').textContent = g.guard || ''; $('#a-l').textContent = g.name; $('#a-r').textContent = ''; $('#a-s').textContent = '0'; const c = $('#arena'); c.width = c.width || 1; const l = g.save ? 1 : D.act[g.id]?.l || 1;
+  panel(`<img src="img/${g.id}.webp" alt="" width="560" height="350"><h2>${g.name}</h2><ul class="rules">${g.rules.map((r) => `<li>${r}</li>`).join('')}</ul>${g.save && D.sim[g.id] ? '<button class="btn" data-k="1">Continuer ma ville</button><button class="lnk" data-k="2">Nouvelle ville</button>' : l > 1 ? `<button class="btn" data-k="${l}">Continuer : ${g.unit.toLowerCase()} ${l}</button><button class="lnk" data-k="1">Recommencer au début</button>` : '<button class="btn" data-k="1">Jouer</button>'}<button class="lnk" data-k="0">Retour à l'accueil</button>`, (k) => { if (g.save && k === 2 && D.sim[g.id]) { panel('<h2>Raser cette ville ?</h2><p>Ta ville actuelle sera remplacée.</p><button class="btn" data-k="1">Garder ma ville</button><button class="lnk" data-k="2">Repartir de zéro</button>', (q) => { if (q === 2) { delete D.sim[g.id]; save(); } arena.start(g, 1); }); return; } if (k) arena.start(g, k); else go(''); }); }
+function pauseA() { if (!arena.on || arena.paused || arena.over) return; arena.paused = true; arena.free(); arena.g.save?.(); panel(`<h2>Pause</h2><button class="btn" data-k="0">Reprendre</button>${arena.d.save ? '' : '<button class="lnk" data-k="1">Recommencer</button>'}<button class="lnk" data-k="2">Retour à l'accueil</button>`, (k) => { if (k === 0) { arena.paused = false; arena.lastT = performance.now(); } else if (k === 1) arena.start(arena.d, arena.d.levels ? arena.g.lvl : 1); else go(''); }); }
 $('#a-pause').onclick = pauseA; document.addEventListener('visibilitychange', () => { if (document.hidden) pauseA(); }); addEventListener('blur', pauseA);
 document.querySelectorAll('#pads button').forEach((b) => { const k = b.dataset.b, off = () => { b.classList.remove('on'); arena.pad(k, false); }; b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); arena.mouse = false; arena.pad(k, true); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, off); b.addEventListener('contextmenu', (e) => e.preventDefault()); });
 
@@ -113,16 +117,16 @@ function culture(g) { show('culture'); document.title = `${g.name} — Nova Part
 $('#c-back').onclick = () => go('');
 
 // ---------- écrans ----------
-function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') arena.stop(); stopCulture(); if (dlg.open) dlg.close(); scrollTo(0, 0); }
+function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') { arena.g?.save?.(); arena.stop(); } stopCulture(); if (dlg.open) dlg.close(); scrollTo(0, 0); }
 const sample = (g, idx, demo) => { const L = LEVELS[g.id][idx], S = g.start(L); if (!demo) return [L, S]; const ui = new UI({ still: true }); const r = Math.random; let k = 7; Math.random = () => ((k = (k * 16807) % 2147483647) / 2147483647); try { const n = g.demo < 1 && g.demo > 0 ? Math.round(L.h * g.demo) : g.demo; for (let i = 0; i < n && !g.done(L, S); i++) g.hint(L, S, ui); } finally { Math.random = r; } return [L, S]; };
 function thumbs(root) { requestAnimationFrame(() => root.querySelectorAll('canvas[data-g]').forEach((c) => { const g = byId[c.dataset.g]; thumb(c, g, ...sample(g, +c.dataset.l, c.dataset.demo)); })); }
 
 function home() {
-  show('home'); document.title = 'Nova Party — action, culture et logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
+  show('home'); document.title = 'Nova Party — action, simulation, culture et logique'; const d = today(), dn = dayDone(d), s = streak(); $('#hints').textContent = D.hints; $('#total').textContent = `${GAMES.reduce((a, g) => a + count(g.id), 0)} / ${N * GAMES.length}`;
   $('#day-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('#day-streak').innerHTML = s ? `${icon('fire')} ${s} jour${s > 1 ? 's' : ''} de suite` : 'Résous une grille par jour pour lancer ta série.';
   $('#day-list').innerHTML = daily(d).map(([g, l], i) => `<a href="#jour/${i + 1}" class="dg${dn[i] ? ' ok' : ''}" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${l}"></canvas><span><b>${g.name}</b>${dn[i] ? stars(dn[i]) : '<em>À résoudre</em>'}</span></a>`).join('');
-  $('#action').innerHTML = ACTION.map((g) => { const r = D.act[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : `<b>${g.genre}</b>`}</small></div></a>`; }).join('');
+  for (const [id, list] of [['#action', ACTION], ['#sim', SIM]]) $(id).innerHTML = list.map((g) => { const r = D.act[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : `<b>${g.genre}</b>`}</small></div></a>`; }).join('');
   $('#culture-list').innerHTML = CULTURE.map((g) => { const r = D.cul[g.id]; return `<a href="#${g.id}" class="card act" style="--c:${g.color}"><img src="img/${g.id}.webp" alt="" width="560" height="350" loading="lazy"><div><h3>${g.name}</h3><p>${g.tag}</p><small>${r ? `${stars(r.s)} Record : ${r.b.toLocaleString('fr-FR')}` : '<b>À découvrir</b>'}</small></div></a>`; }).join('');
   $('#games').innerHTML = GAMES.map((g) => { const c = count(g.id), cur = D.cur[g.id]; return `<a href="#${g.id}" class="card" style="--c:${g.color}"><canvas data-g="${g.id}" data-l="${g.lv}" data-demo="1"></canvas><div><h3>${g.name}</h3><p>${g.tag}</p><div class="prog"><i style="width:${c / N * 100}%"></i></div><small>${cur ? `Niveau ${cur.n + 1} en cours` : c ? `${c} niveau${c > 1 ? 'x' : ''} sur ${N}` : `${N} niveaux`}</small></div></a>`; }).join('');
   thumbs($('#home'));

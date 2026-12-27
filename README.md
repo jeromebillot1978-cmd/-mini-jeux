@@ -1,4 +1,4 @@
-# Nova Party — action, culture générale et logique
+# Nova Party — action, simulation, culture générale et logique
 
 Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable sur téléphone et ordinateur.
 
@@ -14,6 +14,17 @@ Site statique (HTML, CSS, JavaScript, sans dépendance ni compilation), jouable 
 | Escadrille | Avions, formations et forteresses volantes | Tir |
 
 Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Échap met en pause.
+
+## Simulation
+
+| Jeu | Principe |
+|---|---|
+| Petite ville | Construire, équilibrer emplois, énergie et bonheur ; ville sauvegardée |
+| Food truck | Cuisiner et servir, une amélioration après chaque journée |
+| Taxi | Déposer les clients contre la montre |
+| Tour de contrôle | Tracer la route des avions jusqu'à leur piste |
+| L'île sauvage | Garder l'herbe, les lapins et les renards en équilibre |
+| Alunissage | Douze missions, atterrir en douceur |
 
 ## Culture générale
 
@@ -64,6 +75,7 @@ js/app.js            écrans, sauvegarde, défi du jour, victoire
 js/board.js          plateau canvas, gestes, animations
 js/games/            règles et dessin des 12 jeux
 js/action/           les 6 jeux d'action (engine.js : boucle, manettes, particules ; fighter.js : combattants)
+js/sim/              les 6 jeux de simulation (même moteur que l'action)
 js/culture/          les 8 jeux de culture générale
 data/culture.js      questions, dates, pays (généré)
 data/carte.js        carte du monde (généré)
