@@ -182,3 +182,9 @@ dialog h2{font-size:27px;font-weight:800;letter-spacing:-.02em;margin-bottom:12p
 
 @media (max-height:500px) and (orientation:landscape){#tour-c{grid-template-columns:1fr 1.3fr;margin:8px 0 12px}#tour-c img{min-height:0;max-height:none;height:100%;position:absolute;inset:0}#tour-c{position:relative}#tour-c img{width:43%}.tc{grid-column:2;padding:12px 16px 16px;gap:5px}.tc h2{font-size:24px}.path{margin:2px 0 4px;gap:4px}.path li{font-size:11px}.btn.big{min-height:48px;font-size:18px}#say{bottom:auto;top:2px}#tip{top:auto;bottom:10px;padding:8px 14px;font-size:14px}}
 #tip.low{top:auto;bottom:max(18px,env(safe-area-inset-bottom))}
+/* place réservée au bandeau (version Playgama) */
+#shade{position:fixed;inset:0;z-index:20;background:rgba(6,18,21,.72)}
+body.ad{--ad:calc(11dvh + 6px)}body.ad #home,body.ad #levels,body.ad #shop,body.ad #play{height:calc(100dvh - var(--ad))}
+dialog[open]:not(:modal){position:fixed;z-index:21;margin:0;left:50%;top:calc((100dvh - var(--ad,0px))/2);transform:translate(-50%,-50%);max-height:calc(100dvh - var(--ad,0px) - 20px);overflow:auto}body.ad #a-dlg img{max-height:22dvh}
+body.ad #shade{bottom:var(--ad)}
+@media (max-height:760px) and (max-width:899px){body.ad #tour-c img{max-height:24dvh;object-fit:cover}}

@@ -94,11 +94,16 @@ setInterval(() => { const n = performance.now(), dt = Math.min(1.5, (n - lastT) 
 addEventListener('pagehide', () => { if (P) store(); arena.g?.save?.(); plat.flush(); });
 
 // ---------- règles ----------
-function rules(first) { const g = P.g; $('#r-name').textContent = g.name; $('#r-list').innerHTML = rulesOf(g).map((r) => `<li>${r}</li>`).join(''); $('#r-ok').textContent = first ? 'Commencer' : 'Reprendre'; $('#rules').style.setProperty('--c', g.color); D.seen[g.id] = 1; save(); $('#rules').showModal(); }
+function rules(first) { const g = P.g; $('#r-name').textContent = g.name; $('#r-list').innerHTML = rulesOf(g).map((r) => `<li>${r}</li>`).join(''); $('#r-ok').textContent = first ? 'Commencer' : 'Reprendre'; $('#rules').style.setProperty('--c', g.color); D.seen[g.id] = 1; save(); openD($('#rules')); }
 
 // ---------- jeux d'action ----------
 for (const g of [...SIM, ...HITS]) actionById[g.id] = g;
-const dlg = $('#a-dlg'); dlg.addEventListener('cancel', (e) => e.preventDefault());
+const dlg = $('#a-dlg'), shade = $('#shade');
+// bandeau de pub : partout sauf pendant l'action ; les fenêtres s'ouvrent alors au-dessus de lui, sans le recouvrir
+const ads = () => plat.banner($('#arcade').hidden || !dlg.querySelector('.picks'));
+const openD = (d) => { if (plat.ad) { shade.hidden = false; d.show(); } else d.showModal(); };
+for (const d of [dlg, $('#rules')]) d.addEventListener('close', () => { if (!dlg.open && !$('#rules').open) { shade.hidden = true; if (!$('#arcade').hidden) plat.banner(false); } });
+ dlg.addEventListener('cancel', (e) => e.preventDefault());
 const arena = new Action($('#arena'), {
   hud(h, score) { const T = arena.tour, l = h.l || '', r = h.r || '', n = Math.round(score).toLocaleString('fr-FR') + (T ? ` / ${T.goal.toLocaleString('fr-FR')}` : ''); if (T && !arena.over && score >= T.goal) { arena.fx.a.length = 0; arena.say('Objectif atteint !', '', 1.4); arena.end(true, 1); } if ($('#a-l').textContent !== l) $('#a-l').textContent = l; if ($('#a-r').textContent !== r) $('#a-r').textContent = r; if ($('#a-s').textContent !== n) $('#a-s').textContent = n; const f = arena.g?.p?.en >= 100; $('#pads').classList.toggle('full', !!f); },
   pause: () => pauseA(),
@@ -124,7 +129,7 @@ $('#shop').addEventListener('click', (e) => { const b = e.target.closest('[data-
 const shopSay = (t) => { $('#shop-s').textContent = t; };
 $('#shop-ad').onclick = () => plat.reward('shop_coins', () => { D.m.c += 60; save(); plat.flush(); play('cash'); shopList(); }, () => shopSay('Pub indisponible pour le moment.'));
 const actOf = (g) => D.act[g.id] || (D.act[g.id] = { b: 0, s: 0, u: 0, l: 1 });
-function panel(html, fn) { dlg.innerHTML = html; dlg.onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; play('put'); if (b.dataset.stay) { fn(+b.dataset.k, b); return; } dlg.close(); fn(+b.dataset.k, b); }; if (!dlg.open) dlg.showModal(); }
+function panel(html, fn) { dlg.innerHTML = html; dlg.onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; play('put'); if (b.dataset.stay) { fn(+b.dataset.k, b); return; } dlg.close(); fn(+b.dataset.k, b); }; ads(); if (!dlg.open) openD(dlg); }
 function stagePlay(g) { show('arcade'); arena.tour = null; document.title = `${g.name} — Nova Party`; $('#arcade').style.setProperty('--c', g.color); $('#pads').hidden = g.ctrl !== 'fight'; $('#pads [data-b=guard]').textContent = g.guard || ''; }
 function arcade(g) { show('arcade'); arena.tour = null; document.title = `${g.name} — Nova Party`; $('#arcade').style.setProperty('--c', g.color); $('#pads').hidden = g.ctrl !== 'fight'; $('#pads [data-b=guard]').textContent = g.guard || ''; $('#a-l').textContent = g.name; $('#a-r').textContent = ''; $('#a-s').textContent = '0'; const c = $('#arena'); c.width = c.width || 1; const l = g.save ? 1 : D.act[g.id]?.l || 1;
   panel(`<img src="img/${g.id}.webp" alt="" width="560" height="350"><h2>${g.name}</h2><ul class="rules">${rulesOf(g).map((r) => `<li>${r}</li>`).join('')}</ul>${g.save && D.sim[g.id] ? '<button class="btn" data-k="1">Continuer ma ville</button><button class="lnk" data-k="2">Nouvelle ville</button>' : l > 1 ? `<button class="btn" data-k="${l}">Continuer : ${g.unit.toLowerCase()} ${l}</button><button class="lnk" data-k="1">Recommencer au début</button>` : '<button class="btn" data-k="1">Jouer</button>'}<button class="lnk" data-k="0">Retour à l'accueil</button>`, (k) => { if (g.save && k === 2 && D.sim[g.id]) { panel('<h2>Raser cette ville ?</h2><p>Ta ville actuelle sera remplacée.</p><button class="btn" data-k="1">Garder ma ville</button><button class="lnk" data-k="2">Repartir de zéro</button>', (q) => { if (q === 2) { delete D.sim[g.id]; save(); } startA(g, 1); }); return; } if (k) startA(g, k); else go(''); }); }
@@ -147,7 +152,7 @@ function culture(g) { show('culture'); document.title = `${g.name} — Nova Part
 $('#c-back').onclick = () => go('');
 
 // ---------- écrans ----------
-function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') { arena.g?.save?.(); arena.stop(); } stopCulture(); if (id !== 'shop') { shop?.free(); shop = null; } if (dlg.open) dlg.close(); $('#' + id).scrollTop = 0; $('#tip').hidden = true; if (id !== 'arcade') music(id === 'play' ? 'logic' : 'menu'); }
+function show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id !== 'play') { stage.close(); P = null; } if (id !== 'arcade') { arena.g?.save?.(); arena.stop(); } stopCulture(); if (id !== 'shop') { shop?.free(); shop = null; } if (dlg.open) dlg.close(); $('#' + id).scrollTop = 0; $('#tip').hidden = true; if (id !== 'arcade') { music(id === 'play' ? 'logic' : 'menu'); plat.banner(true); } }
 
 // ---------- haut de l'accueil : Tour, missions, cadeau ----------
 function hub() { const m = D.m, d = today(), T = M.stage(m.st), g = T.logic ? byId[T.g] : actionById[T.g], [cn, cc] = M.chapter(T.n), q = M.quests(m, d), rd = M.giftReady(m, d), gd = M.giftDay(m, d); $('#h-coin').innerHTML = `${coin}${m.c.toLocaleString('fr-FR')}`; $('#h-lvl').innerHTML = `<b>${m.l}</b><i><u style="width:${m.x / M.need(m.l) * 100}%"></u></i>`; $('#h-lvl').title = `Niveau ${m.l}`;

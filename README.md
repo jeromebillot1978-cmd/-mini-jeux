@@ -80,6 +80,7 @@ Le Tour (`js/meta.js`) enchaîne des étapes prises dans tous les jeux : 6 chapi
 
 - `tools/playgama/en.tsv` : traductions. La création s'arrête si un texte n'est pas traduit.
 - `tools/playgama/platform.js` : remplace `js/platform.js` (le site garde la sauvegarde locale, sans pub).
+- Bandeau de pub en bas des menus, de la logique, des pauses et des fins de partie, jamais pendant l'action : `plat.banner`, place réservée par la classe `ad`.
 - `tools/playgama/fiche.md` et `covers/` : textes et images de la fiche.
 
 ## Lancer en local
