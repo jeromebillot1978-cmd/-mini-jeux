@@ -15,7 +15,7 @@ Site statique (HTML, CSS, JavaScript, sans compilation), jouable sur téléphone
 
 Commandes : manettes tactiles sur téléphone ; ZQSD ou flèches, souris, J/K/L et Espace sur ordinateur. Le bouton pause arrête la partie.
 
-Les 32 jeux sont en 3D (Three.js, chargé seulement à l'ouverture d'un jeu).
+Les 40 jeux sont en 3D (Three.js, chargé seulement à l'ouverture d'un jeu).
 
 ## Simulation (3D)
 
@@ -66,13 +66,17 @@ Données : carte [Natural Earth](https://www.naturalearthdata.com) (domaine publ
 - **Indices**, annulation illimitée, reprise automatique de la partie en cours (sauvegarde locale).
 - **Étoiles** : 3 sans aide ni erreur, 2 jusqu'à deux aides, 1 au-delà. Le temps n'est jamais éliminatoire.
 
+## Jeux à succès (`js/hits/`)
+
+Course folle, Fruits en folie, Blocs en ligne, Traverse !, Bulles, Serpents, Gemmes, Gratte-ciel. Chaque jeu est un fichier chargé à son ouverture ; les outils communs (glissés, cadrage, étoile) sont dans `kit.js`.
+
 ## Progression commune
 
 Le Tour (`js/meta.js`) enchaîne des étapes prises dans tous les jeux : 6 chapitres de 10, puis sans fin. Pièces, niveau de joueur, trois quêtes par jour, cadeau sur 7 jours, boutique de tenues et de peintures (`js/shop.js`, `js/skin.js`).
 
 ## Version Playgama
 
-`npm install`, puis `npm run playgama` crée `dist/nova-party-playgama.zip` : 24 jeux (sans la culture), anglais et français, sauvegarde et pubs par Playgama Bridge.
+`npm install`, puis `npm run playgama` crée `dist/nova-party-playgama.zip` : 32 jeux (sans la culture), anglais et français, sauvegarde et pubs par Playgama Bridge.
 
 - `tools/playgama/en.tsv` : traductions. La création s'arrête si un texte n'est pas traduit.
 - `tools/playgama/platform.js` : remplace `js/platform.js` (le site garde la sauvegarde locale, sans pub).

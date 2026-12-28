@@ -625,3 +625,152 @@ Nova Party	Nova Party
 @ sur 3	 of 3
 @ sur 10	 of 10
 @ verrouillé	 locked
+Nova Party — jeux à succès, action, simulation et logique	Nova Party
+Incroyable !	Incredible!
+${n} lignes d'un coup !	${n} lines at once!
+Série de ${combo} !	${combo} in a row!
+Grille vide !	Clean board!
+Plus de place !	No room left!
+Lignes ${lines}	Lines ${lines}
+Fais glisser une pièce sur la grille	Drag a piece onto the board
+Belle chute !	Big drop!
+Bombe gagnée	You won a bomb
+Tout est propre !	All clear!
+Palier ${lvl}	Tier ${lvl}
+Une couleur de plus	One more color
+Trop bas !	Too low!
+Essais	Misses
+Échanger	Swap
+Réunis trois bulles de la même couleur	Match three bubbles of the same color
+Bouclier !	Shield!
+Badaboum !	Crash!
+${Math.floor(d / 4)} mètres	${Math.floor(d / 4)} meters
+Points × 2	Double points
+Aimant !	Magnet!
+Points × 2 !	Double points!
+Cerise	Cherry
+Fraise	Strawberry
+Raisin	Grapes
+Citron vert	Lime
+Orange	Orange
+Pomme	Apple
+Poire	Pear
+Pêche	Peach
+Ananas	Pineapple
+Melon	Melon
+Pastèque	Watermelon
+Double pastèque !	Double watermelon!
+Le plus gros fruit	The biggest fruit
+Caisse pleine !	Crate full!
+Suivant	Next
+Secouer	Shake
+Réunis deux fruits pareils	Match two of the same fruit
+Belle cascade !	Nice cascade!
+Fantastique !	Fantastic!
+Double prisme !	Double prism!
+Prisme !	Prism!
+Niveau ${lvl}	Level ${lvl}
+Coups restants : +${left}	Moves left: +${left}
+Plus de coups !	Out of moves!
+On mélange !	Shuffling!
+${moves} coup${moves > 1 ? 's' : ''}	${moves} move${moves > 1 ? 's' : ''}
+Objectif : ${Math.max(0, Math.ceil(goal() - (E.score - from))).toLocaleString('fr-FR')}	Goal: ${Math.max(0, Math.ceil(goal() - (E.score - from))).toLocaleString('en-US')}
+Échange deux gemmes voisines	Swap two neighboring gems
+Raté !	Missed!
+${n} étages	${n} floors
+Parfait × ${perf}	Perfect × ${perf}
+Parfait	Perfect
+${n} étages !	${n} floors!
+Étages ${n}	Floors ${n}
+Série ${perf}	Streak ${perf}
+Course folle	Crazy Dash
+Cours, saute, glisse et rafle les pièces	Run, jump, slide and grab the coins
+Réflexes	Reflexes
+Mètres	Meters
+Change de voie, saute par-dessus les barrières et glisse sous les poutres.	Switch lanes, jump over barriers and slide under beams.
+L'aimant attire les pièces, le bouclier encaisse un choc, l'étoile double les points.	The magnet pulls in coins, the shield takes one hit, the star doubles your points.
+Téléphone : glisse le doigt dans la direction voulue. Ordinateur : flèches, ou glisse avec la souris.	Phone: swipe the way you want to go. Computer: arrow keys, or swipe with the mouse.
+Fruits en folie	Fruit Frenzy
+Fais tomber les fruits, fusionne les jumeaux	Drop fruits and merge the twins
+Fusion	Merge
+Fruit	Fruit
+Deux fruits identiques qui se touchent en font un plus gros. Vise la pastèque !	Two matching fruits that touch become a bigger one. Go for the watermelon!
+Si les fruits dépassent la ligne trop longtemps, la partie s'arrête.	If fruits stay above the line too long, the game ends.
+Le bouton Secouer remue toute la caisse. Il se recharge en marquant des points.	The Shake button rattles the whole crate. Scoring points recharges it.
+Téléphone : glisse pour viser, lâche pour faire tomber. Ordinateur : vise avec la souris et clique.	Phone: slide to aim, let go to drop. Computer: aim with the mouse and click.
+Blocs en ligne	Line Blocks
+Pose les pièces, remplis des lignes entières	Place the pieces, fill whole lines
+Blocs	Blocks
+Lignes	Lines
+Fais glisser les trois pièces sur la grille. Une ligne ou une colonne pleine disparaît.	Drag the three pieces onto the board. A full row or column disappears.
+Plusieurs lignes d'un coup ou à la suite rapportent beaucoup plus.	Several lines at once or in a row are worth much more.
+Les blocs étoilés donnent un bonus quand ils disparaissent. La partie s'arrête quand plus rien ne rentre.	Star blocks give a bonus when cleared. The game ends when nothing fits.
+Traverse !	Cross It!
+Routes, rivières et trains : va le plus loin possible	Roads, rivers and trains: get as far as you can
+Rangées	Rows
+Avance rangée par rangée sans te faire toucher.	Move forward row by row without getting hit.
+Sur l'eau, saute de tronc en tronc. Près des rails, attends que le feu s'éteigne.	On water, hop from log to log. At the tracks, wait for the light to go out.
+Ne traîne pas : l'écran avance tout seul.	Don't linger: the screen keeps moving.
+Téléphone : appuie pour avancer, glisse pour aller sur les côtés ou reculer. Ordinateur : flèches ou clic.	Phone: tap to move forward, swipe to go sideways or back. Computer: arrow keys or click.
+Bulles	Bubbles
+Vise, éclate et fais tout tomber	Aim, pop and bring it all down
+Palier	Tier
+Réunis trois bulles de la même couleur pour les éclater. Celles qui ne tiennent plus tombent.	Match three bubbles of the same color to pop them. Any left hanging fall down.
+Après cinq tirs ratés, une rangée descend.	After five misses, a new row comes down.
+Fais tomber huit bulles d'un coup pour gagner une bombe. Appuie sur la bulle suivante pour échanger.	Drop eight bubbles at once to win a bomb. Tap the next bubble to swap.
+Téléphone : glisse pour viser, lâche pour tirer. Ordinateur : vise avec la souris et clique.	Phone: slide to aim, let go to shoot. Computer: aim with the mouse and click.
+Serpents	Snakes
+Mange, grandis et piège les onze autres	Eat, grow and trap the other eleven
+Arène	Arena
+Taille	Size
+Mange les perles pour grandir. Ne touche jamais le corps d'un autre serpent.	Eat pearls to grow. Never touch another snake's body.
+Coupe la route aux autres : quand ils te touchent, ils éclatent en perles.	Cut the others off: when they touch you, they burst into pearls.
+Téléphone : glisse le doigt pour tourner, pose un deuxième doigt pour accélérer. Ordinateur : le serpent suit la souris, clic maintenu ou Espace pour accélérer.	Phone: slide your finger to turn, add a second finger to speed up. Computer: the snake follows the mouse, hold click or Space to speed up.
+Gemmes	Gems
+Aligne trois gemmes et déclenche des cascades	Line up three gems and set off cascades
+Alignement	Match 3
+Échange deux gemmes voisines pour en aligner au moins trois.	Swap two neighboring gems to line up at least three.
+Quatre en ligne créent une fusée, un angle crée une bombe, cinq créent un prisme qui efface toute une couleur.	Four in a line make a rocket, a corner makes a bomb, five make a prism that clears a whole color.
+Atteins l'objectif avant la fin de tes coups pour passer au niveau suivant.	Reach the goal before you run out of moves to get to the next level.
+Gratte-ciel	Skyscraper
+Empile les étages jusqu'aux étoiles	Stack floors up to the stars
+Adresse	Skill
+Étages	Floors
+Pose chaque étage pile au-dessus du précédent. Ce qui dépasse tombe.	Drop each floor right on top of the last one. Whatever sticks out falls off.
+Trois poses parfaites de suite élargissent la tour.	Three perfect drops in a row widen the tower.
+Téléphone : appuie n'importe où. Ordinateur : clic ou Espace.	Phone: tap anywhere. Computer: click or Space.
+Plouf !	Splash!
+Trop lent !	Too slow!
+Aïe !	Ouch!
+${best} rangées	${best} rows
+${best} rangées !	${best} rows!
+Rangée ${best}	Row ${best}
+Avance vite !	Hurry up!
+Taille ${Math.floor(me.m)}	Size ${Math.floor(me.m)}
+Glisse le doigt : côtés, haut pour sauter, bas pour glisser.	Swipe: sideways to dodge, up to jump, down to slide.
+Flèches : côtés, haut pour sauter, bas pour glisser.	Arrow keys: sideways to dodge, up to jump, down to slide.
+Glisse pour viser, lâche pour faire tomber.	Slide to aim, let go to drop.
+Vise avec la souris, clique pour faire tomber.	Aim with the mouse, click to drop.
+Fais glisser une pièce sur la grille.	Drag a piece onto the board.
+Appuie pour avancer, glisse pour aller sur les côtés.	Tap to move forward, swipe to go sideways.
+Flèche haut pour avancer, gauche et droite sur les côtés.	Up arrow to move forward, left and right to go sideways.
+Glisse pour viser, lâche pour tirer.	Slide to aim, let go to shoot.
+Vise avec la souris, clique pour tirer.	Aim with the mouse, click to shoot.
+Glisse le doigt pour tourner. Deuxième doigt : accélérer.	Slide your finger to turn. Second finger: speed up.
+Le serpent suit la souris. Clic maintenu : accélérer.	The snake follows the mouse. Hold click to speed up.
+Glisse une gemme vers sa voisine.	Swipe a gem toward its neighbor.
+Appuie quand l'étage est bien aligné.	Tap when the floor lines up.
+Clique quand l'étage est bien aligné.	Click when the floor lines up.
+À succès	Hits
+Jeux à succès	Hit Games
+Zig	Zig
+Moka	Moka
+Pixel	Pixel
+Turbo	Turbo
+Kiwi	Kiwi
+Luna	Luna
+Rex	Rex
+Boba	Boba
+Nino	Nino
+Tika	Tika
+Volt	Volt

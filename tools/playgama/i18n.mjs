@@ -1,7 +1,7 @@
 // Traduit les textes du code sans y toucher : dictionnaire français -> langue cible (en.json).
 // Les textes absents du dictionnaire sont signalés : la construction s'arrête s'il en manque un seul.
 import * as acorn from 'acorn';
-const SKIP = /^( [a-z]|\[|linear-|#|\.|\/|\(|rgba?\(|hsl|https?:|data:|[MLZ]\d|\d+ \$|\d{3} |[a-z0-9_\-./:]+$|[a-z-]+ [a-z-]+$)/, OK = new Set(['Bricolage', 'Escape', 'Enter', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyJ', 'KeyK', 'KeyL', 'KeyI', 'KeyP', 'KeyR', 'Space', 'WebGL', 'Alt', 'YXZ', 'use strict', 'alslaslala', 'XYZ', 'Accept', 'cachée', 'liqEnd', 'BOSS', 'lineTo', 'moveTo', 'Nova Party']);
+const SKIP = /^( [a-z]|\[|linear-|#|\.|\/|\(|rgba?\(|hsl|https?:|data:|[MLZ]\d|\d+ \$|\d{3} |[a-z0-9_\-./:]+$|[a-z-]+ [a-z-]+$)/, OK = new Set(['Bricolage', 'Escape', 'Enter', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyJ', 'KeyK', 'KeyL', 'KeyI', 'KeyP', 'KeyR', 'Space', 'WebGL', 'Alt', 'YXZ', 'use strict', 'halhslhahl', 'XYZ', 'Accept', 'cachée', 'liqEnd', 'BOSS', 'lineTo', 'moveTo', 'Nova Party']);
 const walk = (n, f, p) => { if (!n || typeof n.type !== 'string') return; if (f(n, p) === false) return; for (const k in n) { if (k === 'type' || k === 'start' || k === 'end') continue; const v = n[k]; if (Array.isArray(v)) v.forEach((x) => x && walk(x, f, n)); else if (v && typeof v.type === 'string') walk(v, f, n); } };
 const words = (s) => /[A-Za-zÀ-ÿ]{2}/.test(s);
 export function html(s, D, miss) { // textes entre balises et quelques attributs

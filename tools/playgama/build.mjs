@@ -21,7 +21,7 @@ for (const lang of ['en', 'fr']) wr(`data/levels-${lang}.js`, 'export const LEVE
 for (const f of [...files('css'), ...files('fonts'), ...files('vendor'), ...files('snd')]) { fs.mkdirSync((O + f).replace(/[^/]*$/, ''), { recursive: true }); fs.copyFileSync(R + f, O + f); }
 const CUL = ['quiz', 'carte', 'drapeaux', 'vf', 'echelle', 'chrono', 'capitales', 'duel']; fs.mkdirSync(O + 'img', { recursive: true }); for (const f of files('img')) if (!CUL.some((c) => f === `img/${c}.webp`)) fs.copyFileSync(R + f, O + f);
 fs.copyFileSync(T + 'boot.js', O + 'boot.js'); fs.copyFileSync(T + 'playgama-bridge-config.json', O + 'playgama-bridge-config.json');
-const first = ['app', 'meta', 'platform', 'sound', 'board', 'icons', 'solvers', 'skin', 'games/index', 'games/deduction', 'games/liaison', 'action/index', 'action/engine', 'sim/index', 'culture/index', 'body', 'action/avions', 'sim/g3'].map((f) => `js/${f}.js`).concat(['vendor/three.module.min.js', 'css/style.css', 'fonts/bricolage.woff2', 'fonts/instrument.woff2', 'img/avions.webp']);
+const first = ['app', 'meta', 'platform', 'sound', 'board', 'icons', 'solvers', 'skin', 'games/index', 'games/deduction', 'games/liaison', 'action/index', 'action/engine', 'sim/index', 'culture/index', 'body', 'hits/index', 'hits/kit', 'hits/course', 'sim/util', 'sim/g3'].map((f) => `js/${f}.js`).concat(['vendor/three.module.min.js', 'css/style.css', 'fonts/bricolage.woff2', 'fonts/instrument.woff2', 'img/course.webp']);
 wr('index.html', `<!DOCTYPE html>
 <html lang="en">
 <head>
